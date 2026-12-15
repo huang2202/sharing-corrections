@@ -163,10 +163,10 @@ paper.
 (`?v=...`). Change it whenever `site.css` or `site.js` changes, so that a
 cached copy is not combined with newer markup.
 
-## Before the page goes public
+## Publication checklist
 
-- `index.html` carries `<meta name="robots" content="noindex">`. Remove that
-  line when the page is released.
+- Check that neither the published HTML nor the HTTP response headers
+  contain a `noindex` directive.
 - Fill the `paper` and `arxiv` slots of `data/site.json`.
 - Link preview. The page has `og:title`, `og:description` and
   `twitter:card` (`summary`). A preview image needs an absolute address, so
