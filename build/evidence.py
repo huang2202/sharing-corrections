@@ -14,10 +14,11 @@ def ci(s,places=1):
     return "["+fmt(s["low"],str(places))+", "+fmt(s["high"],str(places))+"]"
 
 def tbl(heads, rows, label):
-    return ('<div class="table-wrap evidence-wrap" tabindex="0" role="region" aria-label="'+esc(label)+'">'
+    stack = " pte-stack" if len(heads)>3 and all(not re.search("<",h) for h in heads) else ""
+    return ('<div class="table-wrap evidence-wrap'+stack+'" tabindex="0" role="region" aria-label="'+esc(label)+'">'
             '<table class="evidence-table"><thead><tr>'+
             ''.join(f'<th scope="col">{h}</th>' for h in heads)+'</tr></thead><tbody>'+
-            ''.join('<tr><th scope="row">'+row[0]+'</th>'+''.join('<td>'+v+'</td>' for v in row[1:])+'</tr>'
+            ''.join('<tr><th scope="row">'+row[0]+'</th>'+''.join('<td data-col="'+esc(heads[i+1])+'">'+v+'</td>' for i,v in enumerate(row[1:]))+'</tr>'
                     for row in rows)+'</tbody></table></div>')
 
 def reel(ctx,args):

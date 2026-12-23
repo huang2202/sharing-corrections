@@ -1799,3 +1799,67 @@ footer.foot p + p { margin-top: 4px; }
 @media(max-width:365px) {.masthead .btn{font-size:.68rem;padding:5px 6px}}
 
 .nowrap {white-space:nowrap}
+
+/* Matched observations and correction variance, from the manuscript figures. */
+.pte-vis,.pte-structure{margin-block:30px; font-variant-numeric:tabular-nums}
+.pte-pair,.pte-structure{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,54px)}
+.pte-pair{align-items:start}
+.pte-structure>*{min-width:0}
+.pte-structure .evidence-table{min-width:0}
+.pte-structure .evidence-table :is(th,td){font-size:.885rem;padding:12px 8px;white-space:normal}
+.pte-structure .evidence-table tbody th{white-space:nowrap}
+.pte-structure .evidence-table th:last-child,.pte-structure .evidence-table td:last-child{padding-inline-end:5px}
+.pte-structure .evidence-wrap{margin:0}
+.pte-structure td{font-weight:650}
+.pte-panel,.pte-structure figure{margin:0}
+.pte-structure figcaption,.pte-panel figcaption{font-weight:650;line-height:1.3;color:var(--navy);font-size:1.04rem}
+.pte-panel figcaption,.pte-read,.pte-key,.pte-key span{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pte-panel figcaption{padding:12px 0; border-top:1.8px solid var(--navy);flex-wrap:wrap;gap:4px}
+.pte-panel figcaption>span,.pte-key,.pte-read{font-size:.88rem;color:var(--ink-2);font-weight:460}
+.pte-panel svg,.pte-curves{display:block;width:100%;height:auto}
+.pte-panel svg{background:#f5f8fa}
+.pte-panel strong{font-size:1.16rem}
+.pte-read{padding:11px 0 14px;border-bottom:1px solid var(--line-2)}
+.pte-read b{display:block;color:var(--navy);font-weight:665;font-size:clamp(1.45rem,2.1vw,1.9rem);line-height:1.2;letter-spacing:-.018em;margin-top:3px}
+.pte-read span:first-child b{color:var(--ink-2);font-weight:530}
+.pte-read span:last-child{text-align:right}
+.pte-key{align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;row-gap:4px;margin:0 0 16px}
+.pte-key span{align-items:center;gap:6px}
+.pte-key b{font-size:17px;color:var(--navy)}
+.pte-key i,.pte-id i{display:inline-block;background:#76a7c4;height:9px;width:9px;border-radius:50%}
+.pte-curves{font-family:inherit;font-size:13px;fill:var(--ink-2);margin-top:8px}
+.pte-id{color:var(--navy);font-weight:670;white-space:nowrap;margin-right:3px}
+.pte-id i{background:var(--pte-key);margin-right:6px}
+.pte-structure tbody tr:nth-child(2) i{border-radius:0}
+.pte-structure tbody tr:nth-child(3) i{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.story .pte-vis .scope,.story .pte-structure .scope{margin-top:12px}
+.story .scope+h3{margin-top:32px}
+@media(max-width:910px){
+  .pte-structure{grid-template-columns:1fr;gap:16px;max-width:650px}
+  .pte-structure figure{max-width:510px;width:100%;margin:auto}
+}
+@media(max-width:650px){
+  .pte-vis,.pte-structure{margin-block:24px}
+  .pte-pair{grid-template-columns:1fr;gap:20px}
+  .pte-panel figcaption>span,.pte-key,.pte-read{font-size:.83rem}
+  .pte-panel strong{font-size:1.02rem}
+  .pte-panel figcaption{padding:10px 0}
+  .pte-key{gap:5px 14px}
+  .pte-panel svg{max-height:226px}
+  .pte-structure .evidence-table :is(th,td){padding:11px 5px;font-size:.82rem}
+  .pte-structure .evidence-table tbody th{white-space:normal}
+  .pte-id{display:block}
+  .pte-curves{font-size:15px}
+}
+@media(max-width:710px){
+  #bounds>.measure .evidence-table :is(td,th){padding:9px 4px;white-space:normal}
+  .story .pte-stack{border:0}
+  .pte-stack table,.pte-stack tbody{width:100%;display:block}
+  .pte-stack .evidence-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pte-stack .evidence-table tbody tr{display:grid;grid-template-columns:1fr 1fr;row-gap:0;column-gap:8px}
+  .pte-stack .evidence-table tbody tr+tr{margin-top:12px}
+  .pte-stack .evidence-table tbody th{grid-column:1/-1;display:block;background:#eef4f8;color:var(--navy);padding:7px 10px;white-space:normal}
+  .pte-stack .evidence-table td{display:block;padding:6px 5px;text-align:left;white-space:normal;overflow-wrap:break-word;font-weight:620}
+  .pte-stack .evidence-table td:before{content:attr(data-col);display:block;font-size:.74rem;color:var(--ink-3);font-weight:470}
+  .pte-stack .evidence-table td:last-child:nth-child(even){grid-column:1/-1}
+}

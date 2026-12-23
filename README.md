@@ -73,6 +73,17 @@ pattern. Either the paper changed its wording (update the pattern in the
 script) or a table changed shape (update the row or column it reads). Do not
 work around a failure by typing the value.
 
+If the additions archive is offline and neither B4 nor G4 is changing,
+use `python build/build_data.py --published-additions` and repeat with
+`--check`. This path checks the archived values and ledger entries against
+their pinned digest. It cannot refresh either of those two inputs.
+To revise them, supply the original archive and rebuild without this flag.
+
+The plots in `build/transfer.py` use the paper's `transfer_figure.json`
+and `transfer_controls.json`. The visual PCA coordinates are for display.
+The nearest-source distances use the original feature space. The correction
+curves use a different basis for each editor. The robot executes full edits.
+
 ## Editing the page
 
 The heading, subtitle and metadata come from the two title macros in the paper preamble.
@@ -153,12 +164,12 @@ is missing or if `assets/video/` holds a clip that the paper does not list.
 
 ## Reading path
 
-The opening pairs the same direct-action editor with the frozen base on three
-held-out tasks. The next section changes to a bounded editor for a matched mug
-replay. The multi-seed scale test, the single-seed four-scale sweep and the
-arm/gripper intervention have distinct samples. The task grid contains every
-reference task. Tables, paired accounting, controls and the complete replay
-gallery remain available without scripting.
+The opening shows three recoveries by a single editor. The next two views
+compare visual coverage and the relationship between offline reconstruction
+and closed-loop success. The replay with the mug introduces the scale test.
+The live-direction controls, adaptation runs and RoboTwin routing comparison
+follow. The task grid, matched controls and gallery remain available without
+JavaScript. Each independent evaluation keeps its own denominator.
 
 The arXiv v1 link and BibTeX entry identify the public preprint by its
 original title. Keep the project title and the versioned citation distinct
@@ -191,5 +202,5 @@ within task. The source record also includes a whole-task sensitivity
 check. The motion table covers all four base–editor pairings.
 
 The full eight-action comparison is available by expanding the study in
-the Limits section. Keep the source and held-out results together.
+the detailed experiments section. Keep the source and held-out results together.
 Distribute only `index.html`, `assets/` and `data/` in the offline package.

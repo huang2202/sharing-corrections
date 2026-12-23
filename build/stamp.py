@@ -41,6 +41,7 @@ WIDE_PANELS = 3           # clips with at least this many panels scroll sideways
 
 MATTERS_LINKS = {
     "Transfer": ("#atlas", "Task results"),
+    "Structure": ("#structure", "Source directions"),
     "Scale": ("#scale", "Scale test"),
     "Direction": ("#context", "Arm control"),
     "Adaptation": ("#adaptation", "Target AUC"),
@@ -195,7 +196,7 @@ def gen_teaser(ctx, args):
     return (f'<img src="{esc(fig["file"])}" width="{fig["width"]}" height="{fig["height"]}" '
             'fetchpriority="high" decoding="async" '
             'alt="A matched dressing replay, reference success on source and held-out tasks, '
-            'and paired changes after halving the correction for each editor and seed.">')
+            'visual coverage, and how well source directions reconstruct held-out edits.">')
 
 
 def clip_caption(clip: dict) -> str:
@@ -572,7 +573,8 @@ def gen_syscosts(ctx, args):
 
 import evidence
 
-GENERATORS = {**evidence.BLOCKS, "title": gen_title, "authors": gen_authors, "links": gen_links, "teaser": gen_teaser,
+import transfer
+GENERATORS = {**evidence.BLOCKS, **transfer.BLOCKS, "title": gen_title, "authors": gen_authors, "links": gen_links, "teaser": gen_teaser,
               "loop": gen_loop, "clip": gen_clip, "clips": gen_clips, "gallery": gen_gallery,
               "matters": gen_matters, "guide": gen_guide, "recipekey": gen_recipekey,
               "defs": gen_defs, "bibtex": gen_bibtex, "sysfig": gen_sysfig, "spark": gen_spark,

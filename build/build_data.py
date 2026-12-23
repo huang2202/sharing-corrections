@@ -88,10 +88,10 @@ def half_up(value, places: int = 2):
 
 
 class Builder:
-    def __init__(self, root: Path, additions: Path):
+    def __init__(self, root: Path, additions: Path | None):
         self.root = root
         self.additions = additions
-        self._zip = zipfile.ZipFile(additions) if additions.is_file() else None
+        self._zip = zipfile.ZipFile(additions) if additions is not None and additions.is_file() else None
         self._text: dict[str, str] = {}
         self._json: dict[str, object] = {}
         self.files: dict[str, str] = {}      # source file -> sha256 of the bytes read
@@ -500,7 +500,7 @@ def breadth(b: Builder):
         for stat in ("r", "h"):
             if b.get(f"breadth.n{n}.{stat}") != b.get(f"recipes.{scale}.L3.ho.{stat}"):
                 die(f"breadth: {stat} of the {n}-task editor differs between the two tables")
-    b.prose(EXP, r"from ([\d.]+) to ([\d.]+) at matched early",
+    b.prose(EXP, r"from ([\d.]+) to ([\d.]+) in a shared",
             ["breadth.distance.n2", "breadth.distance.n112"])
     # Two-source soft-penalty recipes (C1: L1 and L2).
     rel_c1 = SW + "completions_twosource.tex"
@@ -524,7 +524,7 @@ def breadth(b: Builder):
 def what_matters(b: Builder):
     """Read the short concluding table and verify its destinations in the main text."""
     rel = "sections/limitations.tex"
-    targets = {"Transfer": "libero-reference", "Scale": "scale", "Direction": "transfer-structure",
+    targets = {"Transfer": "libero-reference", "Structure": "source-choice", "Scale": "scale", "Direction": "transfer-structure",
                "Adaptation": "adaptation"}
     found = []
     for lineno, raw, cells in b.rows(rel):
@@ -1606,6 +1606,52 @@ def guide_questions(b: Builder):
         die(f"{rel}: only {n} guide questions found")
 
 
+def transfer_findings(b: Builder):
+    """Link both projections, the matched-start check and the arm controls to the manuscript."""
+    def harvest(rel, fields):
+        payload = b.json(rel)
+        for field in fields:
+            def visit(node, path):
+                if isinstance(node, dict):
+                    for key, val in node.items():
+                        visit(val, path+[key])
+                elif isinstance(node, list):
+                    b.set("transfer."+".".join(path),node,source=rel,match=".".join(path))
+                elif isinstance(node, str):
+                    b.set("transfer."+".".join(path),node,source=rel,match=".".join(path))
+                else:
+                    b.jnum("transfer."+".".join(path),rel,path)
+            visit(payload[field],[field])
+        return payload
+    v=harvest(PUB+"transfer_figure.json",["visual_coverage","correction_structure"])
+    for rel, digest in v["sources"].items():
+        b.text(rel)
+        if b.files[rel]!=digest:
+            die("Stale figure input "+rel+". Rebuild the transfer figure from the manuscript.")
+    c=harvest(PUB+"transfer_controls.json",["matched","direction","learner"])
+    for key, item in v["visual_coverage"]["panels"].items():
+        for field in ["src_sr","ho_sr","base"]:
+            if item[field] != b.get("breadth."+key+"."+field):
+                die("Inconsistent source comparison "+key)
+        if round(item["distance"],3)!=b.get("breadth.distance."+key):
+            die("Inconsistent visual distance "+key)
+    for key, item in v["correction_structure"]["recipes"].items():
+        if item["m10"]!=b.get("directions."+key+".m10") or len(item["curve"])!=36:
+            die("Check source direction count "+key)
+        for level,code in [("full","a100"),("half","a050")]:
+            if item[level]!=b.get(f"dose.{key}.{code}.b1.sr"):
+                die("The full and half results must be from the same evaluation batch.")
+    for name in ["norm_of_mean","mean_of_norms","live"]:
+        row=c["direction"][name]
+        if abs(row["current"]-row["fixed"]-row["estimate"])>0.00002:
+            die("Mismatched gain in "+name)
+        if any(f"{row[k]:.2f}" not in b.text(EXP) for k in ("current","fixed","estimate","low","high")):
+            die("Check the primary arm-control table.")
+    for key in ["transfer","resident"]:
+        for mode in ["readout","encoder"]:
+            if str(c["learner"][key][mode]) not in b.text("sections/appendix_experiments.tex"):
+                die("Check learner timings.")
+
 def public_additions(b: Builder):
     """Camera-matched 16-task comparison (all nine rows in paper + G4 CI) and RoboTwin half-scale (B4)."""
     # 1. Paper camera-matched comparison across R1--R3 and L1--L3 (dual and main-only).
@@ -1626,6 +1672,23 @@ def public_additions(b: Builder):
                        ("R3_main", r"R3, main"), ("L3_dual", r"L3, main \+ wrist"),
                        ("L3_main", r"L3, main")):
         b.cells(f"cameras.{key}", rel, b.one_row(rows, first, rel), cam_spec)
+
+    if b.additions is None:
+        # An explicit offline rebuild can reuse only the two unchanged, previously
+        # published input groups. Changing even one cached field requires the ZIP.
+        previous = json.loads((DATA/"ledger.json").read_text(encoding="utf-8"))
+        src={k:v for k,v in previous["sources"].items() if k.startswith("additions:")}
+        vals={k:v for k,v in previous["values"].items() if v.get("source","").startswith("additions:") or k.startswith("robotwin.b4.")}
+        digest=hashlib.sha256(json.dumps([vals,src],sort_keys=True).encode()).hexdigest()
+        if digest!="c80cc2459e31fc9944c25bdd4c29d49f19c0eb609b4a870fd2d79232e5b0c5b2":
+            die("Published additions differ. Supply the original additions bundle.")
+        if b.files[rel]!=previous["sources"][rel]:
+            die("The camera comparison changed. Supply the additions bundle.")
+        b.files.update(src)
+        for k,item in vals.items():
+            b.set(k,**item)
+        print("Using the verified published B4 and G4 ledger entries. No other values are reused.")
+        return
 
     # 2. G4 main-camera L3 intervals & extra shares from the additions bundle (cross-checked against paper table).
     g4_rel = "figures/G4/inputs/summary.csv"
@@ -1724,7 +1787,7 @@ def public_additions(b: Builder):
 
 # ---------------------------------------------------------------------- main
 
-def build(root: Path, additions: Path) -> Builder:
+def build(root: Path, additions: Path | None) -> Builder:
     b = Builder(root, additions)
     try:
         paper_and_setup(b)
@@ -1744,6 +1807,7 @@ def build(root: Path, additions: Path) -> Builder:
         videos(b)
         guide_questions(b)
         public_additions(b)
+        transfer_findings(b)
     finally:
         b.close()
     return b
@@ -1758,8 +1822,12 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="do not write; fail if data/site_data.json differs from a fresh "
                          "build, and report whether data/ledger.json is current")
+    ap.add_argument("--published-additions",action="store_true",
+                    help="reuse only the hash-pinned, published B4 and G4 entries for an offline rebuild")
     args = ap.parse_args()
-    b = build(paper_root(args.paper_root), additions_source(args.additions))
+    if args.published_additions and args.additions:
+        ap.error("Choose either the original additions bundle or the published entries.")
+    b = build(paper_root(args.paper_root), None if args.published_additions else additions_source(args.additions))
     ledger = {"sources": dict(sorted(b.files.items())), "values": b.ledger}
     outputs = {DATA / "site_data.json": dump_json(b.data),
                DATA / "ledger.json": dump_json(ledger)}

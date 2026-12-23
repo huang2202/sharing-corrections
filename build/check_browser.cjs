@@ -79,6 +79,21 @@ async function pageAt(browser,width,opts={}) {
    await page.locator('[data-task^="#112 "]').click();
    const selected=data.atlas.t112;
    assert((await page.locator('.atlas-inspect').innerText()).includes('Base '+selected.Base+'% → L3 '+selected.L3+'%'));
+   const projections=page.locator('#experience .pte-panel');
+   assert.equal(await projections.count(),2);
+   for (let i=0;i<2;i++) {
+    assert.equal(await projections.nth(i).locator('circle').count(),data.transfer.visual_coverage.subset_size);
+    assert.equal(await projections.nth(i).locator('polygon').count(),data.setup.n_heldout);
+   }
+   assert.equal(await page.locator('#structure polyline').count(),3);
+   const structRows=page.locator('#structure table tbody tr');
+   for(const [i,rid] of ['L1','L2','L3'].entries()){
+    const v=data.transfer.correction_structure.recipes[rid];
+    const row=await structRows.nth(i).locator('td').allTextContents();
+    assert.deepEqual(row,[v.m10.toFixed(1)+'%',v.full.toFixed(1)+'%']);
+   }
+   assert.equal(await page.locator('#bounds>.measure table tbody tr').count(),2);
+   assert.equal(await page.locator('#context>.measure table').count(),2);
    const baseStudy=page.locator('#changes-eight');
    const studyTables=baseStudy.locator('.evidence-table');
    assert.equal(await baseStudy.evaluate(s=>s.open),false);
@@ -94,7 +109,7 @@ async function pageAt(browser,width,opts={}) {
    assert.equal(await baseStudy.evaluate(s=>s.open),false);
    await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
    assert(await fits(),width+' overflowed with details open');
-   const groups=page.locator('#bounds .evidence-table');
+   const groups=baseStudy.locator('.evidence-table');
    const checkpointRows=await groups.nth(0).locator('tbody tr').allTextContents();
    assert.equal(checkpointRows.length,6);
    const names={Base:'None',E_A8:'SFT',E_B8:'GRPO'};

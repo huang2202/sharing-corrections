@@ -29,7 +29,7 @@ POSTER_AT = 0.36       # fraction of the clip at which the poster frame is taken
 POSTER_WIDTH = 1280
 THUMB_WIDTH = 400
 FIGURES = (
-    ("teaser", "figures/figure1_evidence/sharing.pdf", "assets/img/teaser.webp", 2200, 92),
+    ("teaser", "figures/figure1_evidence/transfer.pdf", "assets/img/teaser.webp", 2200, 92),
     ("resop_system", "figures/figure2_method/figure2_evidence_draft.pdf", "assets/img/resop_system.webp", 1760, 88),
 )
 
