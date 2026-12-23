@@ -500,7 +500,9 @@ def breadth(b: Builder):
         for stat in ("r", "h"):
             if b.get(f"breadth.n{n}.{stat}") != b.get(f"recipes.{scale}.L3.ho.{stat}"):
                 die(f"breadth: {stat} of the {n}-task editor differs between the two tables")
-    b.prose(EXP, r"from ([\d.]+) to ([\d.]+) in a shared",
+    # Keep the historical L3 encoder results separate from the final L2 projection.
+    b.prose("sections/appendix_libero.tex",
+            r"earlier L3 encoder at 241,250 updates gives ([\d.]+) and ([\d.]+)\.",
             ["breadth.distance.n2", "breadth.distance.n112"])
     # Two-source soft-penalty recipes (C1: L1 and L2).
     rel_c1 = SW + "completions_twosource.tex"
@@ -1629,12 +1631,53 @@ def transfer_findings(b: Builder):
         if b.files[rel]!=digest:
             die("Stale figure input "+rel+". Rebuild the transfer figure from the manuscript.")
     c=harvest(PUB+"transfer_controls.json",["matched","direction","learner"])
-    for key, item in v["visual_coverage"]["panels"].items():
-        for field in ["src_sr","ho_sr","base"]:
-            if item[field] != b.get("breadth."+key+"."+field):
-                die("Inconsistent source comparison "+key)
-        if round(item["distance"],3)!=b.get("breadth.distance."+key):
-            die("Inconsistent visual distance "+key)
+    d = v["visual_coverage"]
+    b.prose(EXP, r"falls from (0\.[0-9]+) to (0\.[0-9]+)",
+            ["transfer.distances.n2", "transfer.distances.n112"])
+    if (d["panels"] != d["comparisons"]["L2"] or d["encoder"] != "L2" or d["views"] != "L3"
+            or d["encoder_updates"] != b.get("setup.updates_112")):
+        die("Check the shared-task comparison, image source and visual encoder.")
+    if (d["held_trials"] != b.get("setup.pairs_heldout")
+            or d["common_trials"] != b.get("setup.states") * b.get("setup.passes") * b.get("breadth.n2.sources")
+            or len(d["points"]["held"]) != b.get("setup.n_heldout")):
+        die("Inconsistent evaluations or number of held-out tasks.")
+    for key, item in d["panels"].items():
+        if (round(item["distance"], 3) != b.get("transfer.distances." + key)
+                or len(d["points"][key]) != d["subset_size"]):
+            die("Check visual distance and source draw for " + key)
+    for rid in ("L1", "L2", "L3"):
+        pair = d["comparisons"][rid]
+        a, z = pair["n2"], pair["n112"]
+        ref = "breadth.n2" if rid == "L3" else "breadth.c1." + rid
+        narrow_base = "breadth.n2.base" if rid == "L3" else "breadth.c1.base." + rid
+        if (a["src_sr"] != b.get(ref + ".src_sr") or a["ho_sr"] != b.get(ref + ".ho_sr")
+                or a["src_base"] != b.get("breadth.n2.src_base") or a["base"] != b.get(narrow_base)
+                or a["common_sr"] != a["src_sr"] or a["tasks"] != b.get("breadth.n2.sources")
+                or z["src_sr"] != b.get(f"recipes.s112.{rid}.src.sr")
+                or z["ho_sr"] != b.get(f"recipes.s112.{rid}.ho.sr")
+                or z["src_base"] != b.get("base.s112.source") or z["base"] != b.get("base.s112.heldout")
+                or z["tasks"] != b.get("setup.n_source") or a["common_per_task"].keys() != z["common_per_task"].keys()):
+            die("Reference rates or source task identities disagree for " + rid)
+        for item in (a, z):
+            if (item["common_base"] != a["src_base"] or len(item["common_per_task"]) != a["tasks"]
+                    or item["common_wins"] != sum(item["common_per_task"].values())
+                    or round(100 * item["common_wins"] / d["common_trials"], 2) != item["common_sr"]
+                    or round(100 * item["ho_wins"] / d["held_trials"], 2) != item["ho_sr"]
+                    or round(100 * item["ho_base_wins"] / d["held_trials"], 2) != item["base"]):
+                die("Mismatched success counts for " + rid)
+    a, z = d["panels"]["n2"], d["panels"]["n112"]
+    if (abs(z["common_wins"] - a["common_wins"]) != d["source_gap"]
+            or z["ho_wins"] - a["ho_wins"] != d["held_gap"]):
+        die("Check L2 paired differences.")
+    for key, prefix, total in [("common2", "common", "common_trials"), ("held", "ho", "held_trials")]:
+        cells = d["paired_l2"][key]
+        if (sum(cells.values()) != d[total] or min(cells.values()) < 0
+                or cells["both"] + cells["only_2"] != a[prefix + "_wins"]
+                or cells["both"] + cells["only_112"] != z[prefix + "_wins"]):
+            die("Inconsistent L2 paired outcomes for " + key)
+    if d["source_gap"] != 1 or not all(
+            pair["n112"]["ho_sr"] > pair["n2"]["ho_sr"] for pair in d["comparisons"].values()):
+        die("Shared task or transfer findings have changed. Review the narrative.")
     for key, item in v["correction_structure"]["recipes"].items():
         if item["m10"]!=b.get("directions."+key+".m10") or len(item["curve"])!=36:
             die("Check source direction count "+key)

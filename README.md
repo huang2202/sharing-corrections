@@ -81,8 +81,15 @@ To revise them, supply the original archive and rebuild without this flag.
 
 The plots in `build/transfer.py` use the paper's `transfer_figure.json`
 and `transfer_controls.json`. The visual PCA coordinates are for display.
-The nearest-source distances use the original feature space. The correction
-curves use a different basis for each editor. The robot executes full edits.
+The opening replay and both headline rates use the same direct-action editor
+(L1). The shared-task comparison uses the soft-penalty residual editor (L2)
+on identical starts. Its two common tasks are a subset of the full source
+set. The expanded table keeps all three recipes and their paired base rates.
+
+For the maps, the final L2 encoder embeds fixed views from L3 rollouts.
+Nearest-source distances use normalized features before projection. Source
+pool sizes and training budgets differ. The correction curves use a different
+basis for each editor and a separate single pass at full strength.
 
 ## Editing the page
 

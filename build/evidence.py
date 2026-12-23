@@ -50,7 +50,7 @@ def headline(ctx,args):
     for g,desc in (("source","source tasks"),("held","held-out tasks")):
         r=d[g]["results"]
         html+=f'''<div class="score"><dt>{d[g]["tasks"]} {desc}</dt>
-        <dd><span class="from">{pct(r["Base"]["sr"])}</span><span class="arrow">→</span><b>{pct(r["L1"]["sr"])}</b></dd></div>'''
+        <dd><span class="from">{pct(r["Base"]["sr"],2)}</span><span class="arrow">→</span><b>{pct(r["L1"]["sr"],2)}</b></dd></div>'''
     return '<dl class="reference-scores" aria-label="Success rates before and after editing">'+html+'</dl>'
 
 def reversal(ctx,args):

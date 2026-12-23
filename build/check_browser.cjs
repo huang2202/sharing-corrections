@@ -79,12 +79,44 @@ async function pageAt(browser,width,opts={}) {
    await page.locator('[data-task^="#112 "]').click();
    const selected=data.atlas.t112;
    assert((await page.locator('.atlas-inspect').innerText()).includes('Base '+selected.Base+'% → L3 '+selected.L3+'%'));
+   const cov=data.transfer.visual_coverage;
+   assert.deepEqual(cov.panels,cov.comparisons.L2);
+   assert.deepEqual(await page.locator('.reference-scores b').allTextContents(),
+      ['source','held'].map(group=>data.v2.reference[group].results.L1.sr.toFixed(2)+'%'));
    const projections=page.locator('#experience .pte-panel');
+   const trialGroups=page.locator('#experience .pte-result');
    assert.equal(await projections.count(),2);
-   for (let i=0;i<2;i++) {
-    assert.equal(await projections.nth(i).locator('circle').count(),data.transfer.visual_coverage.subset_size);
-    assert.equal(await projections.nth(i).locator('polygon').count(),data.setup.n_heldout);
+   assert.equal(await trialGroups.count(),2);
+   for(const [i,name] of ['n2','n112'].entries()) {
+    const rec=cov.panels[name];
+    const projection=projections.nth(i);
+    assert.equal(await projection.locator('circle').count(),cov.subset_size);
+    assert.equal(await projection.locator('polygon').count(),data.setup.n_heldout);
+    assert.equal(await projection.locator('figcaption b').innerText(),rec.distance.toFixed(3));
+    for(const [j,[key,n]] of [['common',cov.common_trials],['ho',cov.held_trials]].entries()) {
+      const run=trialGroups.nth(j).locator('.pte-run').nth(i);
+      assert.equal(await run.locator('b').innerText(),rec[key+'_sr'].toFixed(1)+'%');
+      assert.equal(await run.locator('.pte-count').innerText(),
+        rec[key+'_wins'].toLocaleString('en-US')+' / '+n.toLocaleString('en-US'));
+    }
    }
+   const recipes=page.locator('#experience .pte-recipes');
+   assert.equal(await recipes.evaluate(el=>el.open),false);
+   await recipes.locator('summary').click();
+   assert(await recipes.locator('table').isVisible());
+   const rows=recipes.locator('tbody tr');
+   assert.equal(await rows.count(),6);
+   for(const [i,id] of ['L1','L2','L3'].entries()){
+    for(const [j,name] of ['n2','n112'].entries()){
+     const rec=cov.comparisons[id][name];
+     const row=rows.nth(i*2+j);
+     assert.equal(await row.locator('th').textContent(),id+' · '+rec.tasks+' sources');
+     assert.deepEqual(await row.locator('td').allTextContents(),
+      [['src_base','src_sr'],['common_base','common_sr'],['base','ho_sr']].map(
+       ([b,e])=>rec[b].toFixed(2)+'% → '+rec[e].toFixed(2)+'%'));
+    }
+   }
+   await recipes.locator('summary').click();
    assert.equal(await page.locator('#structure polyline').count(),3);
    const structRows=page.locator('#structure table tbody tr');
    for(const [i,rid] of ['L1','L2','L3'].entries()){

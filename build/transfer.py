@@ -6,29 +6,69 @@ from evidence import ci, pct, points, tbl
 INK = "#103d63"
 COLORS = ("#15466E", "#227fa7", "#65738c")
 
-def coverage(ctx,args):
-    d=ctx["data"]["transfer"]["visual_coverage"]
-    def star(x,y):
-        points = " ".join(f"{x+(6.8 if i%2==0 else 3.05)*sin(i*pi/5):.2f},{y-(6.8 if i%2==0 else 3.05)*cos(i*pi/5):.2f}"
-                         for i in range(10))
-        return f'<polygon points="{points}" stroke="#fff" fill="{INK}" stroke-width="1.05" stroke-linejoin="round"/>'
-    out=[]
-    for name in ("n2","n112"):
-        r=d["panels"][name]
-        pts=d["points"][name]
-        stars=d["points"]["held"]
-        assert len(pts)==d["subset_size"] and len(stars)==ctx["data"]["setup"]["n_heldout"]
-        plot=''.join(f'<circle cx="{10+374*x:.2f}" cy="{9+224*y:.2f}" r="3.65" fill="#6ba4c4" fill-opacity=".60"/>' for x,y in pts)
-        plot+=''.join(star(10+374*x,9+224*y) for x,y in stars)
-        out.append(f'''<figure class="pte-panel">
-        <figcaption><strong>{r["tasks"]} source tasks</strong><span>{pct(r['src_sr'],2)} on source tasks</span></figcaption>
-        <svg role="img" viewBox="0 0 394 242" aria-label="PCA projection of {len(pts)} source views and the same {len(stars)} held-out tasks. Mean nearest-source distance {r['distance']:.3f}.">{plot}</svg>
-        <div class="pte-read"><span>Mean distance<b>{r["distance"]:.3f}</b></span>
-        <span>Held-out success<b>{pct(r["ho_sr"])}</b></span></div></figure>''')
-    key='<div class="pte-key"><span><i></i>Source observation</span><span><b aria-hidden="true">★</b>Held-out task</span></div>'
-    intro=f'''<p>We train the same type of bounded editor on two different task sets. Both editors solve about {round(d["panels"]["n2"]["src_sr"])}% of their own source trials. On the same held-out tasks, their success rates are <strong>{pct(d["panels"]["n2"]["ho_sr"])}</strong> and <strong>{pct(d["panels"]["n112"]["ho_sr"])}</strong>. What changed in the experience they saw?</p>'''
-    return (f'<div class="measure">{intro}</div><div class="wide pte-vis">{key}<div class="pte-pair">'+''.join(out)+
-      f'''</div><p class="scope">Equal samples of {d["subset_size"]} source observations in a common principal component analysis (PCA) projection. One star represents each held-out task. Distances use the original {d["dimensions"]}-dimensional features, {d["queries"]:,} held-out views and {d["repeats"]} draws of source observations. The projections use recorded visits. We report final success after different training budgets. The base scores {pct(d["panels"]["n2"]["base"],2)} on both held-out evaluations.</p></div>''')
+def coverage(ctx, args):
+    d = ctx["data"]["transfer"]["visual_coverage"]
+    h = ctx["data"]["setup"]["n_heldout"]
+    a, z = (d["panels"][k] for k in ("n2", "n112"))
+
+    src = d["paired_l2"]["common2"]
+    target = d["paired_l2"]["held"]
+
+    def results(title, wins, rate, trials):
+        bars = []
+        for r in (a, z):
+            bars.append(f'''<div class="pte-run">
+            <div><span>{r["tasks"]} sources</span><span class="pte-count">{r[wins]:,} / {d[trials]:,}</span>
+            <b>{pct(r[rate])}</b></div>
+            <div class="pte-track" aria-hidden="true"><i style="width:{100*r[wins]/d[trials]:.4f}%"></i></div>
+            </div>''')
+        return f'<figure class="pte-result"><figcaption>{title}</figcaption>{"".join(bars)}</figure>'
+
+    shared = results(f'{a["tasks"]} shared source tasks', "common_wins", "common_sr", "common_trials")
+    held = results(f'{h} held-out tasks', "ho_wins", "ho_sr", "held_trials")
+
+    def star(x, y):
+        pts = " ".join(f"{x+(6.8 if i%2==0 else 3.05)*sin(i*pi/5):.2f},{y-(6.8 if i%2==0 else 3.05)*cos(i*pi/5):.2f}"
+                       for i in range(10))
+        return f'<polygon points="{pts}" stroke="#fff" fill="{INK}" stroke-width="1.05" stroke-linejoin="round"/>'
+
+    maps = []
+    for name in ("n2", "n112"):
+        r = d["panels"][name]
+        pts, stars = d["points"][name], d["points"]["held"]
+        assert len(pts) == d["subset_size"] and len(stars) == h
+        # The shared coordinates span a 1.6:1 frame. Preserve its aspect ratio.
+        plot = ''.join(f'<circle cx="{10+374*x:.2f}" cy="{6+233.75*y:.2f}" r="3.65" fill="#6ba4c4" fill-opacity=".66"/>' for x,y in pts)
+        plot += ''.join(star(10+374*x, 6+233.75*y) for x,y in stars)
+        maps.append(f'''<figure class="pte-panel">
+        <figcaption><strong>{r["tasks"]} source tasks</strong><span>Mean distance <b>{r["distance"]:.3f}</b></span></figcaption>
+        <svg role="img" viewBox="0 0 394 246" aria-label="PCA projection of {len(pts)} source views and the same {len(stars)} held-out tasks. Mean nearest-source distance {r['distance']:.3f} in the original feature space.">{plot}</svg></figure>''')
+    key = '<div class="pte-key"><span><i></i>Source observation</span><span><b aria-hidden="true">★</b>Held-out task</span></div>'
+    rows = []
+    for rid in ("L1", "L2", "L3"):
+        for k in ("n2", "n112"):
+            r = d["comparisons"][rid][k]
+            def pair(base, edited):
+                return f'{pct(r[base],2)} → {pct(r[edited],2)}'
+            rows.append((f'{rid} · {r["tasks"]} sources', pair("src_base", "src_sr"),
+                         pair("common_base", "common_sr"), pair("base", "ho_sr")))
+    table = tbl(["Editor training", "All its source tasks", f'{a["tasks"]} shared tasks', f"{h} held-out tasks"],
+                rows, "Success rates for each task set, frozen base followed by edited policy")
+    return f'''<div class="measure">
+    <p>One residual editor (L2) learns two tasks, putting a bowl in a drawer and a book in a caddy. We train another with the same recipe on {z["tasks"]} tasks, including those two. On the shared tasks, they finish <strong>one success apart</strong>. On held-out tasks, the second editor succeeds <strong>{d["held_gap"]:,} more times</strong>.</p></div>
+    <div class="wide pte-outcomes">
+      <div class="pte-pair">{shared}{held}</div>
+      <p class="scope">We match initial states across editors. With one seed per run, training takes {a["updates"]:,} updates for {a["tasks"]} sources and {z["updates"]:,} for {z["tasks"]}. The frozen base scores {pct(a["common_base"])} on the shared tasks. Its held-out rates are {pct(a["base"],2)} and {pct(z["base"],2)}, respectively.</p>
+    </div>
+    <details class="study-detail pte-recipes"><summary>Compare all three recipes on the same tasks</summary><div class="inside wide">
+    <p>All three recipes score higher on held-out tasks after training on {z["tasks"]} sources. The shared-task scores are closest for L2.</p>
+    <p class="scope">Each cell shows success before and after editing. The shared tasks count toward each editor’s full source score. L1 predicts actions directly. L2 and L3 predict residuals. L1 and L2 use a soft penalty, while L3 bounds the output.</p>{table}
+    <p class="scope"><b>Where did the L2 editors disagree?</b> On shared tasks, the {a["tasks"]}-source editor alone succeeded on {src["only_2"]} trials and the {z["tasks"]}-source editor alone on {src["only_112"]}. On held-out tasks, those counts were {target["only_2"]} and {target["only_112"]}. Both succeeded on {target["both"]} held-out trials and both failed on {target["neither"]}.</p>
+    </div></details>
+    <div class="measure"><h3>Do the extra tasks cover more of what the robot sees?</h3>
+    <p>We use the same visual encoder from {z["tasks"]}-source {d["encoder"]} for both maps. The images come from runs of the bounded editor ({d["views"]}). With equal sample sizes, held-out views have closer matches on average in the broader set.</p></div>
+    <div class="wide pte-vis">{key}<div class="pte-pair">{"".join(maps)}</div>
+    <p class="scope">The maps show one draw of {d["subset_size"]} views per set in a common principal component analysis (PCA) projection. Each star marks a representative view of one held-out task. We measure nearest-source distance in the original {d["dimensions"]} dimensions over {d["queries"]:,} held-out views and {d["repeats"]} draws, giving each task equal weight.</p></div>'''
 
 def structure(ctx,args):
     d=ctx["data"]["transfer"]["correction_structure"]
