@@ -1,0 +1,45 @@
+{
+ "rescues": {
+  "ids": [
+   "c01",
+   "c02",
+   "c03"
+  ],
+  "columns": [
+   "Base",
+   "L1"
+  ],
+  "speed": 3,
+  "width": 1158,
+  "height": 770,
+  "video": "assets/showcase/rescues.mp4",
+  "poster": "assets/showcase/rescues.jpg",
+  "originals": {
+   "assets/video/01_libero_rescue_pudding.mp4": "8788d743fcaf88861cb1ff3f3ea4d21cc5049b98f085f17e8c637fa92fef3fe6",
+   "assets/video/02_libero_rescue_dressing.mp4": "4da1d76142f7d5f5c894acc57444baf65ac65b73f9bbae8dad64dbf58d319d01",
+   "assets/video/03_libero_rescue_moka_pot.mp4": "dc99928adb0f01b89e8edfb9c3bcd9bad1d297935bfd0e93b8433b477e6685e8"
+  },
+  "sha256": "2fc7dc220c504c69d49fe0bed6693cfa31c77d172b371d1f271777e54e892a06",
+  "poster_sha256": "7b9b592a9cbec6fb0f9b4d71cf6faec68bb352c4df7fe1a6c4faaf90edbdf001"
+ },
+ "mug": {
+  "ids": [
+   "c06"
+  ],
+  "columns": [
+   "Base",
+   "L3 full",
+   "L3 half"
+  ],
+  "speed": 3,
+  "width": 1452,
+  "height": 480,
+  "video": "assets/showcase/mug.mp4",
+  "poster": "assets/showcase/mug.jpg",
+  "originals": {
+   "assets/video/06_libero_half_scale_mug.mp4": "720502197f9c7c7707df236b6d8fc10ff04444fc3a4cba0e31862e5dcbd92fce"
+  },
+  "sha256": "81648d162a7ef76dee2f4859cd87cc88185790fc5b56efb98ea72662bc29f05b",
+  "poster_sha256": "b9774337887a64dad7c6be629eb553b84f8eb6535538dc6fc77966052d87061c"
+ }
+}

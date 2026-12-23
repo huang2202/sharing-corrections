@@ -40,25 +40,14 @@ LOGO_HEIGHT = 30          # px; default height for institution wordmarks
 WIDE_PANELS = 3           # clips with at least this many panels scroll sideways on phones
 
 MATTERS_LINKS = {
-    "Source breadth": ("#finding-1", "Finding 1"),
-    "Source-task success": ("#finding-1", "Finding 1"),
-    "Base competence": ("#finding-2", "Finding 2"),
-    "Correction size": ("#finding-3", "Finding 3"),
-    "Penalty or bounds": ("#finding-3", "Finding 3"),
-    "Fixed offset": ("#finding-4", "Finding 4"),
-    "Live vision": ("#finding-4", "Finding 4"),
-    "Instruction": ("#finding-4", "Finding 4"),
-    "Pretraining": ("#adaptation", "Adaptation"),
-    "Source replay": ("#adaptation", "Adaptation"),
-    "MoE vs. MLP actor": ("#more-answers", "Appendix answers"),
+    "Transfer": ("#atlas", "Task results"),
+    "Scale": ("#scale", "Scale test"),
+    "Direction": ("#context", "Arm control"),
+    "Adaptation": ("#adaptation", "Target AUC"),
 }
 
 LINK_META = (
-    ("paper", "Paper",
-     '<svg class="ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">'
-     '<path d="M4 1.75h5.2L12.75 5.3v8.95a.75.75 0 0 1-.75.75H4a.75.75 0 0 1-.75-.75V2.5a.75.75 0 0 1 .75-.75Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>'
-     '<path d="M9 1.9v3.6h3.6M5.5 8.5h5M5.5 11.2h3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'),
-    ("arxiv", "arXiv",
+    ("arxiv", "arXiv v1",
      '<svg class="ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">'
      '<path d="M3 12.5 8 3.2l5 9.3M5 9.2h6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
     ("videos", "Replays",
@@ -68,6 +57,13 @@ LINK_META = (
     ("bibtex", "BibTeX",
      '<svg class="ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">'
      '<path d="M5.5 4.2 2.2 8l3.3 3.8M10.5 4.2 13.8 8l-3.3 3.8M9 3.2 7 12.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("arxiv_v2", "arXiv v2",
+     '<svg class="ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">'
+     '<path d="M4 1.75h5.2L12.75 5.3v8.95a.75.75 0 0 1-.75.75H4a.75.75 0 0 1-.75-.75V2.5a.75.75 0 0 1 .75-.75Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>'
+     '<path d="M9 1.9v3.6h3.6M5.5 8.5h5M5.5 11.2h3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'),
+    ("code", "Code",
+     '<svg class="ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">'
+     '<path d="m4.9 4.6-3.5 3.4 3.5 3.4m6.2-6.8 3.5 3.4-3.5 3.4M9.2 2.6 6.8 13.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
 )
 
 
@@ -117,12 +113,9 @@ def image_size(path: Path) -> tuple[float, float]:
 # ------------------------------------------------------------ generated blocks
 
 def gen_title(ctx, args):
-    title = ctx["data"]["paper"]["title"]
-    main, sep, sub = title.partition(": ")
-    out = f"<h1>{esc(main)}</h1>"
-    if sep:
-        out += f'<p class="subtitle">{esc(sub)}</p>'
-    return out
+    paper = ctx["data"]["paper"]
+    return (f'<h1>{esc(paper["main_title"])}</h1>'
+            f'<p class="subtitle">{esc(paper["subtitle"])}</p>')
 
 
 def gen_authors(ctx, args):
@@ -173,23 +166,26 @@ def gen_authors(ctx, args):
 def gen_links(ctx, args):
     links = ctx["site"].get("links", {})
     items = []
+    pending = []
     has_primary = False
     for key, label, icon in LINK_META:
         url = str(links.get(key, "")).strip()
         if not url:
             continue
         if url.lower() == "soon":
-            items.append(
-                f'<span class="btn btn-soon" aria-disabled="true" title="{esc(label)} coming soon">'
-                f'{icon}<span>{label}</span><small>soon</small></span>'
+            pending.append(
+                f'<button class="btn btn-soon" type="button" disabled aria-label="{esc(label)} is coming soon">'
+                f'{icon}<span>{esc(label)}</span> <small>Coming soon</small></button>'
             )
             continue
         cls = "btn btn-primary" if not has_primary else "btn"
         has_primary = True
         items.append(f'<a class="{cls}" href="{esc(url)}">{icon}<span>{label}</span></a>')
+    if pending:
+        items.append(f'<span class="release-status">{"".join(pending)}</span>')
     if not items:
         return ""
-    return f'<nav class="links" aria-label="Paper links">{"".join(items)}</nav>'
+    return f'<nav class="links" aria-label="Project resources">{"".join(items)}</nav>'
 
 
 def gen_teaser(ctx, args):
@@ -198,14 +194,8 @@ def gen_teaser(ctx, args):
         die(f"figure missing: {fig['file']} (run build/build_media.py)")
     return (f'<img src="{esc(fig["file"])}" width="{fig["width"]}" height="{fig["height"]}" '
             'fetchpriority="high" decoding="async" '
-            'alt="Overview of Sharing Corrections across Tasks. (a) One shared editor trained on '
-            '112 source tasks raises mean success on 18 editor-held-out tasks from 23.3% to '
-            '50.0–57.6% across three recipes without updates on those tasks. (b) Rescue grows and '
-            'harm falls as source tasks increase from 2 to 16 to 112. (c, d) Broad source '
-            'experience lowers nearest-source visual distance and ten source directions capture '
-            '85.3% of the bounded editor’s held-out correction variance. (e) Example rollout where '
-            'the base stalls and the editor completes the task. (f) Soft-penalty recipes harm '
-            'fewer episodes than output bounds, and halving the bounded correction lowers harm.">')
+            'alt="A matched dressing replay, reference success on source and held-out tasks, '
+            'and paired changes after halving the correction for each editor and seed.">')
 
 
 def clip_caption(clip: dict) -> str:
@@ -305,14 +295,14 @@ def gen_defs(ctx, args):
 
 def gen_bibtex(ctx, args):
     bib = ctx["site"].get("bibtex", {})
-    key = str(bib.get("key", "")).strip() or "sharingcorrections"
+    key = str(bib.get("key", "")).strip() or "pretraintheeditor"
     year = str(bib.get("year", "")).strip()
     authors = str(bib.get("authors", "")).strip()
     if not authors:
         names = [a["name"].strip() for a in ctx["site"].get("authors", [])
                  if str(a.get("name", "")).strip()]
         authors = " and ".join(names)
-    lines = [f"@misc{{{key},", f"  title  = {{{ctx['data']['paper']['title']}}},",
+    lines = [f"@misc{{{key},", f"  title  = {{{bib['title']}}},",
              f"  author = {{{authors}}},"]
     if year:
         lines.append(f"  year   = {{{year}}},")
@@ -580,7 +570,9 @@ def gen_syscosts(ctx, args):
     )
 
 
-GENERATORS = {"title": gen_title, "authors": gen_authors, "links": gen_links, "teaser": gen_teaser,
+import evidence
+
+GENERATORS = {**evidence.BLOCKS, "title": gen_title, "authors": gen_authors, "links": gen_links, "teaser": gen_teaser,
               "loop": gen_loop, "clip": gen_clip, "clips": gen_clips, "gallery": gen_gallery,
               "matters": gen_matters, "guide": gen_guide, "recipekey": gen_recipekey,
               "defs": gen_defs, "bibtex": gen_bibtex, "sysfig": gen_sysfig, "spark": gen_spark,

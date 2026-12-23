@@ -137,14 +137,16 @@
   "†Corresponding authors"
  ],
  "links": {
-  "paper": "https://arxiv.org/pdf/2611.38517",
-  "arxiv": "https://arxiv.org/abs/2611.38517",
+  "arxiv": "https://arxiv.org/abs/2611.38517v1",
+  "arxiv_v2": "soon",
+  "code": "soon",
   "videos": "#gallery",
   "bibtex": "#bibtex"
  },
  "bibtex": {
-  "key": "huang2026sharing",
+  "key": "huang2026pretrain",
   "year": "2026",
-  "authors": ""
+  "authors": "",
+  "title": "Sharing Corrections across Tasks: A Study of Generalizable Action Editing for Pretrained Robot Policies"
  }
 }

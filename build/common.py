@@ -22,11 +22,11 @@ def die(msg: str) -> "None":
 
 
 def paper_root(option: str | None) -> Path:
-    """The paper source tree: --paper-root, else the environment variable SC_PAPER_ROOT."""
+    """The paper source tree: --paper-root, else the environment variable PTE_PAPER_ROOT."""
     import os
-    value = option or os.environ.get("SC_PAPER_ROOT", "")
+    value = option or os.environ.get("PTE_PAPER_ROOT") or os.environ.get("SC_PAPER_ROOT", "")
     if not value:
-        die("the paper root is not set: pass --paper-root DIR or set SC_PAPER_ROOT")
+        die("the paper root is not set: pass --paper-root DIR or set PTE_PAPER_ROOT")
     root = Path(value).expanduser()
     if not root.is_dir():
         die("paper root not found: " + value)
@@ -34,11 +34,11 @@ def paper_root(option: str | None) -> Path:
 
 
 def additions_source(option: str | None) -> Path:
-    """Public additions bundle (.zip or extracted dir): --additions, else SC_ADDITIONS_PATH."""
+    """Public additions bundle (.zip or extracted dir): --additions, else PTE_ADDITIONS_PATH."""
     import os
-    value = option or os.environ.get("SC_ADDITIONS_PATH", "")
+    value = option or os.environ.get("PTE_ADDITIONS_PATH") or os.environ.get("SC_ADDITIONS_PATH", "")
     if not value:
-        die("the additions bundle is not set: pass --additions PATH or set SC_ADDITIONS_PATH")
+        die("the additions bundle is not set: pass --additions PATH or set PTE_ADDITIONS_PATH")
     path = Path(value).expanduser()
     if not path.exists():
         die("additions bundle not found: " + value)

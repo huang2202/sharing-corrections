@@ -17,7 +17,7 @@ Usage:  python build/build_data.py --paper-root DIR [--check]
 
 The paper root is the directory that holds preamble.tex, sections/ and
 research/. It is taken from --paper-root or from the environment variable
-SC_PAPER_ROOT; there is no built-in default.
+PTE_PAPER_ROOT; there is no built-in default.
 """
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, additions_source, die, dump_json, paper_root  # noqa: E402
 
 EXP = "sections/experiments.tex"
+DETAIL = "sections/supp_reference.tex"
 APP_LIBERO = "sections/appendix_libero.tex"
 APP_EXP = "sections/appendix_experiments.tex"
 VIDEOS_TEX = "sections/supp_videos.tex"
@@ -339,7 +340,15 @@ def span(b: Builder, key: str, inputs: list[str], what: str):
 
 def paper_and_setup(b: Builder):
     m, src = b.grab("preamble.tex", r"^\\newcommand\{\\PaperTitle\}\{(.+)\}[ \t]*$", re.M)
-    b.set("paper.title", m.group(1), **src)
+    title = m.group(1)
+    b.set("paper.title", title, **src)
+    # Use the same line break as the typeset title, independent of punctuation.
+    display, src = b.grab("preamble.tex", r"^\\newcommand\{\\PaperDisplayTitle\}\{(.+)\}[ \t]*$", re.M)
+    main, sep, subtitle = display.group(1).partition(r"\\")
+    if not (sep and main and subtitle) or title not in (f"{main}: {subtitle}", f"{main} {subtitle}"):
+        die("The two display lines in PaperDisplayTitle must agree with PaperTitle")
+    b.set("paper.main_title", main, **src)
+    b.set("paper.subtitle", subtitle, **src)
 
     # Colour roles, as defined for the paper's figures.
     for name in ("rescuecol", "harmcol", "keptcol", "failcol"):
@@ -361,25 +370,25 @@ def paper_and_setup(b: Builder):
     rows = b.rows(APP_LIBERO, "tab:libero-training-resources")
     b.cells("setup", APP_LIBERO, b.one_row(rows, r"Online actor updates", APP_LIBERO),
             {"updates_112": 3})
-    b.prose(EXP, r"\\emph\{16 source tasks; (\d+)k online actor updates\}",
+    b.prose(DETAIL, r"\\emph\{16 source tasks, (\d+)k online actor updates\}",
             ["setup.updates_16_k"])
-    b.prose(EXP, r"\\emph\{112 source tasks; ([\d.]+)k online actor updates\}",
+    b.prose(DETAIL, r"\\emph\{112 source tasks, ([\d.]+)k online actor updates\}",
             ["setup.updates_112_k"])
-    b.prose(EXP, r"Source/held-out base SR is ([\d.]+)/([\d.]+)\\% for 16-task runs and "
+    b.prose(DETAIL, r"Source/held-out base SR is ([\d.]+)/([\d.]+)\\% for 16-task runs and "
                  r"([\d.]+)/([\d.]+)\\% for 112-task runs",
             ["base.s16.source", "base.s16.heldout", "base.s112.source", "base.s112.heldout"])
-    b.prose(EXP, r"\((\d+)/(\d+) and (\d+)/(\d+) tasks\)",
+    b.prose(DETAIL, r"\((\d+)/(\d+) and (\d+)/(\d+) tasks\)",
             ["setup.scenes.s16.covered", "setup.scenes.s16.uncovered",
              "setup.scenes.s112.covered", "setup.scenes.s112.uncovered"])
 
 
 def recipe_table(b: Builder):
     """Main recipe comparison: six 16-task recipes, three 112-task recipes, repeated base."""
-    rows = b.rows(EXP, "tab:learner-classes")
+    rows = b.rows(DETAIL, "tab:recipe-breakdown")
     spec = {"src.sr": 2, "src.r": 3, "src.k": 4, "src.h": 5, "src.f": 6,
             "ho.sr": 7, "ho.r": 8, "ho.k": 9, "ho.h": 10, "ho.f": 11,
             "cov.r": 12, "cov.h": 13, "unc.r": 14, "unc.h": 15}
-    lines = b.text(EXP).split("\n")
+    lines = b.text(DETAIL).split("\n")
     seen = {"s16": [], "s112": []}
     for row in rows:
         lineno, raw, cells = row
@@ -387,28 +396,28 @@ def recipe_table(b: Builder):
         scale = None
         for back in range(lineno - 1, 0, -1):
             head = lines[back - 1]
-            if "\\emph{16 source tasks;" in head:
+            if "\\emph{16 source tasks," in head:
                 scale = "s16"
                 break
-            if "\\emph{112 source tasks;" in head:
+            if "\\emph{112 source tasks," in head:
                 scale = "s112"
                 break
             if "\\emph{Actor routing" in head or "\\toprule" in head:
                 break
         first = clean(cells[0])
         if scale in ("s16", "s112") and re.fullmatch(r"[RL][123]", first):
-            b.cells(f"recipes.{scale}.{first}", EXP, row, spec)
+            b.cells(f"recipes.{scale}.{first}", DETAIL, row, spec)
             seen[scale].append(first)
             if scale == "s112":
-                b.cell_text(f"recipe_names.{first}", EXP, row, 1)
+                b.cell_text(f"recipe_names.{first}", DETAIL, row, 1)
         elif scale == "s112" and clean(cells[1]) == "Base, repeated run":
-            b.cells("recipes.s112.base_repeat", EXP, row,
+            b.cells("recipes.s112.base_repeat", DETAIL, row,
                     {k: v for k, v in spec.items() if not k.startswith("src.")})
             seen["s112"].append("base_repeat")
     if seen["s16"] != ["R1", "R2", "R3", "L1", "L2", "L3"]:
-        die(f"{EXP}: unexpected 16-task rows {seen['s16']}")
+        die(f"{DETAIL}: unexpected 16-task rows {seen['s16']}")
     if seen["s112"] != ["L1", "L2", "L3", "base_repeat"]:
-        die(f"{EXP}: unexpected 112-task rows {seen['s112']}")
+        die(f"{DETAIL}: unexpected 112-task rows {seen['s112']}")
     for scale, ids in (("s16", seen["s16"]), ("s112", RECIPES)):
         for rid in ids:
             for cohort in ("src", "ho"):
@@ -513,21 +522,207 @@ def breadth(b: Builder):
 
 
 def what_matters(b: Builder):
-    """The paper's summary table: factor, finding (the section column is mapped on the page)."""
-    n = 0
-    for lineno, raw, cells in b.rows(EXP, "tab:what-matters"):
-        if len(cells) != 3 or clean(cells[0]) == "Factor":
+    """Read the short concluding table and verify its destinations in the main text."""
+    rel = "sections/limitations.tex"
+    targets = {"Transfer": "libero-reference", "Scale": "scale", "Direction": "transfer-structure",
+               "Adaptation": "adaptation"}
+    found = []
+    for lineno, raw, cells in b.rows(rel):
+        factor = clean(cells[0])
+        if factor not in targets:
             continue
-        n += 1
-        src = {"source": EXP, "line": lineno, "match": raw}
-        m = re.fullmatch(r"\\ref\{(sec:[\w:-]+)\}", cells[2])
-        if not m:
-            die(f"{EXP}:{lineno}: unexpected section cell {cells[2]!r}")
-        b.set(f"what_matters.r{n:02d}.factor", clean(cells[0]), **src)
-        b.set(f"what_matters.r{n:02d}.finding", clean(cells[1]), **src)
-        b.set(f"what_matters.r{n:02d}.paper_section", m.group(1), **src)
-    if n < 6:
-        die(f"{EXP}: only {n} rows in the summary table")
+        found.append(factor)
+        key = f"what_matters.r{len(found):02d}"
+        src = {"source": rel, "line": lineno, "match": raw}
+        b.set(key+".factor", factor, **src)
+        b.set(key+".finding", clean(cells[1]), **src)
+        label = "sec:experiments:" + targets[factor]
+        _, entry = b.grab(EXP, r"\\label\{" + re.escape(label) + r"\}")
+        b.set(key+".paper_section", label, **entry)
+    if found != list(targets):
+        die(f"Unexpected conclusion rows: {found}")
+
+
+def editorial(b: Builder):
+    """Paired tests, reference atlas and exploratory contrasts, with protocol checks."""
+    rel = PUB+"sc_editorial.json"
+    def add(node, path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k != "inputs":
+                    add(v, path+[k])
+        else:
+            b.jnum("v2."+".".join(path), rel, path)
+    add(b.json(rel), [])
+    src = PUB+"sc_tasks.csv"
+    table = b.text(src).lstrip("\ufeff")
+    if b.files[src] != b.json(rel)["inputs"]["per-task.csv"]:
+        die("The task export and editorial summary use different inputs")
+    records = list(csv.DictReader(io.StringIO(table)))
+    for n, row in enumerate(records, 2):
+        key = "atlas.t"+row["task_id"]
+        entry = {"source":src, "line":n, "match":table.splitlines()[n-1]}
+        b.set(key+".name",row["task"],**entry)
+        b.set(key+".group",{"seen":"source","heldout":"held"}[row["partition"]],**entry)
+        b.set(key+".id",int(row["task_id"]),**entry)
+        for e in ("Base",*RECIPES):
+            v = int(row[e+"_successes"])
+            if int(row["trials_per_policy"])!=100 or not 0<=v<=100:
+                die("Unexpected reference denominator")
+            b.set(key+"."+e,v,**entry)
+    for group, code in [("source","src"),("held","ho")]:
+        sub = [t for t in b.data["atlas"].values() if t["group"]==group]
+        ref = b.data["v2"]["reference"][group]
+        if len(sub)!=ref["tasks"]:
+            die("Incomplete task atlas")
+        for e in ("Base",*RECIPES):
+            a = ref["results"][e]
+            sr = b.get(f"recipes.s112.{e}.{code}.sr") if e!="Base" else b.get("base.s112."+("heldout" if code=="ho" else "source"))
+            if abs(a["sr"]-sr)>.00501 or sum(t[e] for t in sub)!=a["successes"] or sum(t[e]>=b.get("v2.protocol.threshold") for t in sub)!=a["ge80"]:
+                die(f"Mismatch between article and task results {group}/{e}")
+        scale = b.data["v2"]["paired"][group]
+        for arm in scale["runs"].values():
+            change = (arm["half_count"]-arm["full_count"])*100/scale["paired"]
+            if abs(arm["difference"]-change)>1e-6:
+                die("Mismatched paired counts")
+        if abs(scale["diff"]["estimate"]-scale["fixed_diff"]["estimate"]-scale["interaction"]["estimate"])>1e-6:
+            die("Inconsistent scale interaction")
+    # The order of these rows follows the kitchen and study panels of the paper.
+    choice = "sections/supp_source_choice.tex"
+    rows = [r for r in b.rows(choice,"tab:source-choice") if r[2][0].isdigit()]
+    if len(rows)!=6:
+        die("Expected three training seeds on each of two panels")
+    for i,row in enumerate(rows):
+        seed = int(row[2][0])
+        if seed!=i%3:
+            die("Unexpected panel/seed order")
+        prefix = ("kitchen" if i<3 else "study")+f".s{seed}"
+        b.cells(prefix,choice,row,{"base":1,"neutral":2,"match":3,"scene":4})
+        numbers = re.findall(r'[-+]?\d+(?:\.\d+)?',clean(row[2][5]))
+        if len(numbers)!=3:
+            die("Invalid source-choice interval")
+        for tag,v in zip(["diff","lo","hi"],numbers):
+            b.set(prefix+"."+tag,float(v),source=choice,line=row[0],match=row[1])
+    b.prose(choice,r"Entries give successes out of (\d+)",["choice.starts"])
+    for side in ["kitchen","study"]:
+        for i in range(3):
+            v=b.data[side][f"s{i}"]
+            if abs(100*(v["match"]-v["scene"])/b.get("choice.starts")-v["diff"])>1e-6:
+                die("Source-choice counts do not reproduce published differences")
+    # Source and held-out results use identical panel depth. Reject the
+    # historical three-start source pilot and duplicated base rollouts.
+    rel8=PUB+"sc_transfer8_dev.csv"
+    raw8=b.text(rel8)
+    seen=set()
+    for line,r in enumerate(csv.DictReader(io.StringIO(raw8)),2):
+        group,ed,d=r["tasks"],r["editor"],r["deploy"]
+        base=ed=="Base"
+        if (r["study"]!="transfer8" or r["scale"]!=("bare" if base else "half")
+            or group not in ("source","held-out") or ed not in ("Base","E_A8","E_B8")
+            or d not in ("SFT","GRPO") or int(r["starts_per_task"])!=18
+            or int(r["editor_seeds"])!=(0 if base else 3) or int(r["repeats"])!=1
+            or int(r["task_count"])!=(16 if group=="source" else 18)):
+            die("Incorrect eight-action panel or condition")
+        n=int(r["task_count"])*18
+        size=n*(1 if base else 3)
+        if (int(r["unique_rollouts"])!=size or int(r["unique_starts"])!=n
+            or abs(100*int(r["raw_successes"])/size-float(r["success_percent"]))>1e-6
+            or abs(100*(int(r["rescued"])-int(r["harmed"]))/size-float(r["gain_pp"]))>1e-6):
+            die("Inconsistent paired counts in eight-action audit")
+        prefix="eight."+d+"."+ed+"."+group.replace("-out","")
+        ref8={"source":rel8,"line":line,"match":raw8.splitlines()[line-1]}
+        for k in ("task_count","starts_per_task","editor_seeds","tasks_ge80",
+                  "unique_starts","unique_rollouts","raw_successes","rescued","harmed",
+                  "same_first_pixels","different_first_pixels","unavailable_first_pixels"):
+            b.set(prefix+"."+k,int(r[k]),**ref8)
+        for k in (["success_percent","gain_pp"] if base else
+                  ["success_percent","gain_pp","lo95_pp","hi95_pp","same_first_gain_pp","task_only_lo95_pp","task_only_hi95_pp"]):
+            b.set(prefix+"."+k,float(r[k]),**ref8)
+        if sum(int(r[k]) for k in ("same_first_pixels","different_first_pixels","unavailable_first_pixels"))!=size:
+            die("Incorrect first-observation pairing")
+        if not base and float(r["gain_pp"])*float(r["same_first_gain_pp"])<=0:
+            die("Initial-observation sensitivity changed, revisit the text")
+        seen.add(prefix)
+    if len(seen)!=12:
+        die("Missing eight-action results")
+    for d,editors in b.data["eight"].items():
+        for ed,panel in editors.items():
+            for group,r in panel.items():
+                if abs(r["success_percent"]-editors["Base"][group]["success_percent"]-r["gain_pp"])>1e-6:
+                    die("Eight-action delta disagrees with frozen base")
+
+    relj=PUB+"sc_jerk8_dev.csv"
+    rawj=b.text(relj)
+    for line,r in enumerate(csv.DictReader(io.StringIO(rawj)),2):
+        prefix="motion."+r["deploy"]+"."+r["editor"]+"."+r["scale"]
+        src={"source":relj,"line":line,"match":rawj.splitlines()[line-1]}
+        if int(r["tasks"])!=18 or int(r["starts_per_task"])!=18 or int(r["unique_rollouts"])!=(
+                324 if r["editor"]=="Base" else 972):
+            die("Incomplete held-out motion panel")
+        for k in ("tasks","starts_per_task","unique_rollouts","windows"):
+            b.set(prefix+"."+k,int(r[k]),**src)
+        for k in ("mean_episode_rms_m_s3","pooled_rms_m_s3"):
+            b.set(prefix+"."+k,float(r[k]),**src)
+    if sum(v["unique_rollouts"] for x in b.data["motion"].values()
+           for y in x.values() for v in y.values())!=8424:
+        die("Unexpected matched motion coverage")
+
+    # The paper appendix reuses the same frozen editors. These diagnostics
+    # distinguish source-start exposure from task transfer, and match duration.
+    sourcefile = PUB + "sc_k5_exposure.csv"
+    raw = b.text(sourcefile)
+    expected = {t["id"] for t in b.data["atlas"].values() if t["group"] == "source"}
+    audited = set()
+    for line, r in enumerate(csv.DictReader(io.StringIO(raw)), 2):
+        e = r["editor"]
+        if (e in audited or r["training_seed"] != "0" or int(r["min_completed"]) < 1
+                or int(r["source_starts"]) != len(expected) * b.get("setup.states")
+                or r["source_starts_used"] != r["source_starts"]):
+            die("The training-start qualification for the reference editors needs revision")
+        audited.add(e)
+        b.set(f"exposure5.{e}.source_starts_used", int(r["source_starts_used"]),
+              source=sourcefile, line=line, match=raw.splitlines()[line-1])
+    if audited != set(RECIPES):
+        die("Incomplete reference-run training-start audit")
+    exposure = PUB + "sc_k8_exposure.csv"
+    raw = b.text(exposure)
+    covered = set()
+    for line, r in enumerate(csv.DictReader(io.StringIO(raw)), 2):
+        record = (r["editor"], int(r["seed"]))
+        if record in covered:
+            die("Duplicate editor exposure record")
+        covered.add(record)
+        if (int(r["source_starts"]) != b.get("eight.SFT.Base.source.unique_starts")
+                or r["source_starts_used"] != r["source_starts"]
+                or int(r["heldout_starts"]) != b.get("eight.SFT.Base.held.unique_starts")
+                or int(r["heldout_starts_used"]) != 0 or int(r["train_tasks"]) != 16
+                or int(r["min_visits"]) < 2 or int(r["train_controls"]) != 640000):
+            die("The training-start qualification in the eight-action study needs revision")
+        tag = f"exposure8.{record[0]}.s{record[1]}."
+        for k in ("source_starts_used", "heldout_starts_used", "min_visits", "max_visits"):
+            b.set(tag + k, int(r[k]), source=exposure, line=line, match=raw.splitlines()[line-1])
+    if covered != {(e, s) for e in ("E_A8", "E_B8") for s in range(3)}:
+        die("Incomplete training-start audit")
+    prefixfile = PUB + "sc_k8_prefix.csv"
+    raw = b.text(prefixfile)
+    for line, r in enumerate(csv.DictReader(io.StringIO(raw)), 2):
+        change = r["change"]
+        if (int(r["actions"]) != 64 or not 0 <= int(r["lower_rms"]) <= int(r["pairs"])
+                or change not in {"all", "failure_to_success", "success_to_failure"}):
+            die("Invalid equal-duration motion counts")
+        tag = "prefix8." + r["base"] + "." + r["editor"] + "." + change + "."
+        for k in ("actions", "pairs", "lower_rms"):
+            b.set(tag + k, int(r[k]), source=prefixfile, line=line, match=raw.splitlines()[line-1])
+        for k in ("full_rms", "half_rms"):
+            b.set(tag + k, float(r[k]), source=prefixfile, line=line, match=raw.splitlines()[line-1])
+    for base in ("SFT", "GRPO"):
+        for editor in ("E_A8", "E_B8"):
+            p = f"prefix8.{base}.{editor}."
+            n = b.get(p + "all.pairs")
+            if (n != b.get("motion." + base + "." + editor + ".full.unique_rollouts")
+                or n != b.get("motion." + base + "." + editor + ".half.unique_rollouts")
+                or b.get(p + "failure_to_success.pairs") + b.get(p + "success_to_failure.pairs") > n):
+                die("Equal-duration populations disagree with the full episodes")
 
 
 def per_task(b: Builder):
@@ -597,8 +792,6 @@ def structure(b: Builder):
     for r in RECIPES:
         b.cells(f"directions.{r}", rel, b.one_row(rows, r, rel), {"m10": 2, "m_for_85": 5})
     b.prose(rel, r"captures (\d+)\\% of held-out correction variance", ["directions.threshold"])
-    b.prose("figures/figure1_evidence/caption.tex",
-            r"capture ([\d.]+)\\% of the bounded editor's", ["directions.L3_sampled"])
     b.prose(EXP, r"([\d.]+)\\% of its recorded gripper commands are clipped",
             ["corr_size.gripper_clipped"])
 
@@ -682,7 +875,10 @@ def correction_size(b: Builder):
                    ["l2_interventions", "cohorts", "all18", cohort, "vs_samehost_orig_l3_pp", "diff_pp"], places=2)
     b.cells("scaling", APP_EXP, b.one_row(shares, "Original", APP_EXP), {"pairs": 1, "base": 2})
 
+    pooled = SW + "table3_scaling_body.tex"
+    scale_rows = b.rows(pooled)
     rel = SW + "corrsize_dose.tex"
+    b.prose(rel, r"first pass, (\d+) pairs per cell", ["dose.pairs"])
     recipe = None
     n = 0
     for row in b.rows(rel):
@@ -702,7 +898,21 @@ def correction_size(b: Builder):
         b.set(prefix + ".alpha", float(alpha), source=rel, line=lineno, match=raw)
         b.cells(prefix, rel, row, {"b1.sr": 2, "b1.r": 3, "b1.h": 4, "b1.gain": 5,
                                    "b2.sr": 7, "b2.r": 8, "b2.h": 9, "b2.gain": 10})
-        for stat in ("sr", "h", "r"):
+        # Every batch has enough display precision to recover each success count.
+        # Check the paper's pooled cell against those counts before using it.
+        row_mean = b.one_row(scale_rows, re.escape(f"{float(alpha):g}"), pooled)
+        b.cells(prefix + ".mean", pooled, row_mean, {"sr": 2 * int(recipe[1:]) - 1})
+        size = int(b.get("dose.pairs"))
+        counts = []
+        for batch in ("b1", "b2"):
+            rate = b.get(f"{prefix}.{batch}.sr")
+            count = round(rate * size / 100)
+            if half_up(count * 100 / size, 2) != rate:
+                die(f"unrecoverable success count {prefix} {batch}")
+            counts.append(count)
+        if half_up(sum(counts) * 50 / size, 2) != b.get(prefix + ".mean.sr"):
+            die(f"pooled success rate mismatch for {prefix}")
+        for stat in ("h", "r"):
             keys = [f"{prefix}.b1.{stat}", f"{prefix}.b2.{stat}"]
             b.derive(f"{prefix}.mean.{stat}",
                      float((dnum(b.get(keys[0])) + dnum(b.get(keys[1]))) / 2),
@@ -713,7 +923,6 @@ def correction_size(b: Builder):
     num = SW + "corrsize_numbers.tex"
     b.macro("dose.base.b1", num, "SWcsBaseOne")
     b.macro("dose.base.b2", num, "SWcsBaseTwo")
-    b.prose(rel, r"first pass, (\d+) pairs per cell", ["dose.pairs"])
     for r, name in zip(RECIPES, ("Lone", "Ltwo", "Lthree")):
         b.macro(f"dose.{r}.half_pooled.d", num, f"SWcsHalfPooled{name}")
         b.macro_ci(f"dose.{r}.half_pooled", num, f"SWcsHalfPooledCI{name}")
@@ -1522,6 +1731,7 @@ def build(root: Path, additions: Path) -> Builder:
         recipe_table(b)
         breadth(b)
         what_matters(b)
+        editorial(b)
         per_task(b)
         structure(b)
         correction_size(b)
@@ -1542,9 +1752,9 @@ def build(root: Path, additions: Path) -> Builder:
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--paper-root", default=None,
-                    help="root of the paper sources (read-only); default: $SC_PAPER_ROOT")
+                    help="root of the paper sources (read-only); default: $PTE_PAPER_ROOT")
     ap.add_argument("--additions", default=None,
-                    help="public-additions ZIP or extracted directory (read-only); default: $SC_ADDITIONS_PATH")
+                    help="public-additions ZIP or extracted directory (read-only); default: $PTE_ADDITIONS_PATH")
     ap.add_argument("--check", action="store_true",
                     help="do not write; fail if data/site_data.json differs from a fresh "
                          "build, and report whether data/ledger.json is current")

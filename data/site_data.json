@@ -1,6 +1,8 @@
 {
  "paper": {
-  "title": "Sharing Corrections across Tasks: A Study of Generalizable Action Editing for Pretrained Robot Policies"
+  "title": "Pretrain the Editor: Towards Generalizable Action Editing for Robot Foundation Models",
+  "main_title": "Pretrain the Editor",
+  "subtitle": "Towards Generalizable Action Editing for Robot Foundation Models"
  },
  "colors": {
   "rescuecol": "#168979",
@@ -439,59 +441,2251 @@
  },
  "what_matters": {
   "r01": {
-   "factor": "Source breadth",
-   "finding": "Rescue grows and harm falls with it",
+   "factor": "Transfer",
+   "finding": "All three editors trained on 112 tasks improve held-out success without updates.",
    "paper_section": "sec:experiments:libero-reference"
   },
   "r02": {
-   "factor": "Source-task success",
-   "finding": "Does not predict the held-out ranking",
-   "paper_section": "sec:experiments:design"
+   "factor": "Scale",
+   "finding": "Halving corrections lowers source success but raises held-out success.",
+   "paper_section": "sec:experiments:scale"
   },
   "r03": {
-   "factor": "Base competence",
-   "finding": "Gains concentrate where the base fails",
-   "paper_section": "sec:experiments:libero-reference"
+   "factor": "Direction",
+   "finding": "The benefit of adapting arm direction depends on adapting magnitude.",
+   "paper_section": "sec:experiments:transfer-structure"
   },
   "r04": {
-   "factor": "Correction size",
-   "finding": "Halving it lowers harm under every recipe",
-   "paper_section": "sec:experiments:transfer-structure"
-  },
-  "r05": {
-   "factor": "Penalty or bounds",
-   "finding": "Soft penalties harm less",
-   "paper_section": "sec:experiments:design"
-  },
-  "r06": {
-   "factor": "Fixed offset",
-   "finding": "Explains the bounded editor's transfer only",
-   "paper_section": "sec:experiments:transfer-structure"
-  },
-  "r07": {
-   "factor": "Live vision",
-   "finding": "Every editor depends on it",
-   "paper_section": "sec:experiments:transfer-structure"
-  },
-  "r08": {
-   "factor": "Instruction",
-   "finding": "No measurable effect on the correction",
-   "paper_section": "sec:experiments:transfer-structure"
-  },
-  "r09": {
-   "factor": "Pretraining",
-   "finding": "Halves critic loss; AUC rises only with bounds",
+   "factor": "Adaptation",
+   "finding": "Pretraining lowers critic loss but does not consistently speed up learning.",
    "paper_section": "sec:experiments:adaptation"
+  }
+ },
+ "v2": {
+  "reference": {
+   "source": {
+    "tasks": 112,
+    "trials": 11200,
+    "results": {
+     "Base": {
+      "successes": 2138,
+      "sr": 19.08928571,
+      "ge80": 1,
+      "improved": 0
+     },
+     "L1": {
+      "successes": 10609,
+      "sr": 94.72321429,
+      "ge80": 107,
+      "improved": 112
+     },
+     "L2": {
+      "successes": 10606,
+      "sr": 94.69642857,
+      "ge80": 107,
+      "improved": 112
+     },
+     "L3": {
+      "successes": 10478,
+      "sr": 93.55357143,
+      "ge80": 107,
+      "improved": 112
+     }
+    }
+   },
+   "held": {
+    "tasks": 18,
+    "trials": 1800,
+    "results": {
+     "Base": {
+      "successes": 420,
+      "sr": 23.33333333,
+      "ge80": 0,
+      "improved": 0
+     },
+     "L1": {
+      "successes": 1036,
+      "sr": 57.55555556,
+      "ge80": 7,
+      "improved": 16
+     },
+     "L2": {
+      "successes": 966,
+      "sr": 53.66666667,
+      "ge80": 6,
+      "improved": 16
+     },
+     "L3": {
+      "successes": 900,
+      "sr": 50.0,
+      "ge80": 5,
+      "improved": 12
+     }
+    }
+   }
   },
-  "r10": {
-   "factor": "Source replay",
-   "finding": "Doubles L2 retention; L3 below base",
-   "paper_section": "sec:experiments:adaptation"
+  "paired": {
+   "source": {
+    "full": {
+     "estimate": 93.65079365,
+     "low": 91.61706349,
+     "high": 95.53571429
+    },
+    "half": {
+     "estimate": 85.06944444,
+     "low": 81.54761905,
+     "high": 88.34325397
+    },
+    "diff": {
+     "estimate": -8.58134921,
+     "low": -11.25992063,
+     "high": -6.0515873
+    },
+    "rescue_change": {
+     "estimate": -8.13492063,
+     "low": -10.81349206,
+     "high": -5.6547619
+    },
+    "harm_change": {
+     "estimate": 0.44642857,
+     "low": -0.0,
+     "high": 1.04166667
+    },
+    "fixed_full": {
+     "estimate": 32.98611111,
+     "low": 26.88492063,
+     "high": 39.28571429
+    },
+    "fixed_half": {
+     "estimate": 33.7797619,
+     "low": 27.62896825,
+     "high": 39.98015873
+    },
+    "fixed_diff": {
+     "estimate": 0.79365079,
+     "low": -2.08333333,
+     "high": 3.67063492
+    },
+    "interaction": {
+     "estimate": -9.375,
+     "low": -13.19568452,
+     "high": -5.55555556
+    },
+    "live_gap_full": {
+     "estimate": 60.66468254,
+     "low": 54.81150794,
+     "high": 66.3702877
+    },
+    "live_gap_half": {
+     "estimate": 51.28968254,
+     "low": 45.83333333,
+     "high": 56.74603175
+    },
+    "base": {
+     "estimate": 18.45238095,
+     "low": 12.79761905,
+     "high": 24.4047619
+    },
+    "full_rescue": {
+     "estimate": 75.49603175,
+     "low": 69.79166667,
+     "high": 80.80357143
+    },
+    "half_rescue": {
+     "estimate": 67.36111111,
+     "low": 61.75595238,
+     "high": 72.71825397
+    },
+    "full_harm": {
+     "estimate": 0.29761905,
+     "low": 0.04960317,
+     "high": 0.64484127
+    },
+    "half_harm": {
+     "estimate": 0.74404762,
+     "low": 0.1984127,
+     "high": 1.43849206
+    },
+    "tasks": 112,
+    "starts": 3,
+    "paired": 336,
+    "improved_tasks": 11,
+    "runs": {
+     "L1s0": {
+      "full_count": 320,
+      "half_count": 293,
+      "difference": -8.03571429
+     },
+     "L1s1": {
+      "full_count": 315,
+      "half_count": 291,
+      "difference": -7.14285714
+     },
+     "L2s0": {
+      "full_count": 320,
+      "half_count": 286,
+      "difference": -10.11904762
+     },
+     "L2s1": {
+      "full_count": 313,
+      "half_count": 287,
+      "difference": -7.73809524
+     },
+     "L3s0": {
+      "full_count": 312,
+      "half_count": 278,
+      "difference": -10.11904762
+     },
+     "L3s1": {
+      "full_count": 308,
+      "half_count": 280,
+      "difference": -8.33333333
+     }
+    }
+   },
+   "held": {
+    "full": {
+     "estimate": 47.99382716,
+     "low": 35.28806584,
+     "high": 61.36831276
+    },
+    "half": {
+     "estimate": 56.32716049,
+     "low": 44.65020576,
+     "high": 68.05555556
+    },
+    "diff": {
+     "estimate": 8.33333333,
+     "low": 3.03497942,
+     "high": 13.22016461
+    },
+    "rescue_change": {
+     "estimate": 4.78395062,
+     "low": 0.51440329,
+     "high": 8.89917695
+    },
+    "harm_change": {
+     "estimate": -3.54938272,
+     "low": -6.27572016,
+     "high": -1.08024691
+    },
+    "fixed_full": {
+     "estimate": 42.79835391,
+     "low": 29.37242798,
+     "high": 56.32716049
+    },
+    "fixed_half": {
+     "estimate": 41.15226337,
+     "low": 27.88065844,
+     "high": 54.7337963
+    },
+    "fixed_diff": {
+     "estimate": -1.64609053,
+     "low": -5.40123457,
+     "high": 1.95473251
+    },
+    "interaction": {
+     "estimate": 9.97942387,
+     "low": 4.32098765,
+     "high": 15.68930041
+    },
+    "live_gap_full": {
+     "estimate": 5.19547325,
+     "low": -6.22427984,
+     "high": 17.49099794
+    },
+    "live_gap_half": {
+     "estimate": 15.17489712,
+     "low": 6.12139918,
+     "high": 25.25720165
+    },
+    "base": {
+     "estimate": 23.7654321,
+     "low": 12.03703704,
+     "high": 37.03703704
+    },
+    "full_rescue": {
+     "estimate": 33.48765432,
+     "low": 23.2497428,
+     "high": 44.90740741
+    },
+    "half_rescue": {
+     "estimate": 38.27160494,
+     "low": 28.90946502,
+     "high": 48.25102881
+    },
+    "full_harm": {
+     "estimate": 9.25925926,
+     "low": 4.11522634,
+     "high": 15.17489712
+    },
+    "half_harm": {
+     "estimate": 5.70987654,
+     "low": 2.57201646,
+     "high": 9.56790123
+    },
+    "tasks": 18,
+    "starts": 18,
+    "paired": 324,
+    "improved_tasks": 15,
+    "runs": {
+     "L1s0": {
+      "full_count": 188,
+      "half_count": 203,
+      "difference": 4.62962963
+     },
+     "L1s1": {
+      "full_count": 151,
+      "half_count": 158,
+      "difference": 2.16049383
+     },
+     "L2s0": {
+      "full_count": 180,
+      "half_count": 189,
+      "difference": 2.77777778
+     },
+     "L2s1": {
+      "full_count": 169,
+      "half_count": 199,
+      "difference": 9.25925926
+     },
+     "L3s0": {
+      "full_count": 157,
+      "half_count": 186,
+      "difference": 8.95061728
+     },
+     "L3s1": {
+      "full_count": 88,
+      "half_count": 160,
+      "difference": 22.22222222
+     }
+    }
+   },
+   "common_ids": {
+    "full": {
+     "estimate": 45.67901235,
+     "low": 30.86419753,
+     "high": 60.49382716
+    },
+    "half": {
+     "estimate": 53.08641975,
+     "low": 37.65432099,
+     "high": 67.59259259
+    },
+    "diff": {
+     "estimate": 7.40740741,
+     "low": -0.30864198,
+     "high": 14.82253086
+    },
+    "rescue_change": {
+     "estimate": 1.85185185,
+     "low": -4.32098765,
+     "high": 8.33333333
+    },
+    "harm_change": {
+     "estimate": -5.55555556,
+     "low": -10.80246914,
+     "high": -1.2345679
+    },
+    "fixed_full": {
+     "estimate": 44.44444444,
+     "low": 28.08641975,
+     "high": 60.49382716
+    },
+    "fixed_half": {
+     "estimate": 41.66666667,
+     "low": 24.69135802,
+     "high": 58.33333333
+    },
+    "fixed_diff": {
+     "estimate": -2.77777778,
+     "low": -8.95061728,
+     "high": 3.08641975
+    },
+    "interaction": {
+     "estimate": 10.18518519,
+     "low": 0.61728395,
+     "high": 20.0617284
+    },
+    "live_gap_full": {
+     "estimate": 1.2345679,
+     "low": -12.03703704,
+     "high": 16.35802469
+    },
+    "live_gap_half": {
+     "estimate": 11.41975309,
+     "low": 0.30864198,
+     "high": 24.07407407
+    },
+    "base": {
+     "estimate": 25.92592593,
+     "low": 9.25925926,
+     "high": 44.44444444
+    },
+    "full_rescue": {
+     "estimate": 32.09876543,
+     "low": 16.66666667,
+     "high": 48.7654321
+    },
+    "half_rescue": {
+     "estimate": 33.95061728,
+     "low": 18.51851852,
+     "high": 50.0
+    },
+    "full_harm": {
+     "estimate": 12.34567901,
+     "low": 3.08641975,
+     "high": 23.45679012
+    },
+    "half_harm": {
+     "estimate": 6.79012346,
+     "low": 1.54320988,
+     "high": 13.58024691
+    },
+    "tasks": 18,
+    "starts": 3,
+    "paired": 54,
+    "improved_tasks": 11,
+    "runs": {
+     "L1s0": {
+      "full_count": 28,
+      "half_count": 31,
+      "difference": 5.55555556
+     },
+     "L1s1": {
+      "full_count": 28,
+      "half_count": 29,
+      "difference": 1.85185185
+     },
+     "L2s0": {
+      "full_count": 27,
+      "half_count": 31,
+      "difference": 7.40740741
+     },
+     "L2s1": {
+      "full_count": 25,
+      "half_count": 31,
+      "difference": 11.11111111
+     },
+     "L3s0": {
+      "full_count": 26,
+      "half_count": 27,
+      "difference": 1.85185185
+     },
+     "L3s1": {
+      "full_count": 14,
+      "half_count": 23,
+      "difference": 16.66666667
+     }
+    }
+   }
   },
-  "r11": {
-   "factor": "MoE vs. MLP actor",
-   "finding": "No effect established (16 tasks)",
-   "paper_section": "sec:experiments:design"
+  "direction": {
+   "L1": {
+    "live_vs_fixed": {
+     "estimate": 18.6728,
+     "low": 8.642,
+     "high": 29.6296
+    },
+    "current_norm": {
+     "estimate": 32.4074,
+     "low": 21.7554,
+     "high": 43.8272
+    },
+    "fixed_norm": {
+     "estimate": 0.7716,
+     "low": -5.5556,
+     "high": 7.4074
+    },
+    "interaction": {
+     "estimate": 31.6358,
+     "low": 18.8272,
+     "high": 45.3704
+    }
+   },
+   "L2": {
+    "live_vs_fixed": {
+     "estimate": 19.7531,
+     "low": 10.0309,
+     "high": 31.1728
+    },
+    "current_norm": {
+     "estimate": 33.0247,
+     "low": 21.2963,
+     "high": 45.9877
+    },
+    "fixed_norm": {
+     "estimate": -5.2469,
+     "low": -11.7284,
+     "high": 0.6173
+    },
+    "interaction": {
+     "estimate": 38.2716,
+     "low": 25.9259,
+     "high": 51.3927
+    }
+   },
+   "L3": {
+    "live_vs_fixed": {
+     "estimate": 7.0988,
+     "low": -5.2469,
+     "high": 20.3704
+    },
+    "current_norm": {
+     "estimate": 39.0432,
+     "low": 27.6235,
+     "high": 50.3086
+    },
+    "fixed_norm": {
+     "estimate": 2.9321,
+     "low": -8.642,
+     "high": 14.6605
+    },
+    "interaction": {
+     "estimate": 36.1111,
+     "low": 23.1443,
+     "high": 48.6111
+    }
+   }
+  },
+  "protocol": {
+   "training_seeds": 2,
+   "recipes": 3,
+   "bootstrap": 20000,
+   "direction_bootstrap": 5000,
+   "threshold": 80
+  }
+ },
+ "atlas": {
+  "t0": {
+   "name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 0,
+   "Base": 77,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t1": {
+   "name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+   "group": "source",
+   "id": 1,
+   "Base": 18,
+   "L1": 92,
+   "L2": 89,
+   "L3": 88
+  },
+  "t2": {
+   "name": "KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 2,
+   "Base": 27,
+   "L1": 100,
+   "L2": 100,
+   "L3": 98
+  },
+  "t3": {
+   "name": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+   "group": "held",
+   "id": 3,
+   "Base": 6,
+   "L1": 62,
+   "L2": 72,
+   "L3": 84
+  },
+  "t4": {
+   "name": "KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it",
+   "group": "source",
+   "id": 4,
+   "Base": 2,
+   "L1": 95,
+   "L2": 92,
+   "L3": 90
+  },
+  "t5": {
+   "name": "KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it",
+   "group": "source",
+   "id": 5,
+   "Base": 18,
+   "L1": 99,
+   "L2": 97,
+   "L3": 96
+  },
+  "t6": {
+   "name": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 6,
+   "Base": 1,
+   "L1": 99,
+   "L2": 78,
+   "L3": 86
+  },
+  "t7": {
+   "name": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 7,
+   "Base": 10,
+   "L1": 98,
+   "L2": 87,
+   "L3": 98
+  },
+  "t8": {
+   "name": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+   "group": "source",
+   "id": 8,
+   "Base": 0,
+   "L1": 84,
+   "L2": 71,
+   "L3": 90
+  },
+  "t9": {
+   "name": "KITCHEN_SCENE1_put_the_black_bowl_on_the_plate",
+   "group": "held",
+   "id": 9,
+   "Base": 2,
+   "L1": 39,
+   "L2": 24,
+   "L3": 76
+  },
+  "t10": {
+   "name": "KITCHEN_SCENE1_put_the_black_bowl_on_top_of_the_cabinet",
+   "group": "source",
+   "id": 10,
+   "Base": 6,
+   "L1": 100,
+   "L2": 100,
+   "L3": 98
+  },
+  "t11": {
+   "name": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 11,
+   "Base": 4,
+   "L1": 82,
+   "L2": 89,
+   "L3": 93
+  },
+  "t12": {
+   "name": "KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+   "group": "source",
+   "id": 12,
+   "Base": 3,
+   "L1": 95,
+   "L2": 93,
+   "L3": 98
+  },
+  "t13": {
+   "name": "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+   "group": "source",
+   "id": 13,
+   "Base": 7,
+   "L1": 96,
+   "L2": 85,
+   "L3": 89
+  },
+  "t14": {
+   "name": "KITCHEN_SCENE2_put_the_middle_black_bowl_on_the_plate",
+   "group": "source",
+   "id": 14,
+   "Base": 21,
+   "L1": 98,
+   "L2": 100,
+   "L3": 98
+  },
+  "t15": {
+   "name": "KITCHEN_SCENE2_put_the_middle_black_bowl_on_top_of_the_cabinet",
+   "group": "source",
+   "id": 15,
+   "Base": 44,
+   "L1": 100,
+   "L2": 100,
+   "L3": 99
+  },
+  "t16": {
+   "name": "KITCHEN_SCENE2_stack_the_black_bowl_at_the_front_on_the_black_bowl_in_the_middle",
+   "group": "held",
+   "id": 16,
+   "Base": 7,
+   "L1": 20,
+   "L2": 18,
+   "L3": 6
+  },
+  "t17": {
+   "name": "KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+   "group": "source",
+   "id": 17,
+   "Base": 4,
+   "L1": 91,
+   "L2": 100,
+   "L3": 95
+  },
+  "t18": {
+   "name": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "group": "source",
+   "id": 18,
+   "Base": 1,
+   "L1": 89,
+   "L2": 90,
+   "L3": 94
+  },
+  "t19": {
+   "name": "KITCHEN_SCENE3_put_the_moka_pot_on_the_stove",
+   "group": "source",
+   "id": 19,
+   "Base": 11,
+   "L1": 96,
+   "L2": 97,
+   "L3": 89
+  },
+  "t20": {
+   "name": "KITCHEN_SCENE3_turn_on_the_stove",
+   "group": "source",
+   "id": 20,
+   "Base": 66,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t21": {
+   "name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "group": "source",
+   "id": 21,
+   "Base": 5,
+   "L1": 92,
+   "L2": 96,
+   "L3": 91
+  },
+  "t22": {
+   "name": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 22,
+   "Base": 21,
+   "L1": 93,
+   "L2": 99,
+   "L3": 91
+  },
+  "t23": {
+   "name": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer",
+   "group": "source",
+   "id": 23,
+   "Base": 1,
+   "L1": 77,
+   "L2": 90,
+   "L3": 82
+  },
+  "t24": {
+   "name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 24,
+   "Base": 6,
+   "L1": 100,
+   "L2": 98,
+   "L3": 95
+  },
+  "t25": {
+   "name": "KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+   "group": "source",
+   "id": 25,
+   "Base": 5,
+   "L1": 100,
+   "L2": 100,
+   "L3": 92
+  },
+  "t26": {
+   "name": "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 26,
+   "Base": 25,
+   "L1": 91,
+   "L2": 94,
+   "L3": 84
+  },
+  "t27": {
+   "name": "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+   "group": "source",
+   "id": 27,
+   "Base": 0,
+   "L1": 95,
+   "L2": 78,
+   "L3": 85
+  },
+  "t28": {
+   "name": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 28,
+   "Base": 4,
+   "L1": 99,
+   "L2": 100,
+   "L3": 100
+  },
+  "t29": {
+   "name": "KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 29,
+   "Base": 4,
+   "L1": 98,
+   "L2": 100,
+   "L3": 100
+  },
+  "t30": {
+   "name": "KITCHEN_SCENE5_put_the_black_bowl_on_the_plate",
+   "group": "source",
+   "id": 30,
+   "Base": 0,
+   "L1": 94,
+   "L2": 96,
+   "L3": 97
+  },
+  "t31": {
+   "name": "KITCHEN_SCENE5_put_the_black_bowl_on_top_of_the_cabinet",
+   "group": "source",
+   "id": 31,
+   "Base": 7,
+   "L1": 93,
+   "L2": 99,
+   "L3": 89
+  },
+  "t32": {
+   "name": "KITCHEN_SCENE5_put_the_ketchup_in_the_top_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 32,
+   "Base": 0,
+   "L1": 61,
+   "L2": 88,
+   "L3": 80
+  },
+  "t33": {
+   "name": "KITCHEN_SCENE6_close_the_microwave",
+   "group": "source",
+   "id": 33,
+   "Base": 0,
+   "L1": 91,
+   "L2": 87,
+   "L3": 79
+  },
+  "t34": {
+   "name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+   "group": "source",
+   "id": 34,
+   "Base": 37,
+   "L1": 99,
+   "L2": 98,
+   "L3": 95
+  },
+  "t35": {
+   "name": "KITCHEN_SCENE7_open_the_microwave",
+   "group": "source",
+   "id": 35,
+   "Base": 39,
+   "L1": 95,
+   "L2": 99,
+   "L3": 98
+  },
+  "t36": {
+   "name": "KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+   "group": "source",
+   "id": 36,
+   "Base": 3,
+   "L1": 96,
+   "L2": 96,
+   "L3": 96
+  },
+  "t37": {
+   "name": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+   "group": "source",
+   "id": 37,
+   "Base": 1,
+   "L1": 95,
+   "L2": 93,
+   "L3": 97
+  },
+  "t38": {
+   "name": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+   "group": "held",
+   "id": 38,
+   "Base": 1,
+   "L1": 61,
+   "L2": 27,
+   "L3": 1
+  },
+  "t39": {
+   "name": "KITCHEN_SCENE8_turn_off_the_stove",
+   "group": "held",
+   "id": 39,
+   "Base": 5,
+   "L1": 11,
+   "L2": 35,
+   "L3": 37
+  },
+  "t40": {
+   "name": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+   "group": "source",
+   "id": 40,
+   "Base": 0,
+   "L1": 89,
+   "L2": 94,
+   "L3": 93
+  },
+  "t41": {
+   "name": "KITCHEN_SCENE9_put_the_frying_pan_on_top_of_the_cabinet",
+   "group": "source",
+   "id": 41,
+   "Base": 7,
+   "L1": 98,
+   "L2": 99,
+   "L3": 96
+  },
+  "t42": {
+   "name": "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+   "group": "held",
+   "id": 42,
+   "Base": 0,
+   "L1": 89,
+   "L2": 85,
+   "L3": 82
+  },
+  "t43": {
+   "name": "KITCHEN_SCENE9_put_the_white_bowl_on_top_of_the_cabinet",
+   "group": "source",
+   "id": 43,
+   "Base": 11,
+   "L1": 98,
+   "L2": 98,
+   "L3": 93
+  },
+  "t44": {
+   "name": "KITCHEN_SCENE9_turn_on_the_stove",
+   "group": "source",
+   "id": 44,
+   "Base": 31,
+   "L1": 100,
+   "L2": 99,
+   "L3": 92
+  },
+  "t45": {
+   "name": "KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "group": "source",
+   "id": 45,
+   "Base": 1,
+   "L1": 94,
+   "L2": 96,
+   "L3": 89
+  },
+  "t46": {
+   "name": "LIVING_ROOM_SCENE1_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 46,
+   "Base": 10,
+   "L1": 98,
+   "L2": 96,
+   "L3": 94
+  },
+  "t47": {
+   "name": "LIVING_ROOM_SCENE1_pick_up_the_cream_cheese_box_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 47,
+   "Base": 22,
+   "L1": 100,
+   "L2": 98,
+   "L3": 98
+  },
+  "t48": {
+   "name": "LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 48,
+   "Base": 12,
+   "L1": 94,
+   "L2": 96,
+   "L3": 100
+  },
+  "t49": {
+   "name": "LIVING_ROOM_SCENE1_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 49,
+   "Base": 0,
+   "L1": 94,
+   "L2": 96,
+   "L3": 94
+  },
+  "t50": {
+   "name": "LIVING_ROOM_SCENE2_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 50,
+   "Base": 2,
+   "L1": 96,
+   "L2": 98,
+   "L3": 98
+  },
+  "t51": {
+   "name": "LIVING_ROOM_SCENE2_pick_up_the_butter_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 51,
+   "Base": 2,
+   "L1": 96,
+   "L2": 86,
+   "L3": 84
+  },
+  "t52": {
+   "name": "LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 52,
+   "Base": 4,
+   "L1": 94,
+   "L2": 100,
+   "L3": 98
+  },
+  "t53": {
+   "name": "LIVING_ROOM_SCENE2_pick_up_the_orange_juice_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 53,
+   "Base": 8,
+   "L1": 100,
+   "L2": 94,
+   "L3": 92
+  },
+  "t54": {
+   "name": "LIVING_ROOM_SCENE2_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+   "group": "source",
+   "id": 54,
+   "Base": 40,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t55": {
+   "name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 55,
+   "Base": 4,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t56": {
+   "name": "LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 56,
+   "Base": 36,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t57": {
+   "name": "LIVING_ROOM_SCENE3_pick_up_the_cream_cheese_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 57,
+   "Base": 4,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t58": {
+   "name": "LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 58,
+   "Base": 2,
+   "L1": 94,
+   "L2": 98,
+   "L3": 96
+  },
+  "t59": {
+   "name": "LIVING_ROOM_SCENE3_pick_up_the_tomato_sauce_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 59,
+   "Base": 36,
+   "L1": 100,
+   "L2": 98,
+   "L3": 100
+  },
+  "t60": {
+   "name": "LIVING_ROOM_SCENE4_pick_up_the_black_bowl_on_the_left_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 60,
+   "Base": 14,
+   "L1": 100,
+   "L2": 98,
+   "L3": 98
+  },
+  "t61": {
+   "name": "LIVING_ROOM_SCENE4_pick_up_the_chocolate_pudding_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 61,
+   "Base": 0,
+   "L1": 100,
+   "L2": 100,
+   "L3": 82
+  },
+  "t62": {
+   "name": "LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray",
+   "group": "source",
+   "id": 62,
+   "Base": 20,
+   "L1": 84,
+   "L2": 94,
+   "L3": 84
+  },
+  "t63": {
+   "name": "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+   "group": "source",
+   "id": 63,
+   "Base": 0,
+   "L1": 84,
+   "L2": 86,
+   "L3": 82
+  },
+  "t64": {
+   "name": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+   "group": "source",
+   "id": 64,
+   "Base": 0,
+   "L1": 74,
+   "L2": 72,
+   "L3": 86
+  },
+  "t65": {
+   "name": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+   "group": "source",
+   "id": 65,
+   "Base": 30,
+   "L1": 100,
+   "L2": 100,
+   "L3": 98
+  },
+  "t66": {
+   "name": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate",
+   "group": "source",
+   "id": 66,
+   "Base": 20,
+   "L1": 98,
+   "L2": 94,
+   "L3": 96
+  },
+  "t67": {
+   "name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate",
+   "group": "source",
+   "id": 67,
+   "Base": 20,
+   "L1": 94,
+   "L2": 100,
+   "L3": 96
+  },
+  "t68": {
+   "name": "LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+   "group": "source",
+   "id": 68,
+   "Base": 46,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t69": {
+   "name": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate",
+   "group": "held",
+   "id": 69,
+   "Base": 56,
+   "L1": 98,
+   "L2": 94,
+   "L3": 72
+  },
+  "t70": {
+   "name": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "group": "held",
+   "id": 70,
+   "Base": 76,
+   "L1": 84,
+   "L2": 90,
+   "L3": 56
+  },
+  "t71": {
+   "name": "LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate",
+   "group": "held",
+   "id": 71,
+   "Base": 52,
+   "L1": 98,
+   "L2": 90,
+   "L3": 68
+  },
+  "t72": {
+   "name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate",
+   "group": "held",
+   "id": 72,
+   "Base": 0,
+   "L1": 88,
+   "L2": 26,
+   "L3": 80
+  },
+  "t73": {
+   "name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+   "group": "source",
+   "id": 73,
+   "Base": 12,
+   "L1": 84,
+   "L2": 91,
+   "L3": 92
+  },
+  "t74": {
+   "name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+   "group": "source",
+   "id": 74,
+   "Base": 34,
+   "L1": 95,
+   "L2": 100,
+   "L3": 96
+  },
+  "t75": {
+   "name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+   "group": "source",
+   "id": 75,
+   "Base": 0,
+   "L1": 73,
+   "L2": 85,
+   "L3": 84
+  },
+  "t76": {
+   "name": "STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+   "group": "source",
+   "id": 76,
+   "Base": 14,
+   "L1": 98,
+   "L2": 92,
+   "L3": 93
+  },
+  "t77": {
+   "name": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+   "group": "source",
+   "id": 77,
+   "Base": 26,
+   "L1": 97,
+   "L2": 95,
+   "L3": 94
+  },
+  "t78": {
+   "name": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+   "group": "source",
+   "id": 78,
+   "Base": 24,
+   "L1": 90,
+   "L2": 95,
+   "L3": 94
+  },
+  "t79": {
+   "name": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+   "group": "source",
+   "id": 79,
+   "Base": 10,
+   "L1": 100,
+   "L2": 100,
+   "L3": 97
+  },
+  "t80": {
+   "name": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+   "group": "source",
+   "id": 80,
+   "Base": 7,
+   "L1": 90,
+   "L2": 92,
+   "L3": 95
+  },
+  "t81": {
+   "name": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+   "group": "source",
+   "id": 81,
+   "Base": 15,
+   "L1": 97,
+   "L2": 91,
+   "L3": 97
+  },
+  "t82": {
+   "name": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+   "group": "source",
+   "id": 82,
+   "Base": 22,
+   "L1": 100,
+   "L2": 100,
+   "L3": 98
+  },
+  "t83": {
+   "name": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+   "group": "source",
+   "id": 83,
+   "Base": 15,
+   "L1": 95,
+   "L2": 80,
+   "L3": 89
+  },
+  "t84": {
+   "name": "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+   "group": "source",
+   "id": 84,
+   "Base": 41,
+   "L1": 99,
+   "L2": 100,
+   "L3": 94
+  },
+  "t85": {
+   "name": "STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy",
+   "group": "source",
+   "id": 85,
+   "Base": 11,
+   "L1": 97,
+   "L2": 96,
+   "L3": 99
+  },
+  "t86": {
+   "name": "STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+   "group": "source",
+   "id": 86,
+   "Base": 27,
+   "L1": 95,
+   "L2": 90,
+   "L3": 91
+  },
+  "t87": {
+   "name": "STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf",
+   "group": "source",
+   "id": 87,
+   "Base": 11,
+   "L1": 94,
+   "L2": 99,
+   "L3": 93
+  },
+  "t88": {
+   "name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf",
+   "group": "source",
+   "id": 88,
+   "Base": 22,
+   "L1": 98,
+   "L2": 100,
+   "L3": 97
+  },
+  "t89": {
+   "name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+   "group": "source",
+   "id": 89,
+   "Base": 6,
+   "L1": 96,
+   "L2": 93,
+   "L3": 95
+  },
+  "t90": {
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 90,
+   "Base": 71,
+   "L1": 100,
+   "L2": 98,
+   "L3": 99
+  },
+  "t91": {
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 91,
+   "Base": 41,
+   "L1": 98,
+   "L2": 100,
+   "L3": 97
+  },
+  "t92": {
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 92,
+   "Base": 49,
+   "L1": 100,
+   "L2": 100,
+   "L3": 97
+  },
+  "t93": {
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 93,
+   "Base": 63,
+   "L1": 99,
+   "L2": 99,
+   "L3": 100
+  },
+  "t94": {
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 94,
+   "Base": 9,
+   "L1": 96,
+   "L2": 87,
+   "L3": 99
+  },
+  "t95": {
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "group": "held",
+   "id": 95,
+   "Base": 50,
+   "L1": 63,
+   "L2": 51,
+   "L3": 58
+  },
+  "t96": {
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 96,
+   "Base": 41,
+   "L1": 98,
+   "L2": 100,
+   "L3": 98
+  },
+  "t97": {
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 97,
+   "Base": 10,
+   "L1": 99,
+   "L2": 85,
+   "L3": 98
+  },
+  "t98": {
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "group": "held",
+   "id": 98,
+   "Base": 21,
+   "L1": 37,
+   "L2": 45,
+   "L3": 19
+  },
+  "t99": {
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "group": "source",
+   "id": 99,
+   "Base": 39,
+   "L1": 89,
+   "L2": 87,
+   "L3": 94
+  },
+  "t100": {
+   "name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 100,
+   "Base": 26,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t101": {
+   "name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 101,
+   "Base": 30,
+   "L1": 100,
+   "L2": 100,
+   "L3": 98
+  },
+  "t102": {
+   "name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+   "group": "held",
+   "id": 102,
+   "Base": 24,
+   "L1": 98,
+   "L2": 94,
+   "L3": 96
+  },
+  "t103": {
+   "name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 103,
+   "Base": 44,
+   "L1": 100,
+   "L2": 98,
+   "L3": 98
+  },
+  "t104": {
+   "name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 104,
+   "Base": 58,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t105": {
+   "name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 105,
+   "Base": 2,
+   "L1": 98,
+   "L2": 100,
+   "L3": 100
+  },
+  "t106": {
+   "name": "pick_up_the_butter_and_place_it_in_the_basket",
+   "group": "held",
+   "id": 106,
+   "Base": 34,
+   "L1": 100,
+   "L2": 100,
+   "L3": 94
+  },
+  "t107": {
+   "name": "pick_up_the_milk_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 107,
+   "Base": 18,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t108": {
+   "name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 108,
+   "Base": 4,
+   "L1": 100,
+   "L2": 100,
+   "L3": 98
+  },
+  "t109": {
+   "name": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+   "group": "source",
+   "id": 109,
+   "Base": 60,
+   "L1": 98,
+   "L2": 100,
+   "L3": 98
+  },
+  "t110": {
+   "name": "open_the_middle_drawer_of_the_cabinet",
+   "group": "source",
+   "id": 110,
+   "Base": 27,
+   "L1": 98,
+   "L2": 92,
+   "L3": 95
+  },
+  "t111": {
+   "name": "put_the_bowl_on_the_stove",
+   "group": "source",
+   "id": 111,
+   "Base": 51,
+   "L1": 100,
+   "L2": 100,
+   "L3": 100
+  },
+  "t112": {
+   "name": "put_the_wine_bottle_on_top_of_the_cabinet",
+   "group": "held",
+   "id": 112,
+   "Base": 55,
+   "L1": 22,
+   "L2": 55,
+   "L3": 24
+  },
+  "t113": {
+   "name": "open_the_top_drawer_and_put_the_bowl_inside",
+   "group": "source",
+   "id": 113,
+   "Base": 36,
+   "L1": 90,
+   "L2": 94,
+   "L3": 85
+  },
+  "t114": {
+   "name": "put_the_bowl_on_top_of_the_cabinet",
+   "group": "source",
+   "id": 114,
+   "Base": 94,
+   "L1": 100,
+   "L2": 99,
+   "L3": 98
+  },
+  "t115": {
+   "name": "push_the_plate_to_the_front_of_the_stove",
+   "group": "source",
+   "id": 115,
+   "Base": 21,
+   "L1": 92,
+   "L2": 92,
+   "L3": 91
+  },
+  "t116": {
+   "name": "put_the_cream_cheese_in_the_bowl",
+   "group": "held",
+   "id": 116,
+   "Base": 25,
+   "L1": 32,
+   "L2": 39,
+   "L3": 31
+  },
+  "t117": {
+   "name": "turn_on_the_stove",
+   "group": "source",
+   "id": 117,
+   "Base": 67,
+   "L1": 99,
+   "L2": 98,
+   "L3": 99
+  },
+  "t118": {
+   "name": "put_the_bowl_on_the_plate",
+   "group": "source",
+   "id": 118,
+   "Base": 79,
+   "L1": 100,
+   "L2": 99,
+   "L3": 99
+  },
+  "t119": {
+   "name": "put_the_wine_bottle_on_the_rack",
+   "group": "source",
+   "id": 119,
+   "Base": 0,
+   "L1": 98,
+   "L2": 99,
+   "L3": 94
+  },
+  "t120": {
+   "name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+   "group": "source",
+   "id": 120,
+   "Base": 0,
+   "L1": 80,
+   "L2": 74,
+   "L3": 70
+  },
+  "t121": {
+   "name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+   "group": "source",
+   "id": 121,
+   "Base": 0,
+   "L1": 84,
+   "L2": 86,
+   "L3": 94
+  },
+  "t122": {
+   "name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+   "group": "source",
+   "id": 122,
+   "Base": 4,
+   "L1": 93,
+   "L2": 92,
+   "L3": 93
+  },
+  "t123": {
+   "name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+   "group": "source",
+   "id": 123,
+   "Base": 1,
+   "L1": 91,
+   "L2": 85,
+   "L3": 67
+  },
+  "t124": {
+   "name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+   "group": "source",
+   "id": 124,
+   "Base": 0,
+   "L1": 70,
+   "L2": 88,
+   "L3": 72
+  },
+  "t125": {
+   "name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+   "group": "source",
+   "id": 125,
+   "Base": 35,
+   "L1": 92,
+   "L2": 98,
+   "L3": 94
+  },
+  "t126": {
+   "name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "group": "held",
+   "id": 126,
+   "Base": 4,
+   "L1": 34,
+   "L2": 20,
+   "L3": 16
+  },
+  "t127": {
+   "name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+   "group": "source",
+   "id": 127,
+   "Base": 0,
+   "L1": 96,
+   "L2": 98,
+   "L3": 94
+  },
+  "t128": {
+   "name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+   "group": "held",
+   "id": 128,
+   "Base": 2,
+   "L1": 0,
+   "L2": 1,
+   "L3": 0
+  },
+  "t129": {
+   "name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+   "group": "source",
+   "id": 129,
+   "Base": 1,
+   "L1": 91,
+   "L2": 90,
+   "L3": 72
+  }
+ },
+ "kitchen": {
+  "s0": {
+   "base": 32,
+   "neutral": 88,
+   "match": 118,
+   "scene": 71,
+   "diff": 23.5,
+   "lo": 17.0,
+   "hi": 30.0
+  },
+  "s1": {
+   "base": 32,
+   "neutral": 87,
+   "match": 128,
+   "scene": 106,
+   "diff": 11.0,
+   "lo": 3.5,
+   "hi": 18.0
+  },
+  "s2": {
+   "base": 32,
+   "neutral": 133,
+   "match": 112,
+   "scene": 70,
+   "diff": 21.0,
+   "lo": 14.0,
+   "hi": 28.0
+  }
+ },
+ "study": {
+  "s0": {
+   "base": 23,
+   "neutral": 57,
+   "match": 82,
+   "scene": 83,
+   "diff": -0.5,
+   "lo": -7.5,
+   "hi": 6.5
+  },
+  "s1": {
+   "base": 23,
+   "neutral": 26,
+   "match": 66,
+   "scene": 59,
+   "diff": 3.5,
+   "lo": -3.0,
+   "hi": 10.0
+  },
+  "s2": {
+   "base": 23,
+   "neutral": 9,
+   "match": 63,
+   "scene": 113,
+   "diff": -25.0,
+   "lo": -32.5,
+   "hi": -17.5
+  }
+ },
+ "choice": {
+  "starts": 200
+ },
+ "eight": {
+  "SFT": {
+   "Base": {
+    "source": {
+     "task_count": 16,
+     "starts_per_task": 18,
+     "editor_seeds": 0,
+     "tasks_ge80": 1,
+     "unique_starts": 288,
+     "unique_rollouts": 288,
+     "raw_successes": 99,
+     "rescued": 0,
+     "harmed": 0,
+     "same_first_pixels": 288,
+     "different_first_pixels": 0,
+     "unavailable_first_pixels": 0,
+     "success_percent": 34.375,
+     "gain_pp": 0.0
+    },
+    "held": {
+     "task_count": 18,
+     "starts_per_task": 18,
+     "editor_seeds": 0,
+     "tasks_ge80": 3,
+     "unique_starts": 324,
+     "unique_rollouts": 324,
+     "raw_successes": 133,
+     "rescued": 0,
+     "harmed": 0,
+     "same_first_pixels": 306,
+     "different_first_pixels": 0,
+     "unavailable_first_pixels": 18,
+     "success_percent": 41.04938272,
+     "gain_pp": 0.0
+    }
+   },
+   "E_A8": {
+    "source": {
+     "task_count": 16,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 11,
+     "unique_starts": 288,
+     "unique_rollouts": 864,
+     "raw_successes": 668,
+     "rescued": 392,
+     "harmed": 21,
+     "same_first_pixels": 658,
+     "different_first_pixels": 206,
+     "unavailable_first_pixels": 0,
+     "success_percent": 77.31481481,
+     "gain_pp": 42.93981481,
+     "lo95_pp": 31.36574074,
+     "hi95_pp": 55.43981481,
+     "same_first_gain_pp": 43.00911854,
+     "task_only_lo95_pp": 32.75462963,
+     "task_only_hi95_pp": 54.62962963
+    },
+    "held": {
+     "task_count": 18,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 5,
+     "unique_starts": 324,
+     "unique_rollouts": 972,
+     "raw_successes": 554,
+     "rescued": 246,
+     "harmed": 91,
+     "same_first_pixels": 546,
+     "different_first_pixels": 372,
+     "unavailable_first_pixels": 54,
+     "success_percent": 56.99588477,
+     "gain_pp": 15.94650206,
+     "lo95_pp": 3.49794239,
+     "hi95_pp": 27.67489712,
+     "same_first_gain_pp": 19.41391941,
+     "task_only_lo95_pp": 4.52674897,
+     "task_only_hi95_pp": 27.05761317
+    }
+   },
+   "E_B8": {
+    "source": {
+     "task_count": 16,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 6,
+     "unique_starts": 288,
+     "unique_rollouts": 864,
+     "raw_successes": 518,
+     "rescued": 273,
+     "harmed": 52,
+     "same_first_pixels": 654,
+     "different_first_pixels": 210,
+     "unavailable_first_pixels": 0,
+     "success_percent": 59.9537037,
+     "gain_pp": 25.5787037,
+     "lo95_pp": 14.12037037,
+     "hi95_pp": 38.54166667,
+     "same_first_gain_pp": 25.84097859,
+     "task_only_lo95_pp": 15.16203704,
+     "task_only_hi95_pp": 37.73148148
+    },
+    "held": {
+     "task_count": 18,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 6,
+     "unique_starts": 324,
+     "unique_rollouts": 972,
+     "raw_successes": 584,
+     "rescued": 264,
+     "harmed": 79,
+     "same_first_pixels": 540,
+     "different_first_pixels": 378,
+     "unavailable_first_pixels": 54,
+     "success_percent": 60.08230453,
+     "gain_pp": 19.03292181,
+     "lo95_pp": 6.89300412,
+     "hi95_pp": 30.96707819,
+     "same_first_gain_pp": 23.14814815,
+     "task_only_lo95_pp": 7.81893004,
+     "task_only_hi95_pp": 30.34979424
+    }
+   }
+  },
+  "GRPO": {
+   "Base": {
+    "source": {
+     "task_count": 16,
+     "starts_per_task": 18,
+     "editor_seeds": 0,
+     "tasks_ge80": 11,
+     "unique_starts": 288,
+     "unique_rollouts": 288,
+     "raw_successes": 254,
+     "rescued": 0,
+     "harmed": 0,
+     "same_first_pixels": 288,
+     "different_first_pixels": 0,
+     "unavailable_first_pixels": 0,
+     "success_percent": 88.19444444,
+     "gain_pp": 0.0
+    },
+    "held": {
+     "task_count": 18,
+     "starts_per_task": 18,
+     "editor_seeds": 0,
+     "tasks_ge80": 14,
+     "unique_starts": 324,
+     "unique_rollouts": 324,
+     "raw_successes": 287,
+     "rescued": 0,
+     "harmed": 0,
+     "same_first_pixels": 306,
+     "different_first_pixels": 0,
+     "unavailable_first_pixels": 18,
+     "success_percent": 88.58024691,
+     "gain_pp": 0.0
+    }
+   },
+   "E_A8": {
+    "source": {
+     "task_count": 16,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 14,
+     "unique_starts": 288,
+     "unique_rollouts": 864,
+     "raw_successes": 807,
+     "rescued": 81,
+     "harmed": 36,
+     "same_first_pixels": 664,
+     "different_first_pixels": 200,
+     "unavailable_first_pixels": 0,
+     "success_percent": 93.40277778,
+     "gain_pp": 5.20833333,
+     "lo95_pp": -0.69444444,
+     "hi95_pp": 11.68981481,
+     "same_first_gain_pp": 5.87349398,
+     "task_only_lo95_pp": 0.11574074,
+     "task_only_hi95_pp": 10.53240741
+    },
+    "held": {
+     "task_count": 18,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 11,
+     "unique_starts": 324,
+     "unique_rollouts": 972,
+     "raw_successes": 794,
+     "rescued": 56,
+     "harmed": 123,
+     "same_first_pixels": 539,
+     "different_first_pixels": 379,
+     "unavailable_first_pixels": 54,
+     "success_percent": 81.6872428,
+     "gain_pp": -6.89300412,
+     "lo95_pp": -17.28395062,
+     "hi95_pp": 3.08641975,
+     "same_first_gain_pp": -3.71057514,
+     "task_only_lo95_pp": -16.46090535,
+     "task_only_hi95_pp": 2.77777778
+    }
+   },
+   "E_B8": {
+    "source": {
+     "task_count": 16,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 16,
+     "unique_starts": 288,
+     "unique_rollouts": 864,
+     "raw_successes": 826,
+     "rescued": 92,
+     "harmed": 28,
+     "same_first_pixels": 661,
+     "different_first_pixels": 203,
+     "unavailable_first_pixels": 0,
+     "success_percent": 95.60185185,
+     "gain_pp": 7.40740741,
+     "lo95_pp": 1.15740741,
+     "hi95_pp": 14.35185185,
+     "same_first_gain_pp": 9.22844175,
+     "task_only_lo95_pp": 2.19907407,
+     "task_only_hi95_pp": 12.96296296
+    },
+    "held": {
+     "task_count": 18,
+     "starts_per_task": 18,
+     "editor_seeds": 3,
+     "tasks_ge80": 12,
+     "unique_starts": 324,
+     "unique_rollouts": 972,
+     "raw_successes": 803,
+     "rescued": 55,
+     "harmed": 113,
+     "same_first_pixels": 544,
+     "different_first_pixels": 374,
+     "unavailable_first_pixels": 54,
+     "success_percent": 82.61316872,
+     "gain_pp": -5.96707819,
+     "lo95_pp": -15.22633745,
+     "hi95_pp": 2.77777778,
+     "same_first_gain_pp": -5.33088235,
+     "task_only_lo95_pp": -14.71193416,
+     "task_only_hi95_pp": 2.36625514
+    }
+   }
+  }
+ },
+ "motion": {
+  "SFT": {
+   "Base": {
+    "bare": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 324,
+     "windows": 115905,
+     "mean_episode_rms_m_s3": 7.99863578,
+     "pooled_rms_m_s3": 8.44786188
+    }
+   },
+   "E_A8": {
+    "full": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 339012,
+     "mean_episode_rms_m_s3": 17.03460366,
+     "pooled_rms_m_s3": 17.58936992
+    },
+    "half": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 301494,
+     "mean_episode_rms_m_s3": 12.43308973,
+     "pooled_rms_m_s3": 12.54649612
+    }
+   },
+   "E_B8": {
+    "full": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 331051,
+     "mean_episode_rms_m_s3": 16.16032291,
+     "pooled_rms_m_s3": 16.30081566
+    },
+    "half": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 291513,
+     "mean_episode_rms_m_s3": 12.02785821,
+     "pooled_rms_m_s3": 11.86878329
+    }
+   }
+  },
+  "GRPO": {
+   "Base": {
+    "bare": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 324,
+     "windows": 57705,
+     "mean_episode_rms_m_s3": 9.82457216,
+     "pooled_rms_m_s3": 12.47486652
+    }
+   },
+   "E_A8": {
+    "full": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 262003,
+     "mean_episode_rms_m_s3": 19.44953849,
+     "pooled_rms_m_s3": 23.10248759
+    },
+    "half": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 193421,
+     "mean_episode_rms_m_s3": 13.49541829,
+     "pooled_rms_m_s3": 18.14130444
+    }
+   },
+   "E_B8": {
+    "full": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 237655,
+     "mean_episode_rms_m_s3": 18.59387927,
+     "pooled_rms_m_s3": 21.91459566
+    },
+    "half": {
+     "tasks": 18,
+     "starts_per_task": 18,
+     "unique_rollouts": 972,
+     "windows": 190154,
+     "mean_episode_rms_m_s3": 13.21903701,
+     "pooled_rms_m_s3": 17.58473032
+    }
+   }
+  }
+ },
+ "exposure5": {
+  "L1": {
+   "source_starts_used": 5600
+  },
+  "L2": {
+   "source_starts_used": 5600
+  },
+  "L3": {
+   "source_starts_used": 5600
+  }
+ },
+ "exposure8": {
+  "E_A8": {
+   "s0": {
+    "source_starts_used": 288,
+    "heldout_starts_used": 0,
+    "min_visits": 2,
+    "max_visits": 9
+   },
+   "s1": {
+    "source_starts_used": 288,
+    "heldout_starts_used": 0,
+    "min_visits": 2,
+    "max_visits": 8
+   },
+   "s2": {
+    "source_starts_used": 288,
+    "heldout_starts_used": 0,
+    "min_visits": 2,
+    "max_visits": 9
+   }
+  },
+  "E_B8": {
+   "s0": {
+    "source_starts_used": 288,
+    "heldout_starts_used": 0,
+    "min_visits": 2,
+    "max_visits": 12
+   },
+   "s1": {
+    "source_starts_used": 288,
+    "heldout_starts_used": 0,
+    "min_visits": 2,
+    "max_visits": 10
+   },
+   "s2": {
+    "source_starts_used": 288,
+    "heldout_starts_used": 0,
+    "min_visits": 2,
+    "max_visits": 10
+   }
+  }
+ },
+ "prefix8": {
+  "SFT": {
+   "E_A8": {
+    "all": {
+     "actions": 64,
+     "pairs": 972,
+     "lower_rms": 936,
+     "full_rms": 15.644567,
+     "half_rms": 11.980814
+    },
+    "failure_to_success": {
+     "actions": 64,
+     "pairs": 187,
+     "lower_rms": 182,
+     "full_rms": 16.067058,
+     "half_rms": 11.72519
+    },
+    "success_to_failure": {
+     "actions": 64,
+     "pairs": 75,
+     "lower_rms": 74,
+     "full_rms": 16.015796,
+     "half_rms": 12.597781
+    }
+   },
+   "E_B8": {
+    "all": {
+     "actions": 64,
+     "pairs": 972,
+     "lower_rms": 930,
+     "full_rms": 15.599996,
+     "half_rms": 11.972809
+    },
+    "failure_to_success": {
+     "actions": 64,
+     "pairs": 189,
+     "lower_rms": 185,
+     "full_rms": 16.186099,
+     "half_rms": 12.036851
+    },
+    "success_to_failure": {
+     "actions": 64,
+     "pairs": 66,
+     "lower_rms": 61,
+     "full_rms": 16.092848,
+     "half_rms": 13.029036
+    }
+   }
+  },
+  "GRPO": {
+   "E_A8": {
+    "all": {
+     "actions": 64,
+     "pairs": 972,
+     "lower_rms": 957,
+     "full_rms": 15.476088,
+     "half_rms": 10.478872
+    },
+    "failure_to_success": {
+     "actions": 64,
+     "pairs": 205,
+     "lower_rms": 203,
+     "full_rms": 16.614523,
+     "half_rms": 10.268706
+    },
+    "success_to_failure": {
+     "actions": 64,
+     "pairs": 32,
+     "lower_rms": 31,
+     "full_rms": 15.730941,
+     "half_rms": 11.336987
+    }
+   },
+   "E_B8": {
+    "all": {
+     "actions": 64,
+     "pairs": 972,
+     "lower_rms": 946,
+     "full_rms": 14.958029,
+     "half_rms": 10.330585
+    },
+    "failure_to_success": {
+     "actions": 64,
+     "pairs": 147,
+     "lower_rms": 146,
+     "full_rms": 14.876688,
+     "half_rms": 9.374945
+    },
+    "success_to_failure": {
+     "actions": 64,
+     "pairs": 28,
+     "lower_rms": 27,
+     "full_rms": 14.509876,
+     "half_rms": 9.591235
+    }
+   }
   }
  },
  "tasks": {
@@ -833,8 +3027,7 @@
    "m10": 85.3,
    "m_for_85": 10
   },
-  "threshold": 85,
-  "L3_sampled": 85.3
+  "threshold": 85
  },
  "corr_size": {
   "gripper_clipped": 69.8
@@ -1030,6 +3223,7 @@
   "base": 23.56
  },
  "dose": {
+  "pairs": 900,
   "L1": {
    "a100": {
     "alpha": 1.0,
@@ -1046,7 +3240,7 @@
      "gain": 32.67
     },
     "mean": {
-     "sr": 57.115,
+     "sr": 57.11,
      "h": 7.05,
      "r": 40.3
     }
@@ -1106,7 +3300,7 @@
      "gain": 28.11
     },
     "mean": {
-     "sr": 51.945,
+     "sr": 51.94,
      "h": 4.3,
      "r": 32.35
     }
@@ -1136,7 +3330,7 @@
      "gain": 29.56
     },
     "mean": {
-     "sr": 53.835,
+     "sr": 53.83,
      "h": 5.25,
      "r": 35.25
     }
@@ -1196,7 +3390,7 @@
      "gain": 28.44
     },
     "mean": {
-     "sr": 51.555,
+     "sr": 51.56,
      "h": 3.8,
      "r": 31.45
     }
@@ -1246,7 +3440,7 @@
      "gain": 32.78
     },
     "mean": {
-     "sr": 56.835,
+     "sr": 56.83,
      "h": 7.6,
      "r": 40.55
     }
@@ -1266,7 +3460,7 @@
      "gain": 34.33
     },
     "mean": {
-     "sr": 58.275,
+     "sr": 58.28,
      "h": 5.55,
      "r": 39.95
     }
@@ -1286,7 +3480,7 @@
      "gain": 31.78
     },
     "mean": {
-     "sr": 56.335,
+     "sr": 56.33,
      "h": 5.45,
      "r": 37.85
     }
@@ -1303,8 +3497,7 @@
   "base": {
    "b1": 23.78,
    "b2": 24.0
-  },
-  "pairs": 900
+  }
  },
  "armgrip": {
   "full": {

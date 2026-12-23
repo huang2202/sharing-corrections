@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks of the page that need no browser.
 
-    python build/check_site.py
+    python build/check_site.py [--public]
 
   1. index.html is up to date with the data (same test as stamp.py --check).
   2. Every local link, image, poster, video, script and stylesheet exists, and
@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, SITE, load_json  # noqa: E402
 import build_charts  # noqa: E402
 import stamp  # noqa: E402
+import build_showcase  # noqa: E402
 
 # Names and fixed labels that contain digits (not quantities).
 NAME_PATTERNS = [
@@ -43,7 +44,7 @@ NAME_PATTERNS = [
     r"\b2×2\b",                       # paired outcome table shape
     r"\bsum to 100%",                 # definition of the four outcome shares
 ]
-TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".md", ".py", ".svg", ".txt", ""}
+TEXT_SUFFIXES = {".html", ".css", ".js", ".cjs", ".json", ".md", ".py", ".svg", ".txt", ""}
 # Directory names that start an absolute path on a personal machine; written so that
 # this file does not contain such a path itself.
 PRIVATE_ROOTS = ["/" + name + "/" for name in ("home", "media", "Users", "mnt", "root")]
@@ -67,7 +68,7 @@ class Collector(HTMLParser):
 def allowed_external(site: dict) -> set[str]:
     urls = {str(v).strip() for v in site.get("links", {}).values()}
     urls |= {str(a.get("url", "")).strip() for a in site.get("authors", [])}
-    return {u for u in urls if u and not u.startswith("#")}
+    return {u for u in urls if u and u != "soon" and not u.startswith("#")}
 
 
 def check_logos(site: dict, problems: list[str]) -> int:
@@ -121,6 +122,26 @@ def main():
     problems: list[str] = []
     html = (SITE / "index.html").read_text(encoding="utf-8")
     site = load_json(DATA / "site.json")
+
+    build_showcase.build(check=True)
+    # The public page links to the released preprint. It never ships a draft.
+    if re.search(r'(?:href|src)="[^"]*\.pdf(?:[?#][^"]*)?"', html, flags=re.I):
+        problems.append("the public page must link to the arXiv record, not a draft PDF")
+    if not site["links"]["arxiv"].startswith("https://arxiv.org/abs/"):
+        problems.append("missing public arXiv record")
+    # The originally published title belongs only in the versioned citation.
+    outside_citation = re.sub(r"<!--gen:bibtex-->.*?<!--/gen-->", "", html, flags=re.S)
+    if site["bibtex"]["title"] != load_json(DATA / "site_data.json")["paper"]["title"] and site["bibtex"]["title"] in outside_citation:
+        problems.append("the earlier preprint title has leaked into the current project page")
+    social_image = re.search(r'<meta property="og:image" content="([^"]+)">', html)
+    if not social_image or not social_image[1].endswith("/assets/img/pretrain-the-editor.jpg") or not (SITE / "assets/img/pretrain-the-editor.jpg").is_file():
+        problems.append("missing project link preview")
+    if "--public" in sys.argv:
+        for f in SITE.rglob("*"):
+            if ".git" in f.relative_to(SITE).parts:
+                continue
+            if f.name.startswith("._") or f.suffix.lower() in {".pdf", ".zip", ".tex"}:
+                problems.append(f"unexpected file in public release: {f.relative_to(SITE)}")
 
     # 1. up to date
     data = load_json(DATA / "site_data.json")

@@ -29,7 +29,7 @@ POSTER_AT = 0.36       # fraction of the clip at which the poster frame is taken
 POSTER_WIDTH = 1280
 THUMB_WIDTH = 400
 FIGURES = (
-    ("teaser", "figures/figure1_evidence/teaser_centered.pdf", "assets/img/teaser.webp", 2200, 92),
+    ("teaser", "figures/figure1_evidence/sharing.pdf", "assets/img/teaser.webp", 2200, 92),
     ("resop_system", "figures/figure2_method/figure2_evidence_draft.pdf", "assets/img/resop_system.webp", 1760, 88),
 )
 
@@ -68,12 +68,37 @@ def save_jpeg(src: Path, dst: Path, width: int, quality: int):
     return im.size
 
 
+def render_figures(root, scratch, media):
+    for fid, rel_pdf, rel_out, target_w, quality in FIGURES:
+        pdf = root / rel_pdf
+        if not pdf.is_file():
+            die(f"figure not found: {pdf}")
+        run(["pdftocairo", "-png", "-r", "400", "-singlefile", str(pdf),
+             str(scratch / fid)])
+        im = Image.open(scratch / f"{fid}.png").convert("RGB")
+        im = im.resize((target_w, round(im.height * target_w / im.width)), Image.LANCZOS)
+        out = ASSETS.parent / rel_out
+        im.save(out, "WEBP", quality=quality, method=6)
+        media["figures"][fid] = {"file": rel_out,
+                                 "width": im.width, "height": im.height,
+                                 "source": rel_pdf}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--videos", required=True, help="folder with the ten replay clips")
+    ap.add_argument("--videos", required=False, help="folder with the ten replay clips")
     ap.add_argument("--paper-root", default=None,
-                    help="root of the paper sources (read-only); default: $SC_PAPER_ROOT")
+                    help="root of the paper sources (read-only); default: $PTE_PAPER_ROOT")
+    ap.add_argument("--figures-only", action="store_true", help="reuse the deposited videos")
     args = ap.parse_args()
+    if args.figures_only:
+        media = load_json(DATA / "media.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            render_figures(paper_root(args.paper_root), Path(tmp), media)
+        (DATA / "media.json").write_text(dump_json(media), encoding="utf-8")
+        return
+    if not args.videos:
+        ap.error("provide --videos or --figures-only")
     src_dir = Path(args.videos)
     root = paper_root(args.paper_root)
     if not src_dir.is_dir():
@@ -81,7 +106,7 @@ def main():
 
     clips = load_json(DATA / "site_data.json")["clips"]
     media = {"clips": {}, "figures": {}}
-    scratch = Path(tempfile.mkdtemp(prefix="sc_media_"))
+    scratch = Path(tempfile.mkdtemp(prefix="pte_media_"))
     try:
         for cid, clip in clips.items():
             src = src_dir / clip["file"]
@@ -109,19 +134,7 @@ def main():
         if extra:
             die("assets/video holds clips that the paper does not list: " + ", ".join(extra))
 
-        for fid, rel_pdf, rel_out, target_w, quality in FIGURES:
-            pdf = root / rel_pdf
-            if not pdf.is_file():
-                die(f"figure not found: {pdf}")
-            run(["pdftocairo", "-png", "-r", "400", "-singlefile", str(pdf),
-                 str(scratch / fid)])
-            im = Image.open(scratch / f"{fid}.png").convert("RGB")
-            im = im.resize((target_w, round(im.height * target_w / im.width)), Image.LANCZOS)
-            out = ASSETS.parent / rel_out
-            im.save(out, "WEBP", quality=quality, method=6)
-            media["figures"][fid] = {"file": rel_out,
-                                     "width": im.width, "height": im.height,
-                                     "source": rel_pdf}
+        render_figures(root, scratch, media)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 

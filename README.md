@@ -1,8 +1,6 @@
-# Sharing Corrections across Tasks: project page
+# Pretrain the Editor
 
-A static page for the paper *Sharing Corrections across Tasks: A Study of
-Generalizable Action Editing for Pretrained Robot Policies*. No framework, no
-bundler, no external requests. Open `index.html` in a browser (it works when
+Project page for *Pretrain the Editor: Towards Generalizable Action Editing for Robot Foundation Models*. All assets load locally. Open `index.html` in a browser (it works when
 opened as a local file), or serve the folder with any static server, for
 example `python3 -m http.server` in this directory.
 
@@ -17,6 +15,8 @@ assets/charts/*.svg     the charts as stand-alone files
 assets/img/             paper teaser, system figure, poster frames, thumbnails
 assets/img/logos/       institution logos and SOURCES.md (origin and hash of each)
 assets/video/           the ten replay clips, copied unchanged
+assets/showcase/        synchronized silent excerpts and final-frame posters
+data/showcase.json      source and composite hashes for the opening replays
 data/site.json          authors, affiliations, logos, links, BibTeX key: edit by hand
 data/site_data.json     every number and label shown on the page (generated)
 data/ledger.json        for each value: source file, line, matched text (generated)
@@ -47,16 +47,17 @@ No result number is typed into `index.html`, the charts or the scripts.
 
 ## Rebuilding after the paper changes
 
-The scripts read the paper from `--paper-root DIR` (`SC_PAPER_ROOT`) and the
-public-additions ZIP or directory from `--additions PATH` (`SC_ADDITIONS_PATH`).
+The scripts read the paper from `--paper-root DIR` (`PTE_PAPER_ROOT`) and the
+public-additions ZIP or directory from `--additions PATH` (`PTE_ADDITIONS_PATH`).
 There are no built-in defaults, and local paths are never written into any
 generated file.
 
 ```
-export SC_PAPER_ROOT=path/to/the/paper/tree
-export SC_ADDITIONS_PATH=path/to/gae_public_additions_20261125.zip
+export PTE_PAPER_ROOT=path/to/the/paper/tree
+export PTE_ADDITIONS_PATH=path/to/gae_public_additions_20261125.zip
 python build/build_data.py
 python build/build_media.py --videos path/to/the/clips   # only when clips or paper figures change
+python build/build_showcase.py                  # after any source clip changes
 python build/build_charts.py
 python build/stamp.py
 python build/check_site.py
@@ -74,6 +75,7 @@ work around a failure by typing the value.
 
 ## Editing the page
 
+The heading, subtitle and metadata come from the two title macros in the paper preamble.
 Edit `index.html` directly, then run `python build/stamp.py`. The script only
 replaces the content of slots:
 
@@ -84,7 +86,7 @@ replaces the content of slots:
   number. Text values need no `SPEC`.
 - `<!--chart:NAME--><!--/chart-->`: a chart with its legend and value table.
 - `<!--gen:NAME ARGS--><!--/gen-->`: a generated block. Names: `title`,
-  `authors` (author line, affiliations, logos, notes), `links`, `teaser`
+  `authors` (author line, affiliations, logos and notes above the paper links), `links`, `teaser`
   (paper Figure 1), `loop` (closed-loop setup diagram), `clip ID`
   (for example `clip c07`), `clips GROUP ID "label" ID "label"` (several clips
   behind one switch), `gallery`, `matters` (the paper's summary table),
@@ -113,8 +115,8 @@ holds an absolute path of a personal machine.
   {"id": 1, "name": "Institution", "logo": "assets/img/logos/file.svg", "logo_alt": "Institution"}
  ],
  "author_notes": ["*Equal contribution"],
- "links": {"paper": "", "arxiv": "", "videos": "#gallery"},
- "bibtex": {"key": "huang2026sharing", "year": "2026", "authors": ""}
+ "links": {"arxiv": "https://arxiv.org/abs/2611.38517v1", "arxiv_v2": "soon", "code": "soon", "videos": "#gallery", "bibtex": "#bibtex"},
+ "bibtex": {"key": "huang2026pretrain", "year": "2026", "authors": ""}
 }
 ```
 
@@ -123,9 +125,10 @@ holds an absolute path of a personal machine.
   logo, an empty `authors` list removes the author block.
 - `marks` are printed after the affiliation numbers of an author; explain
   each mark in `author_notes`.
-- `links`: a button appears for each slot that holds a URL, in the order
-  Paper, arXiv, Videos; the first one is filled, the others outlined.
-  `videos` points at the gallery on the page.
+- The first available resource is the primary link. Use `"soon"` in
+  `links` to display a disabled “Coming soon” button. Replace the status
+  with a verified URL when the resource is public. The replay and citation
+  links point to sections of the page.
 - `bibtex.authors` overrides the author field of the entry; when it is empty
   the names of `authors` are joined with `and`.
 
@@ -150,40 +153,43 @@ is missing or if `assets/video/` holds a clip that the paper does not list.
 
 ## Reading path
 
-The sticky rail lists the sections without numbers; the four findings have
-their own links (F1 to F4) beside `Findings`, and the supporting sections
-(system, replays) follow a divider. `#takeaways` holds one card per finding
-and per follow-up question (robustness, adaptation, beyond LIBERO); every
-card states the claim, one line of evidence from the data slots, and links to
-its section. The robustness tabs carry their one-line answer under the topic.
-Section titles are questions and each is followed by its answer, as in the
-paper.
+The opening pairs the same direct-action editor with the frozen base on three
+held-out tasks. The next section changes to a bounded editor for a matched mug
+replay. The multi-seed scale test, the single-seed four-scale sweep and the
+arm/gripper intervention have distinct samples. The task grid contains every
+reference task. Tables, paired accounting, controls and the complete replay
+gallery remain available without scripting.
 
-`index.html` loads the stylesheet and the script with a version parameter
-(`?v=...`). Change it whenever `site.css` or `site.js` changes, so that a
-cached copy is not combined with newer markup.
+The arXiv v1 link and BibTeX entry identify the public preprint by its
+original title. Keep the project title and the versioned citation distinct
+until the revised preprint is public.
 
-## Publication checklist
+## Verification
 
-- Check that neither the published HTML nor the HTTP response headers
-  contain a `noindex` directive.
-- Fill the `paper` and `arxiv` slots of `data/site.json`.
-- Link preview. The page has `og:title`, `og:description` and
-  `twitter:card` (`summary`). A preview image needs an absolute address, so
-  none is set. Once the public address is known, add to the `<head>`:
+Run `python build/check_site.py` after stamping. It checks the two films
+against their original clips and verifies the labels and outcomes.
+In the clean publishing directory, use `python build/check_site.py --public`
+to check that no manuscript, archive or platform sidecar is included.
+The figure-only rebuild uses build/build_media.py --figures-only.
+For the browser checks install playwright-core outside the published files
+and set CHROME_PATH to the Chromium executable. Run node build/check_browser.cjs
+with the optional path to a local preview. It tests six viewport sizes, motion
+preferences, keyboard navigation, the full atlas, references, the gallery and
+the static view with JavaScript disabled. After a change to the title,
+replay or reference results, run `node build/build_preview.cjs` to refresh the
+link preview at `assets/img/pretrain-the-editor.jpg`. The source data are read from the
+paper at build time. No external scripts or telemetry run in the browser.
 
-  ```
-  <meta property="og:url" content="https://HOST/PATH/">
-  <meta property="og:image" content="https://HOST/PATH/assets/img/preview.png">
-  <meta property="og:image:alt" content="One sentence that describes the image">
-  ```
+### The expanded checkpoint study
 
-  and change `twitter:card` to `summary_large_image`. A suitable image is
-  1200 by 630 pixels, for example a poster frame of the first clip with the
-  title; save it as `assets/img/preview.png`. `check_site.py` rejects an
-  `og:image` that is not an absolute `https` address.
-- The wording follows the paper: paired outcomes are shares of all paired
-  episodes, differences are in points, causal verbs are kept for results of
-  interventions (correction scaling, source-mean replacement, frozen editor
-  vision, routing replacement), and the four finding statements are used
-  verbatim.
+The eight-action panel is generated from the paper's
+`research/results/publication/sc_transfer8_dev.csv` and
+`research/results/publication/sc_jerk8_dev.csv`. It uses 18 starts on
+every source and held-out task. The original three-start source panel is
+archived separately. The primary interval resamples tasks and starts
+within task. The source record also includes a whole-task sensitivity
+check. The motion table covers all four base–editor pairings.
+
+The full eight-action comparison is available by expanding the study in
+the Limits section. Keep the source and held-out results together.
+Distribute only `index.html`, `assets/` and `data/` in the offline package.

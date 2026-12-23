@@ -1,4 +1,4 @@
-/* Sharing Corrections across Tasks: page behaviour.
+/* Project page behaviour.
    Everything here is an enhancement: without this script the page shows all
    text, charts, value tables and clips (with native video controls), and
    every tab panel is visible. No network requests are made. */
@@ -56,6 +56,104 @@
       v.addEventListener("play", function () { delete v.dataset.userPaused; });
     });
   })();
+
+  /* Both clocks run only while on screen. A requested pause survives scrolling. */
+  each(document.querySelectorAll("[data-film]"), function (film) {
+    var v = film.querySelector("video");
+    var button = film.querySelector(".play-reel");
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var visible = false, held = false, opted = false;
+    if (!("IntersectionObserver" in window)) return;
+    v.controls = false;
+    v.muted = true;
+    button.hidden = false;
+    function syncLabel() {
+      button.textContent = v.paused ? "Play" : "Pause";
+      button.classList.toggle("playing", !v.paused);
+    }
+    function run() {
+      if (document.hidden || !visible || held || (motion.matches && !opted)) {
+        if (!v.paused) v.pause();
+      } else if (v.paused) {
+        var promise = v.play();
+        if (promise) promise.catch(syncLabel);
+      }
+    }
+    new IntersectionObserver(function (rows) {
+      visible = rows[rows.length-1].intersectionRatio >= 0.45;
+      run();
+    }, {threshold:[0,.45]}).observe(v);
+    v.addEventListener("play", syncLabel);
+    v.addEventListener("pause", syncLabel);
+    button.addEventListener("click", function () {
+      held = !v.paused;
+      opted = !held;
+      if (opted) visible = true;
+      run();
+    });
+    document.addEventListener("visibilitychange",run);
+    if (motion.addEventListener) motion.addEventListener("change",function(){opted=false;run();});
+  });
+
+  each(document.querySelectorAll("[data-atlas]"), function (el) {
+    var editors = el.querySelector(".editor-buttons"), view = el.querySelector(".atlas-inspect");
+    var groups = el.querySelectorAll(".atlas-group");
+    var selected = el.querySelector('[data-task^="#69 "]') || el.querySelector(".task");
+    var recipe = "L1", threshold = +el.dataset.threshold;
+    editors.hidden = false;
+    function choose(button) {
+      selected.classList.remove("selected");
+      selected=button;
+      button.classList.add("selected");
+      view.firstElementChild.textContent=button.dataset.task;
+      view.lastElementChild.textContent="Base "+button.dataset.base+"% → "+recipe+" "+button.dataset[recipe.toLowerCase()]+"%";
+    }
+    function show(k) {
+      recipe=k;
+      var attr=k.toLowerCase();
+      each(editors.querySelectorAll("button"),function(btn) {
+        btn.setAttribute("aria-pressed",String(btn.dataset.editor === recipe));
+      });
+      each(groups,function(g) {
+        var tasks=g.querySelectorAll(".task"), sum=0,hits=0;
+        each(tasks,function(cell) {
+          var score=+cell.dataset[attr];
+          sum+=score;
+          hits+=Number(score>=threshold);
+          cell.style.setProperty("--rate",score/100);
+          cell.title=cell.dataset.task+". Base "+cell.dataset.base+"%. "+recipe+" "+score+"%.";
+          cell.setAttribute("aria-label",cell.title);
+        });
+        g.querySelector("[data-total]").textContent=(Math.round(sum*10/tasks.length)/10).toFixed(1)+"%";
+        g.querySelector("[data-hit]").textContent=hits;
+      });
+      choose(selected);
+    }
+    each(editors.querySelectorAll("button"),function(btn) {
+      btn.addEventListener("click",function(){show(btn.dataset.editor);});
+    });
+    each(groups,function(group) {
+      var cells=group.querySelectorAll(".task");
+      each(cells,function(cell,i) {
+        cell.tabIndex=i ? -1:0;
+        ["pointerenter","focus","click"].forEach(function(type) {
+          cell.addEventListener(type,function(e) {
+            if(type==="pointerenter" && e.pointerType==="touch")return;
+            choose(cell);
+          });
+        });
+        cell.addEventListener("keydown",function(e) {
+          var width=getComputedStyle(cell.parentElement).gridTemplateColumns.split(" ").length;
+          var move={ArrowRight:1,ArrowLeft:-1,ArrowDown:width,ArrowUp:-width,Home:-i,End:cells.length-i-1};
+          if(!(e.key in move))return;
+          var next=cells[i+move[e.key]];
+          if(next){ cell.tabIndex=-1;next.tabIndex=0;next.focus(); }
+          e.preventDefault();
+        });
+      });
+    });
+    show(recipe);
+  });
 
   /* ----------------------------------------------------------------- tabs
      One component for the evidence tabs, the clip switches and the gallery:
@@ -140,7 +238,7 @@
 
   // Tabs are in place: lay the page out with one panel per group, then honour the address.
   root.classList.remove("pre");
-  window.scReady = true;
+  window.pteReady = true;
   openTarget(true);
 
   /* ------------------------------------------------------- recipe highlight
@@ -272,39 +370,46 @@
     });
   }
 
-  /* -------------------------------------------------------------- section rail
-     Mark the section that is being read in the sticky rail, and, inside the
-     findings, the finding that is being read. The two levels are tracked
-     separately so that a finding and its section are marked together. */
-  function spyOn(links) {
-    var targets = links.map(function (a) {
+  /* Follow the last heading above the reading line. The citation can be
+     shorter than the viewport, so it may never reach that line. */
+  var rail = document.querySelector(".rail ol");
+  if (rail) {
+    var anchors = Array.prototype.slice.call(rail.querySelectorAll("a[href^='#']"));
+    var sections = anchors.map(function (a) {
       return document.getElementById(a.getAttribute("href").slice(1));
     });
-    if (!links.length || !("IntersectionObserver" in window)) { return; }
-    var visible = {};
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
-      var current = null;
-      for (var i = 0; i < targets.length; i++) {
-        if (targets[i] && visible[targets[i].id]) { current = i; break; }
-      }
-      links.forEach(function (a, i) {
-        if (i === current) { a.setAttribute("aria-current", "true"); } else { a.removeAttribute("aria-current"); }
+    var selected = -1, pending = false;
+    function markSection() {
+      pending = false;
+      var line = Math.max(rail.offsetHeight + 24, window.innerHeight * 0.18);
+      var index = -1;
+      sections.forEach(function (section, i) {
+        if (section && section.getBoundingClientRect().top <= line) { index = i; }
       });
-      if (current !== null && links[current].scrollIntoView && links[current].closest(".rail-sub") === null) {
-        // Keep the current section visible when the rail scrolls sideways on a narrow screen.
-        var list = links[current].closest("ol");
-        if (list && list.scrollWidth > list.clientWidth) {
-          var box = links[current].getBoundingClientRect(), frame = list.getBoundingClientRect();
-          if (box.left < frame.left || box.right > frame.right) {
-            list.scrollLeft += box.left - frame.left - 16;
-          }
-        }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        index = sections.length - 1;
       }
-    }, { rootMargin: "-14% 0px -68% 0px" });
-    targets.forEach(function (t) { if (t) { spy.observe(t); } });
+      if (selected !== index) {
+        if (selected >= 0) { anchors[selected].removeAttribute("aria-current"); }
+        if (index >= 0) { anchors[index].setAttribute("aria-current", "true"); }
+        selected = index;
+      }
+      if (index >= 0 && rail.scrollWidth > rail.clientWidth) {
+        var box = anchors[index].getBoundingClientRect(), frame = rail.getBoundingClientRect();
+        if (box.left < frame.left) { rail.scrollLeft += box.left - frame.left - 14; }
+        else if (box.right > frame.right) { rail.scrollLeft += box.right - frame.right + 14; }
+      }
+    }
+    function queueSection() {
+      if (!pending) {
+        pending = true;
+        window.requestAnimationFrame(markSection);
+      }
+    }
+    window.addEventListener("scroll", queueSection, { passive: true });
+    window.addEventListener("resize", queueSection);
+    window.addEventListener("load", queueSection);
+    document.addEventListener("toggle", queueSection, true);
+    queueSection();
   }
-  var all = Array.prototype.slice.call(document.querySelectorAll(".rail a[href^='#']"));
-  spyOn(all.filter(function (a) { return !a.closest(".rail-sub"); }));
-  spyOn(all.filter(function (a) { return !!a.closest(".rail-sub"); }));
 })();
