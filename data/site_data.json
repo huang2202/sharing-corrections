@@ -5654,7 +5654,7 @@
    "file": "10_robotwin_other_task.mp4",
    "benchmark": "RoboTwin",
    "task": "Move can pot",
-   "note": "not among the editor's four source tasks",
+   "note": "held out from editor pretraining",
    "panels": [
     {
      "policy": "Base",
@@ -5665,7 +5665,7 @@
      "result": "failure"
     }
    ],
-   "shows": "Without any update, the four-task editor loses a base success on another task"
+   "shows": "The four-task editor loses a base success on a held-out task"
   }
  },
  "guide": {
@@ -5679,7 +5679,7 @@
   },
   "q03": {
    "question": "Does transfer extend beyond the 18 held-out tasks?",
-   "answer": "Yes. On 96 further unseen tasks the 16-task L1 and L2 editors raise SR from 19.15% to 40.94% and 40.71%; L3 reaches 28.58%."
+   "answer": "Yes. On 96 additional tasks, the 16-source L1 and L2 editors raise SR from 19.15% to 40.94% and 40.71%; L3 reaches 28.58%."
   },
   "q04": {
    "question": "Is transfer higher where source experience is closer?",

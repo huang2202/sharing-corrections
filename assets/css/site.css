@@ -297,6 +297,30 @@ h1 {
 .hero-teaser {
   padding: 8px 0 40px;
 }
+#grasp { margin-block: 36px 0; scroll-margin-top: 8px; }
+.teaser-zoom { display: block; cursor: zoom-in; text-decoration: none; }
+.teaser-mobile { display: none; }
+@media screen and (max-width: 820px) {
+  .plate-hero .teaser-zoom > img { display: none; }
+  .teaser-mobile {
+    display: grid; gap: 18px; max-width: 540px; margin-inline: auto;
+    grid-template-columns: minmax(0,1fr); justify-items: center;
+    color: var(--navy); font-size: .93rem; line-height: 1.45;
+  }
+  .teaser-mobile b { text-align: center; }
+  .teaser-split {
+    width: 100%; text-align: center; font-size: .83rem; padding: 7px 0;
+    background: var(--tint); margin-top: -10px;
+  }
+  .teaser-rate { font-weight: 620; margin-top: -8px; }
+  .teaser-mobile > span[style] {
+    display: block; width: 100%; background-repeat: no-repeat;
+  }
+  .teaser-trace { max-width: 326px; }
+  .teaser-commands { max-width: 242px; }
+  .teaser-scores { max-width: 202px; }
+  .teaser-coverage, .teaser-variance { max-width: 366px; }
+}
 .plate-hero img {
   display: block;
   width: 100%;

@@ -56,7 +56,7 @@ def headline(ctx,args):
 def reversal(ctx,args):
     d=ctx["data"]["v2"]["paired"]
     rows=""
-    for g,tag in (("source","Source"),("held","Held out")):
+    for g,tag in (("source","Source"),("held","Held-out")):
         r=d[g]
         rows+=f'''<div class="scale-row {g}"><dt>{tag}</dt><dd>{pct(r["full"]["estimate"])}</dd>
         <dd>{pct(r["half"]["estimate"])}</dd><dd>{points(r["diff"]["estimate"])}</dd></div>'''
@@ -78,8 +78,8 @@ def pairs(ctx,args):
             <div><small>{points(x,2)}</small><i style="--fraction:{abs(x)/extent:.8f}"></i></div>
             <div><i style="--fraction:{y/extent:.8f}"></i><small>{points(y,2)}</small></div></div>'''
     return f'''<div class="paired-data" role="group" aria-label="Half minus full success rates by recipe and seed">
-            <div class="paired-line paired-key"><span>Half − full</span><b>Source</b><b>Held out</b></div>{rows}</div>
-            <p class="scope">Matched starts per run · {a["paired"]} source and {b["paired"]} held out.
+            <div class="paired-line paired-key"><span>Half − full</span><b>Source</b><b>Held-out</b></div>{rows}</div>
+            <p class="scope">Matched starts per run · {a["paired"]} on source tasks and {b["paired"]} on held-out tasks.
             Paired {ctx["data"]["setup"]["ci_level"]}% intervals for the mean change are {ci(a["diff"],2)} pp on source tasks
             and {ci(b["diff"],2)} pp on held-out tasks. We resample tasks, then starts, keeping the trained editors fixed.</p>'''
 
@@ -122,7 +122,7 @@ def eight(ctx,args):
         for ed,legend in EDITOR_NAMES.items():
             stats=d[base][ed]
             rows.append((base,legend,pct(stats["source"]["success_percent"],2),pct(stats["held"]["success_percent"],2)))
-    return tbl(["Deployed base","Editor trained with","Source","Held out"], rows,
+    return tbl(["Deployed base","Editor trained with","Source","Held-out"], rows,
                "Eight-action base swap with half-strength editing")
 
 def intervals8(ctx,args):
@@ -132,7 +132,7 @@ def intervals8(ctx,args):
     d=ctx["data"]["eight"]
     rows=[(base,EDITOR_NAMES[ed],change(d[base][ed]["source"]),change(d[base][ed]["held"]))
           for base in BASES for ed in ("E_A8","E_B8")]
-    return (tbl(["Base","Editor trained with","Source","Held out"],rows,
+    return (tbl(["Base","Editor trained with","Source","Held-out"],rows,
                 "Paired changes from the same base, with 95% intervals")+
             '<p class="scope">Changes in percentage points with paired 95% intervals. '
             'We resample tasks, then initial states within each task, keeping the same editor seeds.</p>')

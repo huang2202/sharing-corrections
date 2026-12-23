@@ -193,14 +193,52 @@ def gen_teaser(ctx, args):
     fig = ctx["media"]["figures"]["teaser"]
     if not (SITE / fig["file"]).is_file():
         die(f"figure missing: {fig['file']} (run build/build_media.py)")
-    return (f'<img src="{esc(fig["file"])}" width="{fig["width"]}" height="{fig["height"]}" '
-            'fetchpriority="high" decoding="async" '
-            'alt="A matched dressing replay, reference success on source and held-out tasks, '
-            'visual coverage, and how well source directions reconstruct held-out edits.">')
+    data = ctx["data"]
+    atlas = data["atlas"]
+    for task, role, obj, goal in [(62, "source", "salad_dressing", "tray"),
+                                  (104, "source", "ketchup", "basket"),
+                                  (102, "held", "salad_dressing", "basket")]:
+        row = atlas[f"t{task}"]
+        if row["group"] != role or obj not in row["name"] or goal not in row["name"]:
+            die("Review the task split and object names for the grasp example")
+    episode = atlas["t102"]
+    trials = data["setup"]["states"] * data["setup"]["passes"]
+    url = esc(fig["file"])
+    # Reflow the same 489 x 253.82 pt paper figure. The six rectangles are
+    # in TeX points. Screen readers use the link, alt text and caption.
+    if abs(fig["width"] / fig["height"] - 489 / 253.82) > 0.002:
+        die("Figure 1 has changed shape. Review the small-screen viewports.")
+    panels = (("filmstrip", 0, 29, 212, 90), ("trace", 216, 29, 156, 90),
+              ("commands", 376, 29, 113, 90),
+              ("scores", 0, 121, 109, 132), ("coverage", 115, 121, 190, 132),
+              ("variance", 311, 121, 178, 132))
+    crops = "".join(
+        f'<span class="teaser-{name}" style="background-image:url(&quot;{url}&quot;);aspect-ratio:{w}/{h};'
+        f'background-size:{48900/w:.5f}% {25382/h:.5f}%;'
+        f'background-position:{100*x/(489-w):.5f}% {100*y/(253.82-h):.5f}%"></span>'
+        for name,x,y,w,h in panels)
+    return (f'<a class="teaser-zoom" href="{url}" aria-label="Open Figure 1 at full resolution">'
+            f'<img src="{url}" width="{fig["width"]}" height="{fig["height"]}" fetchpriority="low" '
+            'decoding="async" alt="Both runs start from the same state. At the first lift the base '
+            'gripper is empty and L1 holds the bottle. The plots compare transfer, visual coverage '
+            'and the reconstruction of held-out edits.">'
+            '<span class="teaser-mobile" aria-hidden="true">'
+            '<b>(a) A first-try grasp on a held-out task</b>'
+            '<span class="teaser-split">Source · Dressing → tray, ketchup → basket<br>'
+            'Held-out · Dressing → basket</span>'
+            f'<span class="teaser-rate">Base {episode["Base"]}/{trials} → L1 {episode["L1"]}/{trials}</span>'
+            f'{crops}</span></a>'
+            '<figcaption><b>One grasp on a held-out task.</b> Two source tasks involved putting salad '
+            'dressing in a tray and ketchup in a basket. Here the robot must put the dressing in the '
+            'basket. The base repeatedly closes on empty space. L1 grasps the bottle on its first '
+            'attempt and places it in the basket. The traces show this replay. The task scores '
+            'summarize two formal evaluation passes. Panel (c) compares different training budgets. '
+            'Panel (d) uses a separate full-scale pass. '
+            f'<a href="{url}">Enlarge Figure 1</a></figcaption>')
 
 
 def clip_caption(clip: dict) -> str:
-    where = "LIBERO held-out task" if clip["benchmark"] == "LIBERO" else f"{clip['benchmark']} task"
+    where = "LIBERO held-out task" if clip["benchmark"] == "LIBERO" else clip["benchmark"]
     note = f", {clip['note']}" if clip["note"] else ""
     return (f"<b>{esc(clip['task'])}</b> ({esc(where)}{esc(note)}). {esc(clip['shows'])}. "
             '<span class="chip">1× replay</span>')

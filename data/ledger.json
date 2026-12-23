@@ -5,8 +5,8 @@
   "preamble.tex": "c61e8dfd876990fbed7fdab6b539942013a63b112aa02315d4979d8ad8de157b",
   "research/results/publication/followup_4090.json": "bc29d6d386eb37420781162cc29aa7df7efab25992bbf4d14596904a6c5d4df8",
   "research/results/publication/libero_adaptation_three_recipes.json": "b56869cf898c1c79ab1f83cbb698ff2cdcb4d2bfd84891370c9d4fe95c4d52a6",
-  "research/results/publication/libero_evolution_checkpoints.tex": "b42398b9d9dc381936e90fbf79614e6fe52faf00b48f232a20e1556bc49059a7",
-  "research/results/publication/libero_reference_summary.tex": "b48e398752b0f15328cea10d6e286ac96300b31bbf10b925d55048da289f33bc",
+  "research/results/publication/libero_evolution_checkpoints.tex": "972d4445e5019f66d3d1c0cc2cc9ab64bbedc59eca77249b6d6032dceff47a41",
+  "research/results/publication/libero_reference_summary.tex": "746dbce8123c262336988cd45e0289692a859835fa1c9b606a3a589681273073",
   "research/results/publication/libero_uncertainty_macros.tex": "32c4185c27c671b914e83c6a31c1a8d8598a89221624f05309247501066228af",
   "research/results/publication/native_l2.json": "783e01b9bb560a9015ad40ef8b1fb263438c048409a2acb75c4d0e1d12be9f2e",
   "research/results/publication/sc_editorial.json": "fee468b3792a6fe92a69c01d9cb70ec1c64d526349d3e950bed788eefbdb409c",
@@ -31,9 +31,9 @@
   "research/results/publication/suppweek/corrsize_numbers.tex": "09c295327f00154f9608ef9a2931d903445757331b72f35f154a857b28df8a83",
   "research/results/publication/suppweek/corrsize_subspace.tex": "5035b83b4833ffdab02b12d4c3257472f1a86f64e25c162b24262429f17562f5",
   "research/results/publication/suppweek/fig5_numbers.json": "06d9b3bcaaee3dde54f79ca755a23d27ed438748e630781ed66be6c9d512dd03",
-  "research/results/publication/suppweek/guide_questions_body.tex": "a0374d70689121b23e8f458df6352f75bd57f1116d4ee343b27abf86c9997ba7",
+  "research/results/publication/suppweek/guide_questions_body.tex": "2f2ad16a2275660c3682fdb90221b78e5618c128493732bb5be618fb1a63fa50",
   "research/results/publication/suppweek/heldout_evolution.json": "48d1b38e03b69ee634fc3ddcdf9bc6f7fa002d375329bdada38aa1fd5db02fb0",
-  "research/results/publication/suppweek/robotwin_b4_g6_overall.tex": "805bd71eb30f442419f241d08c16c41d3733c6af2dfc77887a110cd48bdaa1d2",
+  "research/results/publication/suppweek/robotwin_b4_g6_overall.tex": "2eb01f10fb7a0ba647c0372f117e69b6cc99d230bc2918baf6eb00d878708308",
   "research/results/publication/suppweek/robustness_macros.tex": "f04ce7cd4f395d6770a3b84501416db8a230ea7ee955ac095eca5834e731eb05",
   "research/results/publication/suppweek/robustness_repeat.tex": "3f3abb8261ecff3150253f38284efbb176107d31bce87128b77fc5467064b362",
   "research/results/publication/suppweek/robustness_seeds112.tex": "d6731fd8955d607c59944e340e19f442382a74a8a53bcd4a8492d3565d6996c2",
@@ -48,21 +48,21 @@
   "research/results/publication/suppweek/unseen96_numbers.tex": "3efd80f47b66b05eb6b274d4e7e1f89bf28a8d554ecb8a3c329f33133a8c7b80",
   "research/results/publication/suppweek/videos_macros.tex": "e83e77dd40278bdf1af298f240f947a6af52937479063d618831eb0e830c9f41",
   "research/results/publication/suppweek/videos_manifest.csv": "0c3ea212c8c81c4a2d0e73d3217ecc849ec8de558e40505be7d4990f374f3348",
-  "research/results/publication/suppweek/videos_table.tex": "f51ef6b92c67ac3677601f68855c2d51534243cddad10c2b8cd281b09363ef5c",
+  "research/results/publication/suppweek/videos_table.tex": "73b96a19c3fb1c64cc38bfc789bb6ae548efdf5c1a89bf68f5277f67cd1d540c",
   "research/results/publication/systems_evidence.json": "f4f9ccfd739748474f3dd5017d010230b5b8b83fed5c29204eab768ce1adc8ac",
   "research/results/publication/transfer_controls.json": "04c3f14e78c7318cf1f237fa003a57377199ec14a6c7f1823d0f94fdb7d073f4",
   "research/results/publication/transfer_figure.json": "e1622b806de0b6100bafe8286335ad793eb8f73d911988ac6eae394cbdab18bb",
   "research/results/publication/transfer_revision.json": "35dd08184d645c5281491bc9150b5e33b9b2188bd818a7f0937492394d9fab71",
-  "sections/appendix_experiments.tex": "eee4097d9cdbc5bd9e94a4aea1c9078e2ea56bc041857b65b9d9a105c6340cb1",
-  "sections/appendix_libero.tex": "a2f8ea572f52999830b4417e09a4bf8949ccad315937bd1aed4c9e3d70773ba3",
-  "sections/experiments.tex": "e3ef535bc847dbcfd3fde3c5f46338eacd1c5afbb87e83040ef13bec2075f4e2",
+  "sections/appendix_experiments.tex": "aeebc0b4448d21495bc93856ce4d9c5f6d4959f703356a6a1dcd40e731bc02c8",
+  "sections/appendix_libero.tex": "27e8025f279c8b8ee315db554a267994fca8bfdf318c8ac4511e859ca5f521f8",
+  "sections/experiments.tex": "d84bce8c634a244d69b3bba17073a952331e1e9b201ce80f201282e83901e0f3",
   "sections/limitations.tex": "82c6b762be7c9e8df1fdbe78f06c1e6debe8c23d1ce6d9ac3f3cac88e13758ad",
-  "sections/supp_adaptation.tex": "54ee8aada127d63b4fc8d90b61c2678f7ce417be331bd6502a23f483b01c3c08",
+  "sections/supp_adaptation.tex": "e7009c72817573b7ec26afc8ddccae7b02865938a750746ad234be8c91cc4499",
   "sections/supp_reference.tex": "894c02854f3724ad997dcc6fcc0b2a6fb85be769ef88f0dbafcb3239949e60a8",
-  "sections/supp_source_choice.tex": "26ddd525fd6d1f2193d02eff0bb5bbcdcd4223a3a92f8f63fd4247c0a760c9d0",
+  "sections/supp_source_choice.tex": "320ce7e44cfbe7bb20bcbcc389d4bb54b456d293edbc6cb9592855883933c172",
   "sections/supp_system.tex": "83026b0d70f44b4680b87991bfed174da291d30a893cffb43f4141e05a7c8f32",
   "sections/supp_system_cost.tex": "c0e7a6de2a992d1fa600fc52a10e2cc9710a1fffe5b6eff6584143e5126718d4",
-  "sections/supp_videos.tex": "d66ab906df6d733fe9e1801e615e4beeb77c5235acd08c84407a9295779cfb20"
+  "sections/supp_videos.tex": "32451ef87a1cb90a45ed1049eda8bab10961b266143308c18dfc0a349baaff29"
  },
  "values": {
   "paper.title": {
@@ -132,13 +132,13 @@
    "value": 112,
    "source": "sections/appendix_experiments.tex",
    "line": 18,
-   "match": "The editor split contains 112 source and 18 editor-held-out tasks."
+   "match": "The editor split contains 112 source and 18 held-out tasks."
   },
   "setup.n_heldout": {
    "value": 18,
    "source": "sections/appendix_experiments.tex",
    "line": 18,
-   "match": "The editor split contains 112 source and 18 editor-held-out tasks."
+   "match": "The editor split contains 112 source and 18 held-out tasks."
   },
   "setup.n_tasks": {
    "value": 130,
@@ -149,19 +149,19 @@
   "setup.states": {
    "value": 50,
    "source": "sections/experiments.tex",
-   "line": 13,
+   "line": 12,
    "match": "under 50 states$\\times$2 passes"
   },
   "setup.passes": {
    "value": 2,
    "source": "sections/experiments.tex",
-   "line": 13,
+   "line": 12,
    "match": "under 50 states$\\times$2 passes"
   },
   "setup.ci_level": {
    "value": 95,
    "source": "sections/experiments.tex",
-   "line": 25,
+   "line": 24,
    "match": "95\\% confidence intervals (CIs) use"
   },
   "setup.updates_112": {
@@ -1476,13 +1476,13 @@
    "value": 1.0,
    "source": "research/results/publication/libero_reference_summary.tex",
    "line": 12,
-   "match": "Editor-held-out (18) & 23.33 & 1.00 & $-$22.33 \\\\"
+   "match": "Held-out (18) & 23.33 & 1.00 & $-$22.33 \\\\"
   },
   "breadth.n2.gain": {
    "value": -22.33,
    "source": "research/results/publication/libero_reference_summary.tex",
    "line": 12,
-   "match": "Editor-held-out (18) & 23.33 & 1.00 & $-$22.33 \\\\"
+   "match": "Held-out (18) & 23.33 & 1.00 & $-$22.33 \\\\"
   },
   "breadth.n16.src_sr": {
    "value": 85.63,
@@ -1635,7 +1635,7 @@
   "what_matters.r01.paper_section": {
    "value": "sec:experiments:libero-reference",
    "source": "sections/experiments.tex",
-   "line": 31,
+   "line": 30,
    "match": "\\label{sec:experiments:libero-reference}"
   },
   "what_matters.r02.factor": {
@@ -1653,7 +1653,7 @@
   "what_matters.r02.paper_section": {
    "value": "sec:experiments:source-choice",
    "source": "sections/experiments.tex",
-   "line": 136,
+   "line": 135,
    "match": "\\label{sec:experiments:source-choice}"
   },
   "what_matters.r03.factor": {
@@ -1671,7 +1671,7 @@
   "what_matters.r03.paper_section": {
    "value": "sec:experiments:scale",
    "source": "sections/experiments.tex",
-   "line": 190,
+   "line": 189,
    "match": "\\label{sec:experiments:scale}"
   },
   "what_matters.r04.factor": {
@@ -1689,7 +1689,7 @@
   "what_matters.r04.paper_section": {
    "value": "sec:experiments:transfer-structure",
    "source": "sections/experiments.tex",
-   "line": 254,
+   "line": 253,
    "match": "\\label{sec:experiments:transfer-structure}"
   },
   "what_matters.r05.factor": {
@@ -1707,7 +1707,7 @@
   "what_matters.r05.paper_section": {
    "value": "sec:experiments:adaptation",
    "source": "sections/experiments.tex",
-   "line": 346,
+   "line": 345,
    "match": "\\label{sec:experiments:adaptation}"
   },
   "v2.reference.source.tasks": {
@@ -8608,259 +8608,259 @@
   "kitchen.s0.base": {
    "value": 32,
    "source": "sections/supp_source_choice.tex",
-   "line": 51,
+   "line": 52,
    "match": "0 & 32 & 88 & 118 & 71 & $+23.5\\ [17,30]$\\\\"
   },
   "kitchen.s0.neutral": {
    "value": 88,
    "source": "sections/supp_source_choice.tex",
-   "line": 51,
+   "line": 52,
    "match": "0 & 32 & 88 & 118 & 71 & $+23.5\\ [17,30]$\\\\"
   },
   "kitchen.s0.match": {
    "value": 118,
    "source": "sections/supp_source_choice.tex",
-   "line": 51,
+   "line": 52,
    "match": "0 & 32 & 88 & 118 & 71 & $+23.5\\ [17,30]$\\\\"
   },
   "kitchen.s0.scene": {
    "value": 71,
    "source": "sections/supp_source_choice.tex",
-   "line": 51,
+   "line": 52,
    "match": "0 & 32 & 88 & 118 & 71 & $+23.5\\ [17,30]$\\\\"
   },
   "kitchen.s0.diff": {
    "value": 23.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 51,
+   "line": 52,
    "match": "0 & 32 & 88 & 118 & 71 & $+23.5\\ [17,30]$\\\\"
   },
   "kitchen.s0.lo": {
    "value": 17.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 51,
+   "line": 52,
    "match": "0 & 32 & 88 & 118 & 71 & $+23.5\\ [17,30]$\\\\"
   },
   "kitchen.s0.hi": {
    "value": 30.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 51,
+   "line": 52,
    "match": "0 & 32 & 88 & 118 & 71 & $+23.5\\ [17,30]$\\\\"
   },
   "kitchen.s1.base": {
    "value": 32,
    "source": "sections/supp_source_choice.tex",
-   "line": 52,
+   "line": 53,
    "match": "1 & 32 & 87 & 128 & 106 & $+11.0\\ [3.5,18]$\\\\"
   },
   "kitchen.s1.neutral": {
    "value": 87,
    "source": "sections/supp_source_choice.tex",
-   "line": 52,
+   "line": 53,
    "match": "1 & 32 & 87 & 128 & 106 & $+11.0\\ [3.5,18]$\\\\"
   },
   "kitchen.s1.match": {
    "value": 128,
    "source": "sections/supp_source_choice.tex",
-   "line": 52,
+   "line": 53,
    "match": "1 & 32 & 87 & 128 & 106 & $+11.0\\ [3.5,18]$\\\\"
   },
   "kitchen.s1.scene": {
    "value": 106,
    "source": "sections/supp_source_choice.tex",
-   "line": 52,
+   "line": 53,
    "match": "1 & 32 & 87 & 128 & 106 & $+11.0\\ [3.5,18]$\\\\"
   },
   "kitchen.s1.diff": {
    "value": 11.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 52,
+   "line": 53,
    "match": "1 & 32 & 87 & 128 & 106 & $+11.0\\ [3.5,18]$\\\\"
   },
   "kitchen.s1.lo": {
    "value": 3.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 52,
+   "line": 53,
    "match": "1 & 32 & 87 & 128 & 106 & $+11.0\\ [3.5,18]$\\\\"
   },
   "kitchen.s1.hi": {
    "value": 18.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 52,
+   "line": 53,
    "match": "1 & 32 & 87 & 128 & 106 & $+11.0\\ [3.5,18]$\\\\"
   },
   "kitchen.s2.base": {
    "value": 32,
    "source": "sections/supp_source_choice.tex",
-   "line": 53,
+   "line": 54,
    "match": "2 & 32 & 133 & 112 & 70 & $+21.0\\ [14,28]$\\\\"
   },
   "kitchen.s2.neutral": {
    "value": 133,
    "source": "sections/supp_source_choice.tex",
-   "line": 53,
+   "line": 54,
    "match": "2 & 32 & 133 & 112 & 70 & $+21.0\\ [14,28]$\\\\"
   },
   "kitchen.s2.match": {
    "value": 112,
    "source": "sections/supp_source_choice.tex",
-   "line": 53,
+   "line": 54,
    "match": "2 & 32 & 133 & 112 & 70 & $+21.0\\ [14,28]$\\\\"
   },
   "kitchen.s2.scene": {
    "value": 70,
    "source": "sections/supp_source_choice.tex",
-   "line": 53,
+   "line": 54,
    "match": "2 & 32 & 133 & 112 & 70 & $+21.0\\ [14,28]$\\\\"
   },
   "kitchen.s2.diff": {
    "value": 21.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 53,
+   "line": 54,
    "match": "2 & 32 & 133 & 112 & 70 & $+21.0\\ [14,28]$\\\\"
   },
   "kitchen.s2.lo": {
    "value": 14.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 53,
+   "line": 54,
    "match": "2 & 32 & 133 & 112 & 70 & $+21.0\\ [14,28]$\\\\"
   },
   "kitchen.s2.hi": {
    "value": 28.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 53,
+   "line": 54,
    "match": "2 & 32 & 133 & 112 & 70 & $+21.0\\ [14,28]$\\\\"
   },
   "study.s0.base": {
    "value": 23,
    "source": "sections/supp_source_choice.tex",
-   "line": 56,
+   "line": 57,
    "match": "0 & 23 & 57 & 82 & 83 & $-0.5\\ [-7.5,6.5]$\\\\"
   },
   "study.s0.neutral": {
    "value": 57,
    "source": "sections/supp_source_choice.tex",
-   "line": 56,
+   "line": 57,
    "match": "0 & 23 & 57 & 82 & 83 & $-0.5\\ [-7.5,6.5]$\\\\"
   },
   "study.s0.match": {
    "value": 82,
    "source": "sections/supp_source_choice.tex",
-   "line": 56,
+   "line": 57,
    "match": "0 & 23 & 57 & 82 & 83 & $-0.5\\ [-7.5,6.5]$\\\\"
   },
   "study.s0.scene": {
    "value": 83,
    "source": "sections/supp_source_choice.tex",
-   "line": 56,
+   "line": 57,
    "match": "0 & 23 & 57 & 82 & 83 & $-0.5\\ [-7.5,6.5]$\\\\"
   },
   "study.s0.diff": {
    "value": -0.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 56,
+   "line": 57,
    "match": "0 & 23 & 57 & 82 & 83 & $-0.5\\ [-7.5,6.5]$\\\\"
   },
   "study.s0.lo": {
    "value": -7.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 56,
+   "line": 57,
    "match": "0 & 23 & 57 & 82 & 83 & $-0.5\\ [-7.5,6.5]$\\\\"
   },
   "study.s0.hi": {
    "value": 6.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 56,
+   "line": 57,
    "match": "0 & 23 & 57 & 82 & 83 & $-0.5\\ [-7.5,6.5]$\\\\"
   },
   "study.s1.base": {
    "value": 23,
    "source": "sections/supp_source_choice.tex",
-   "line": 57,
+   "line": 58,
    "match": "1 & 23 & 26 & 66 & 59 & $+3.5\\ [-3,10]$\\\\"
   },
   "study.s1.neutral": {
    "value": 26,
    "source": "sections/supp_source_choice.tex",
-   "line": 57,
+   "line": 58,
    "match": "1 & 23 & 26 & 66 & 59 & $+3.5\\ [-3,10]$\\\\"
   },
   "study.s1.match": {
    "value": 66,
    "source": "sections/supp_source_choice.tex",
-   "line": 57,
+   "line": 58,
    "match": "1 & 23 & 26 & 66 & 59 & $+3.5\\ [-3,10]$\\\\"
   },
   "study.s1.scene": {
    "value": 59,
    "source": "sections/supp_source_choice.tex",
-   "line": 57,
+   "line": 58,
    "match": "1 & 23 & 26 & 66 & 59 & $+3.5\\ [-3,10]$\\\\"
   },
   "study.s1.diff": {
    "value": 3.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 57,
+   "line": 58,
    "match": "1 & 23 & 26 & 66 & 59 & $+3.5\\ [-3,10]$\\\\"
   },
   "study.s1.lo": {
    "value": -3.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 57,
+   "line": 58,
    "match": "1 & 23 & 26 & 66 & 59 & $+3.5\\ [-3,10]$\\\\"
   },
   "study.s1.hi": {
    "value": 10.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 57,
+   "line": 58,
    "match": "1 & 23 & 26 & 66 & 59 & $+3.5\\ [-3,10]$\\\\"
   },
   "study.s2.base": {
    "value": 23,
    "source": "sections/supp_source_choice.tex",
-   "line": 58,
+   "line": 59,
    "match": "2 & 23 & 9 & 63 & 113 & $-25.0\\ [-32.5,-17.5]$\\\\"
   },
   "study.s2.neutral": {
    "value": 9,
    "source": "sections/supp_source_choice.tex",
-   "line": 58,
+   "line": 59,
    "match": "2 & 23 & 9 & 63 & 113 & $-25.0\\ [-32.5,-17.5]$\\\\"
   },
   "study.s2.match": {
    "value": 63,
    "source": "sections/supp_source_choice.tex",
-   "line": 58,
+   "line": 59,
    "match": "2 & 23 & 9 & 63 & 113 & $-25.0\\ [-32.5,-17.5]$\\\\"
   },
   "study.s2.scene": {
    "value": 113,
    "source": "sections/supp_source_choice.tex",
-   "line": 58,
+   "line": 59,
    "match": "2 & 23 & 9 & 63 & 113 & $-25.0\\ [-32.5,-17.5]$\\\\"
   },
   "study.s2.diff": {
    "value": -25.0,
    "source": "sections/supp_source_choice.tex",
-   "line": 58,
+   "line": 59,
    "match": "2 & 23 & 9 & 63 & 113 & $-25.0\\ [-32.5,-17.5]$\\\\"
   },
   "study.s2.lo": {
    "value": -32.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 58,
+   "line": 59,
    "match": "2 & 23 & 9 & 63 & 113 & $-25.0\\ [-32.5,-17.5]$\\\\"
   },
   "study.s2.hi": {
    "value": -17.5,
    "source": "sections/supp_source_choice.tex",
-   "line": 58,
+   "line": 59,
    "match": "2 & 23 & 9 & 63 & 113 & $-25.0\\ [-32.5,-17.5]$\\\\"
   },
   "choice.starts": {
    "value": 200,
    "source": "sections/supp_source_choice.tex",
-   "line": 40,
+   "line": 41,
    "match": "Entries give successes out of 200"
   },
   "eight.SFT.Base.source.task_count": {
@@ -12811,7 +12811,7 @@
   "corr_size.gripper_clipped": {
    "value": 69.8,
    "source": "sections/experiments.tex",
-   "line": 341,
+   "line": 340,
    "match": "69.8\\% of its recorded gripper commands are clipped"
   },
   "controls.base_first_pass.sr": {
@@ -13061,7 +13061,7 @@
    "value": 900,
    "source": "sections/appendix_libero.tex",
    "line": 264,
-   "match": "(18 editor-held-out tasks, 900 paired states per condition"
+   "match": "(18 held-out tasks, 900 paired states per condition"
   },
   "controls.soft_mean_drop.lo": {
    "value": -18.11,
@@ -19662,25 +19662,25 @@
    "value": 600,
    "source": "sections/appendix_experiments.tex",
    "line": 103,
-   "match": "S4 editor, 12 other tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
+   "match": "S4 editor, 12 held-out tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
   },
   "robotwin.other.base": {
    "value": 71.0,
    "source": "sections/appendix_experiments.tex",
    "line": 103,
-   "match": "S4 editor, 12 other tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
+   "match": "S4 editor, 12 held-out tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
   },
   "robotwin.other.r": {
    "value": 4.2,
    "source": "sections/appendix_experiments.tex",
    "line": 103,
-   "match": "S4 editor, 12 other tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
+   "match": "S4 editor, 12 held-out tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
   },
   "robotwin.other.h": {
    "value": 50.0,
    "source": "sections/appendix_experiments.tex",
    "line": 103,
-   "match": "S4 editor, 12 other tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
+   "match": "S4 editor, 12 held-out tasks & 600 & 71.00 & 4.2 & 50.0 & 14.4 & 70.4 \\\\"
   },
   "robotwin.source.editor": {
    "value": 84.13,
@@ -21067,8 +21067,8 @@
   "videos.fps": {
    "value": 20,
    "source": "sections/supp_videos.tex",
-   "line": 8,
-   "match": "recorded 20 frames per second"
+   "line": 5,
+   "match": "at 20 frames per second"
   },
   "clips.c01.file": {
    "value": "01_libero_rescue_pudding.mp4",
@@ -21532,26 +21532,26 @@
    "value": "10_robotwin_other_task.mp4",
    "source": "research/results/publication/suppweek/videos_table.tex",
    "line": 14,
-   "match": "10 & Move can pot (not among the editor's four source tasks) & Base: success; Editor: failure & Without any update, the four-task editor loses a base success on another task \\\\"
+   "match": "10 & Move can pot (held out from editor pretraining) & Base: success; Editor: failure & The four-task editor loses a base success on a held-out task \\\\"
   },
   "clips.c10.benchmark": {
    "value": "RoboTwin",
    "source": "research/results/publication/suppweek/videos_table.tex",
    "line": 14,
-   "match": "10 & Move can pot (not among the editor's four source tasks) & Base: success; Editor: failure & Without any update, the four-task editor loses a base success on another task \\\\",
+   "match": "10 & Move can pot (held out from editor pretraining) & Base: success; Editor: failure & The four-task editor loses a base success on a held-out task \\\\",
    "note": "from the file name"
   },
   "clips.c10.task": {
    "value": "Move can pot",
    "source": "research/results/publication/suppweek/videos_table.tex",
    "line": 14,
-   "match": "10 & Move can pot (not among the editor's four source tasks) & Base: success; Editor: failure & Without any update, the four-task editor loses a base success on another task \\\\"
+   "match": "10 & Move can pot (held out from editor pretraining) & Base: success; Editor: failure & The four-task editor loses a base success on a held-out task \\\\"
   },
   "clips.c10.note": {
-   "value": "not among the editor's four source tasks",
+   "value": "held out from editor pretraining",
    "source": "research/results/publication/suppweek/videos_table.tex",
    "line": 14,
-   "match": "10 & Move can pot (not among the editor's four source tasks) & Base: success; Editor: failure & Without any update, the four-task editor loses a base success on another task \\\\"
+   "match": "10 & Move can pot (held out from editor pretraining) & Base: success; Editor: failure & The four-task editor loses a base success on a held-out task \\\\"
   },
   "clips.c10.panels": {
    "value": [
@@ -21566,13 +21566,13 @@
    ],
    "source": "research/results/publication/suppweek/videos_table.tex",
    "line": 14,
-   "match": "10 & Move can pot (not among the editor's four source tasks) & Base: success; Editor: failure & Without any update, the four-task editor loses a base success on another task \\\\"
+   "match": "10 & Move can pot (held out from editor pretraining) & Base: success; Editor: failure & The four-task editor loses a base success on a held-out task \\\\"
   },
   "clips.c10.shows": {
-   "value": "Without any update, the four-task editor loses a base success on another task",
+   "value": "The four-task editor loses a base success on a held-out task",
    "source": "research/results/publication/suppweek/videos_table.tex",
    "line": 14,
-   "match": "10 & Move can pot (not among the editor's four source tasks) & Base: success; Editor: failure & Without any update, the four-task editor loses a base success on another task \\\\"
+   "match": "10 & Move can pot (held out from editor pretraining) & Base: success; Editor: failure & The four-task editor loses a base success on a held-out task \\\\"
   },
   "guide.q01.question": {
    "value": "Is editor harm more than a repeated evaluation produces?",
@@ -21606,14 +21606,14 @@
    "value": "Does transfer extend beyond the 18 held-out tasks?",
    "source": "research/results/publication/suppweek/guide_questions_body.tex",
    "line": 3,
-   "match": "Does transfer extend beyond the 18 held-out tasks? & Yes. On 96 further unseen tasks the 16-task L1 and L2 editors raise SR from \\UnsBase\\% to \\UnsSRLa\\% and \\UnsSRLb\\%; L3 reaches \\UnsSRLc\\%. & \\ref{app:sw-unseen96-cohort} \\\\",
+   "match": "Does transfer extend beyond the 18 held-out tasks? & Yes. On 96 additional tasks, the 16-source L1 and L2 editors raise SR from \\UnsBase\\% to \\UnsSRLa\\% and \\UnsSRLb\\%; L3 reaches \\UnsSRLc\\%. & \\ref{app:sw-unseen96-cohort} \\\\",
    "note": "number macros replaced by their generated values"
   },
   "guide.q03.answer": {
-   "value": "Yes. On 96 further unseen tasks the 16-task L1 and L2 editors raise SR from 19.15% to 40.94% and 40.71%; L3 reaches 28.58%.",
+   "value": "Yes. On 96 additional tasks, the 16-source L1 and L2 editors raise SR from 19.15% to 40.94% and 40.71%; L3 reaches 28.58%.",
    "source": "research/results/publication/suppweek/guide_questions_body.tex",
    "line": 3,
-   "match": "Does transfer extend beyond the 18 held-out tasks? & Yes. On 96 further unseen tasks the 16-task L1 and L2 editors raise SR from \\UnsBase\\% to \\UnsSRLa\\% and \\UnsSRLb\\%; L3 reaches \\UnsSRLc\\%. & \\ref{app:sw-unseen96-cohort} \\\\",
+   "match": "Does transfer extend beyond the 18 held-out tasks? & Yes. On 96 additional tasks, the 16-source L1 and L2 editors raise SR from \\UnsBase\\% to \\UnsSRLa\\% and \\UnsSRLb\\%; L3 reaches \\UnsSRLc\\%. & \\ref{app:sw-unseen96-cohort} \\\\",
    "note": "number macros replaced by their generated values"
   },
   "guide.q04.question": {
@@ -25041,13 +25041,13 @@
   "transfer.distances.n2": {
    "value": 0.361,
    "source": "sections/experiments.tex",
-   "line": 155,
+   "line": 154,
    "match": "falls from 0.361 to 0.175"
   },
   "transfer.distances.n112": {
    "value": 0.175,
    "source": "sections/experiments.tex",
-   "line": 155,
+   "line": 154,
    "match": "falls from 0.361 to 0.175"
   }
  }

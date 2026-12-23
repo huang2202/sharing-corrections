@@ -362,7 +362,7 @@ def paper_and_setup(b: Builder):
         b.set(f"colors.{name}", "#%02X%02X%02X" % tuple(rgb), **src,
               note="rgb triple converted to hex, rounded half up")
 
-    b.prose(APP_EXP, r"The editor split contains (\d+) source and (\d+) editor-held-out tasks\.",
+    b.prose(APP_EXP, r"The editor split contains (\d+) source and (\d+) held-out tasks\.",
             ["setup.n_source", "setup.n_heldout"])
     b.prose(APP_EXP, r"supervised training covers (\d+) tasks", ["setup.n_tasks"])
     b.prose(EXP, r"under (\d+) states\$\\times\$(\d+) passes", ["setup.states", "setup.passes"])
@@ -492,7 +492,7 @@ def breadth(b: Builder):
         return hits[0]
 
     b.cells("breadth.n2", rel, two_task_row("Source (2)"), {"src_base": 1, "src_sr": 2})
-    b.cells("breadth.n2", rel, two_task_row("Editor-held-out (18)"), {"ho_sr": 2, "gain": 3})
+    b.cells("breadth.n2", rel, two_task_row("Held-out (18)"), {"ho_sr": 2, "gain": 3})
     for n, scale in (("16", "s16"), ("112", "s112")):
         for stat, col in (("src_sr", "src.sr"), ("ho_sr", "ho.sr")):
             key = f"recipes.{scale}.L3.{col}"
@@ -825,7 +825,7 @@ def structure(b: Builder):
                  "sign reversed: source-mean minus live", [key])
     b.cell_ci("controls.L3.frozen_delta", APP_LIBERO,
               summary_row("Editor first-frame - 112-L3"), 3)
-    b.prose(APP_LIBERO, r"\(18 editor-held-out tasks, (\d+) paired states per condition",
+    b.prose(APP_LIBERO, r"\(18 held-out tasks, (\d+) paired states per condition",
             ["controls.pairs"])
     span(b, "controls.soft_mean_drop", ["controls.L1.mean_delta.d", "controls.L2.mean_delta.d"],
          "difference to live under the source-mean correction, L1 and L2")
@@ -1287,7 +1287,7 @@ def robotwin(b: Builder):
     rows = b.rows(APP_EXP, "tab:outcome-shares-rates")
     b.cells("robotwin.source", APP_EXP, b.one_row(rows, r"S4 editor, four source tasks", APP_EXP),
             {"pairs": 1, "base": 2, "r": 3, "h": 4})
-    b.cells("robotwin.other", APP_EXP, b.one_row(rows, r"S4 editor, 12 other tasks", APP_EXP),
+    b.cells("robotwin.other", APP_EXP, b.one_row(rows, r"S4 editor, 12 held-out tasks", APP_EXP),
             {"pairs": 1, "base": 2, "r": 3, "h": 4})
     pol = ["robotwin", "expanded", "policies", "task_id_b_1490000"]
     b.jnum("robotwin.source.editor", rel, pol + ["macro_sr_pct"])
@@ -1529,7 +1529,7 @@ def videos(b: Builder):
     b.macro("videos.same_outcome", mac, "swVideoSame")
     b.macro("videos.same_length", mac, "swVideoSameLen")
     b.macro("videos.n_files", mac, "swVideoFiles")
-    b.prose(VIDEOS_TEX, r"recorded (\d+) frames per second", ["videos.fps"])
+    b.prose(VIDEOS_TEX, r"at (\d+) frames per second", ["videos.fps"])
     rel = SW + "videos_table.tex"
     # The paper's table numbers the clips; the file of each number comes from the clip manifest.
     manifest = SW + "videos_manifest.csv"
@@ -1783,7 +1783,7 @@ def public_additions(b: Builder):
     if abs(g4_total - 100) > Decimal("0.25"):
         die(f"G4 L3_main held-out shares sum to {g4_total}")
 
-    # 3. B4 RoboTwin amplitude scaling (12 other tasks, 600 matched triplets: base, alpha=1, alpha=0.5).
+    # 3. B4 RoboTwin amplitude scaling (12 held-out tasks, 600 matched triplets: base, alpha=1, alpha=0.5).
     b4_rel = "figures/B4/inputs/summary.json"
     b4 = b.add_json(b4_rel)
     b4_src = {"source": "additions:" + b4_rel, "match": "ALL_12_TASKS_EQUAL_WEIGHT"}

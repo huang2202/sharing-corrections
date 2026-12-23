@@ -317,39 +317,39 @@ def c_rt_outcomes():
              "sr": "robotwin.source.editor", "base": "robotwin.source.base",
              "tip": f"{F('robotwin.source.pairs', 'int')} paired scenes, four source tasks"},
             {"key": "robotwin.other",
-             "label": f"{F('robotwin.other.n_tasks', 'int')} other tasks, no editor update",
-             "long": "Other tasks, no editor update",
+             "label": f"{F('robotwin.other.n_tasks', 'int')} held-out tasks, no editor update",
+             "long": "Held-out tasks, no editor update",
              "sr": "robotwin.other.editor", "base": "robotwin.other.base",
-             "tip": f"{F('robotwin.other.pairs', 'int')} paired scenes, twelve other tasks"}]
+             "tip": f"{F('robotwin.other.pairs', 'int')} paired scenes, twelve held-out tasks"}]
     return outcome_rows(
         "rt_outcomes", rows,
         "Paired outcomes of the four-task RoboTwin editor on its four source tasks and on "
-        "twelve other tasks.",
+        "twelve held-out tasks.",
         "RoboTwin: paired outcomes of the four-task editor (shares of paired scenes, %; SR in %).",
         h_row=62, above=True, width=W)
 
 
 def c_rt_b4_amp():
-    """RoboTwin B4 matched half-scale panel on 12 other tasks (600 matched triplets)."""
+    """RoboTwin B4 matched half-scale panel on 12 held-out tasks (600 matched triplets)."""
     rows = [{"key": "robotwin.b4.full",
              "label": "Full correction (α = 1.0)",
              "long": "Full correction (α = 1.0)",
              "sr": "robotwin.b4.full.sr", "base": "robotwin.b4.base.sr",
-             "tip": f"{F('robotwin.b4.pairs', 'int')} matched triplets, twelve other tasks"},
+             "tip": f"{F('robotwin.b4.pairs', 'int')} matched triplets, twelve held-out tasks"},
             {"key": "robotwin.b4.half",
              "label": "Half correction (α = 0.5)",
              "long": "Half correction (α = 0.5)",
              "sr": "robotwin.b4.half.sr", "base": "robotwin.b4.base.sr",
-             "tip": f"{F('robotwin.b4.pairs', 'int')} matched triplets, twelve other tasks"}]
+             "tip": f"{F('robotwin.b4.pairs', 'int')} matched triplets, twelve held-out tasks"}]
     c = outcome_rows(
         "rt_b4_amp", rows,
-        "Matched RoboTwin correction-amplitude panel on twelve other tasks: full correction, "
+        "Matched RoboTwin correction-amplitude panel on twelve held-out tasks: full correction, "
         "half correction, and the matched frozen base across 600 paired triplets.",
-        f"RoboTwin amplitude scaling on {F('robotwin.b4.tasks_count', 'int')} other tasks "
+        f"RoboTwin amplitude scaling on {F('robotwin.b4.tasks_count', 'int')} held-out tasks "
         f"({F('robotwin.b4.pairs', 'int')} matched triplets, {F('robotwin.b4.episodes', 'int')} "
         f"episodes; shares in %, SR in %).",
         with_base={"key": "robotwin.b4.base.sr", "label": "Matched base (same triplets)",
-                   "tip": f"{F('robotwin.b4.pairs', 'int')} matched scenes, twelve other tasks"},
+                   "tip": f"{F('robotwin.b4.pairs', 'int')} matched scenes, twelve held-out tasks"},
         h_row=62, above=True, width=W, right_head="SR")
     return c
 
@@ -535,9 +535,9 @@ def c_h_unseen96():
     return grouped_columns(
         "h_unseen96", groups, lambda g, r: f"unseen96.groups.{g}.{r}.gain",
         "Gain over the base (points)", [-30, -20, -10, 0, 10, 20, 30],
-        f"Gain over the base for the three {N16()}-task editors on {N96()} further unseen tasks "
+        f"Gain over the base for the three {N16()}-task editors on {N96()} additional evaluation tasks "
         "grouped by base success rate.",
-        f"Gain (points) of the {N16()}-task editors on {N96()} further unseen tasks grouped by base SR in "
+        f"Gain (points) of the {N16()}-task editors on {N96()} additional evaluation tasks grouped by base SR in "
         f"the same batch ({F('unseen96.t96.pairs', 'int')} pairs per recipe; base SR "
         f"{F('unseen96.t96.base', '2')}%).",
         "Base SR group",
@@ -1097,7 +1097,7 @@ def c_rt_tasks():
     order_src = sorted(src, key=lambda k: src[k]["base"] - src[k]["editor"])
     order_oth = sorted(oth, key=lambda k: oth[k]["base"] - oth[k]["editor"])
     blocks = [("Four source tasks", "source", order_src),
-              (f"{F('robotwin.other.n_tasks', 'int')} other tasks, no editor update", "other",
+              (f"{F('robotwin.other.n_tasks', 'int')} held-out tasks, no editor update", "other",
                order_oth)]
     total_rows = len(order_src) + len(order_oth)
     y_top = 30
@@ -1139,7 +1139,7 @@ def c_rt_tasks():
                 ["Task", "Base", "Editor", "Change (points)"], trows)
     return chart("rt_tasks", WW, h,
                  "Success rate of the frozen base and of the four-task RoboTwin editor on each of "
-                 "its four source tasks and twelve other tasks.", body, leg, tab)
+                 "its four source tasks and twelve held-out tasks.", body, leg, tab)
 
 
 def c_rt_routing():

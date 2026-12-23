@@ -168,6 +168,26 @@ async function pageAt(browser,width,opts={}) {
    assert.equal(await groups.nth(2).locator('tbody tr').count(),4);
    assert.equal(await page.locator('#changes-eight table').first().isVisible(),true);
    assert.equal(await page.locator('img').evaluateAll(els=>Promise.all(els.map(e=>{e.loading="eager";return e.decode().then(()=>e.naturalWidth>0)})).then(ok=>ok.every(Boolean))),true);
+   const teaser=page.locator('#grasp');
+   const row=data.atlas.t102;
+   assert.equal(row.group,'held');
+   const total=data.setup.states*data.setup.passes;
+   assert((await teaser.textContent()).includes('Base '+row.Base+'/'+total+' → L1 '+row.L1+'/'+total));
+   assert.equal(await page.locator('#overview a[href="#grasp"]').count(),1);
+   assert.equal(await teaser.locator('.teaser-zoom > img').isVisible(),width>820);
+   assert.equal(await teaser.locator('.teaser-mobile').isVisible(),width<=820);
+   if(width<=820){
+    const panels=await teaser.locator('.teaser-mobile > span[style]').evaluateAll(els=>els.map(el=>{
+     const r=el.getBoundingClientRect();
+     return [r.width, r.height, getComputedStyle(el).backgroundImage];
+    }));
+    assert.equal(panels.length,6);
+    for (const [w,h,url] of panels) assert(w>175 && h>85 && url.endsWith('/assets/img/teaser.webp")'));
+   }
+   const copy=await page.locator('body').textContent();
+   assert(!/editor-held-out|further unseen|\bunseen tasks?\b|12 other tasks|\bHeld out\b/.test(copy));
+   assert(copy.includes('held out from editor pretraining'));
+   assert(copy.includes('Three of the '+data.setup.n_heldout+' held-out tasks become target tasks'));
    await page.locator('#gallery .picker a').last().click();
    assert(await page.locator('#clip-g-c10').isVisible());
    assert(await fits());
