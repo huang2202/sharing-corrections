@@ -8,6 +8,7 @@
   "research/results/publication/libero_evolution_checkpoints.tex": "b42398b9d9dc381936e90fbf79614e6fe52faf00b48f232a20e1556bc49059a7",
   "research/results/publication/libero_reference_summary.tex": "b48e398752b0f15328cea10d6e286ac96300b31bbf10b925d55048da289f33bc",
   "research/results/publication/libero_uncertainty_macros.tex": "32c4185c27c671b914e83c6a31c1a8d8598a89221624f05309247501066228af",
+  "research/results/publication/native_l2.json": "783e01b9bb560a9015ad40ef8b1fb263438c048409a2acb75c4d0e1d12be9f2e",
   "research/results/publication/sc_editorial.json": "fee468b3792a6fe92a69c01d9cb70ec1c64d526349d3e950bed788eefbdb409c",
   "research/results/publication/sc_jerk8_dev.csv": "56fa0599d1f60265e2320b2cc54a0b9ae9c7819f66da13534bc63249b3dfe598",
   "research/results/publication/sc_k5_exposure.csv": "d3b47e583f7b5b3fc9f960aa02ad661cca72e1e320d59d049e9f0f304c3bb890",
@@ -50,12 +51,12 @@
   "research/results/publication/suppweek/videos_table.tex": "f51ef6b92c67ac3677601f68855c2d51534243cddad10c2b8cd281b09363ef5c",
   "research/results/publication/systems_evidence.json": "f4f9ccfd739748474f3dd5017d010230b5b8b83fed5c29204eab768ce1adc8ac",
   "research/results/publication/transfer_controls.json": "04c3f14e78c7318cf1f237fa003a57377199ec14a6c7f1823d0f94fdb7d073f4",
-  "research/results/publication/transfer_figure.json": "48dcdee8331d4499fc654dc8d34f5be03e01a0a1084eedae37136182255b8e6b",
+  "research/results/publication/transfer_figure.json": "e1622b806de0b6100bafe8286335ad793eb8f73d911988ac6eae394cbdab18bb",
   "research/results/publication/transfer_revision.json": "35dd08184d645c5281491bc9150b5e33b9b2188bd818a7f0937492394d9fab71",
   "sections/appendix_experiments.tex": "eee4097d9cdbc5bd9e94a4aea1c9078e2ea56bc041857b65b9d9a105c6340cb1",
-  "sections/appendix_libero.tex": "fb3b6c64c8945a7d70960bf966431bde70e8ca9075647edcaeeb20ac211f40da",
-  "sections/experiments.tex": "72bd069ef2b9dfaa5b6c85004630113b0c650571eff3b32c569e722dadccce4d",
-  "sections/limitations.tex": "dd103ba9e5a87afab98b329bb97785cd41c616a3e68710c559757e8e55734d4f",
+  "sections/appendix_libero.tex": "a2f8ea572f52999830b4417e09a4bf8949ccad315937bd1aed4c9e3d70773ba3",
+  "sections/experiments.tex": "e3ef535bc847dbcfd3fde3c5f46338eacd1c5afbb87e83040ef13bec2075f4e2",
+  "sections/limitations.tex": "82c6b762be7c9e8df1fdbe78f06c1e6debe8c23d1ce6d9ac3f3cac88e13758ad",
   "sections/supp_adaptation.tex": "54ee8aada127d63b4fc8d90b61c2678f7ce417be331bd6502a23f483b01c3c08",
   "sections/supp_reference.tex": "894c02854f3724ad997dcc6fcc0b2a6fb85be769ef88f0dbafcb3239949e60a8",
   "sections/supp_source_choice.tex": "26ddd525fd6d1f2193d02eff0bb5bbcdcd4223a3a92f8f63fd4247c0a760c9d0",
@@ -1514,13 +1515,13 @@
   "breadth.distance.n2": {
    "value": 0.3264,
    "source": "sections/appendix_libero.tex",
-   "line": 410,
+   "line": 414,
    "match": "earlier L3 encoder at 241,250 updates gives 0.3264 and 0.1593."
   },
   "breadth.distance.n112": {
    "value": 0.1593,
    "source": "sections/appendix_libero.tex",
-   "line": 410,
+   "line": 414,
    "match": "earlier L3 encoder at 241,250 updates gives 0.3264 and 0.1593."
   },
   "breadth.c1.base.L1": {
@@ -1670,7 +1671,7 @@
   "what_matters.r03.paper_section": {
    "value": "sec:experiments:scale",
    "source": "sections/experiments.tex",
-   "line": 189,
+   "line": 190,
    "match": "\\label{sec:experiments:scale}"
   },
   "what_matters.r04.factor": {
@@ -1688,25 +1689,25 @@
   "what_matters.r04.paper_section": {
    "value": "sec:experiments:transfer-structure",
    "source": "sections/experiments.tex",
-   "line": 253,
+   "line": 254,
    "match": "\\label{sec:experiments:transfer-structure}"
   },
   "what_matters.r05.factor": {
    "value": "Adaptation",
    "source": "sections/limitations.tex",
    "line": 20,
-   "match": "Adaptation & Pretraining lowers critic loss but does not consistently speed up learning.\\\\"
+   "match": "Adaptation & Pretraining roughly halves mean critic loss during adaptation.\\\\"
   },
   "what_matters.r05.finding": {
-   "value": "Pretraining lowers critic loss but does not consistently speed up learning.",
+   "value": "Pretraining roughly halves mean critic loss during adaptation.",
    "source": "sections/limitations.tex",
    "line": 20,
-   "match": "Adaptation & Pretraining lowers critic loss but does not consistently speed up learning.\\\\"
+   "match": "Adaptation & Pretraining roughly halves mean critic loss during adaptation.\\\\"
   },
   "what_matters.r05.paper_section": {
    "value": "sec:experiments:adaptation",
    "source": "sections/experiments.tex",
-   "line": 345,
+   "line": 346,
    "match": "\\label{sec:experiments:adaptation}"
   },
   "v2.reference.source.tasks": {
@@ -12810,7 +12811,7 @@
   "corr_size.gripper_clipped": {
    "value": 69.8,
    "source": "sections/experiments.tex",
-   "line": 340,
+   "line": 341,
    "match": "69.8\\% of its recorded gripper commands are clipped"
   },
   "controls.base_first_pass.sr": {
@@ -22918,452 +22919,452 @@
   "transfer.visual_coverage.points.n2": {
    "value": [
     [
-     0.151151,
-     0.4662449
+     0.2045173,
+     0.4492604
     ],
     [
-     0.1563769,
-     0.4697497
+     0.2043344,
+     0.4438958
     ],
     [
-     0.1640145,
-     0.4463421
+     0.2454857,
+     0.4663261
     ],
     [
-     0.1650564,
-     0.5107824
+     0.2202643,
+     0.4767278
     ],
     [
-     0.1629185,
-     0.553337
+     0.1970753,
+     0.5206441
     ],
     [
-     0.1556765,
-     0.5852027
+     0.1965022,
+     0.5411653
     ],
     [
-     0.171328,
-     0.4819651
+     0.2083868,
+     0.5487714
     ],
     [
-     0.1465567,
-     0.5030363
+     0.1689501,
+     0.4610043
     ],
     [
-     0.1227875,
-     0.5599968
+     0.1643146,
+     0.4633994
     ],
     [
-     0.118318,
-     0.5697353
+     0.1824336,
+     0.4886202
     ],
     [
-     0.1168771,
-     0.4693784
+     0.1825468,
+     0.5091476
     ],
     [
-     0.1653321,
-     0.5237609
+     0.1871291,
+     0.4281713
     ],
     [
-     0.1703483,
-     0.4592346
+     0.1949465,
+     0.4381495
     ],
     [
-     0.1753275,
-     0.4318069
+     0.2084418,
+     0.4541534
     ],
     [
-     0.1763598,
-     0.4399272
+     0.1869449,
+     0.4578416
     ],
     [
-     0.1831803,
-     0.3685185
+     0.1644179,
+     0.3900125
     ],
     [
-     0.2049921,
-     0.351935
+     0.1542576,
+     0.4166311
     ],
     [
-     0.2314285,
-     0.364099
+     0.1501332,
+     0.4123002
     ],
     [
-     0.2587868,
-     0.2854387
+     0.1457714,
+     0.4275661
     ],
     [
-     0.1692917,
-     0.496018
+     0.2209131,
+     0.4528918
     ],
     [
-     0.1874321,
-     0.4872893
+     0.2350778,
+     0.4475905
     ],
     [
-     0.1823029,
-     0.4640526
+     0.2286665,
+     0.4850967
     ],
     [
-     0.160819,
-     0.5533039
+     0.2029281,
+     0.525662
     ],
     [
-     0.152896,
-     0.5615942
+     0.201932,
+     0.5561166
     ],
     [
-     0.1748889,
-     0.4797281
+     0.2046498,
+     0.4834159
     ],
     [
-     0.1773806,
-     0.4865234
+     0.2027833,
+     0.4841807
     ],
     [
-     0.1848762,
-     0.5376189
+     0.2023139,
+     0.4713715
     ],
     [
-     0.1387363,
-     0.5086763
+     0.1917635,
+     0.5258926
     ],
     [
-     0.1154041,
-     0.4627277
+     0.1934113,
+     0.5076428
     ],
     [
-     0.1551135,
-     0.5204308
+     0.1876611,
+     0.4946321
     ],
     [
-     0.1587608,
-     0.4350911
+     0.1887676,
+     0.401991
     ],
     [
-     0.1856664,
-     0.4467766
+     0.1979754,
+     0.4034055
     ],
     [
-     0.196426,
-     0.4401532
+     0.1957486,
+     0.4512393
     ],
     [
-     0.1921326,
-     0.4456401
+     0.1930118,
+     0.4737897
     ],
     [
-     0.1763075,
-     0.4006123
+     0.1569636,
+     0.4291814
     ],
     [
-     0.1824032,
-     0.4028949
+     0.1751955,
+     0.4222244
     ],
     [
-     0.1558504,
-     0.4773074
+     0.2090864,
+     0.4640825
     ],
     [
-     0.16317,
-     0.479012
+     0.2428761,
+     0.4955671
     ],
     [
-     0.1742241,
-     0.4635651
+     0.1984539,
+     0.5182486
     ],
     [
-     0.1932738,
-     0.4670749
+     0.1967855,
+     0.5393916
     ],
     [
-     0.1588355,
-     0.5528583
+     0.1943396,
+     0.4747913
     ],
     [
-     0.1465793,
-     0.555185
+     0.183869,
+     0.4882343
     ],
     [
-     0.141385,
-     0.5755283
+     0.1918233,
+     0.4527809
     ],
     [
-     0.1605536,
-     0.5117123
+     0.230329,
+     0.4557268
     ],
     [
-     0.1423152,
-     0.4969091
+     0.1519784,
+     0.3981656
     ],
     [
-     0.1350358,
-     0.5239841
+     0.1449638,
+     0.4303978
     ],
     [
-     0.1376494,
-     0.5169774
+     0.1478756,
+     0.4256441
     ],
     [
-     0.1690326,
-     0.4748477
+     0.1474947,
+     0.4306298
     ],
     [
-     0.1859178,
-     0.4436511
+     0.1474634,
+     0.4318469
     ],
     [
-     0.2677956,
-     0.4256356
+     0.146769,
+     0.4315031
     ],
     [
-     0.2263293,
-     0.4120736
+     0.1470613,
+     0.4363279
     ],
     [
-     0.2012994,
-     0.4497489
+     0.1471404,
+     0.4375924
     ],
     [
-     0.1791112,
-     0.4068374
+     0.1472299,
+     0.4385163
     ],
     [
-     0.1153319,
-     0.4794035
+     0.1469651,
+     0.4412102
     ],
     [
-     0.1408002,
-     0.4557683
+     0.1468971,
+     0.4430986
     ],
     [
-     0.1966516,
-     0.2822972
+     0.1464581,
+     0.4461636
     ],
     [
-     0.5909327,
-     0.6703632
+     0.5794025,
+     0.6060657
     ],
     [
-     0.544624,
-     0.7083888
+     0.5644499,
+     0.6892748
     ],
     [
-     0.4651248,
-     0.797326
+     0.4543757,
+     0.7940696
     ],
     [
-     0.469549,
-     0.892644
+     0.4237086,
+     0.8204895
     ],
     [
-     0.4317308,
-     0.9088588
+     0.4886308,
+     0.8057364
     ],
     [
-     0.4688946,
-     0.9036498
+     0.4905175,
+     0.8019938
     ],
     [
-     0.5051788,
-     0.7913182
+     0.4966465,
+     0.7727929
     ],
     [
-     0.5148388,
-     0.7821072
+     0.6076609,
+     0.5756573
     ],
     [
-     0.5851082,
-     0.753498
+     0.6596014,
+     0.5424833
     ],
     [
-     0.6169426,
-     0.7258844
+     0.6672452,
+     0.5191033
     ],
     [
-     0.6806672,
-     0.6689323
+     0.6833537,
+     0.5208689
     ],
     [
-     0.7232386,
-     0.6273381
+     0.7122647,
+     0.5099514
     ],
     [
-     0.7427513,
-     0.5816159
+     0.7659427,
+     0.431334
     ],
     [
-     0.7994622,
-     0.4641965
+     0.7697865,
+     0.4293104
     ],
     [
-     0.7887194,
-     0.4405413
+     0.7817064,
+     0.3596202
     ],
     [
-     0.8068049,
-     0.4237671
+     0.7962431,
+     0.2876524
     ],
     [
-     0.8034649,
-     0.427176
+     0.8096641,
+     0.1533222
     ],
     [
-     0.8245732,
-     0.369736
+     0.5488169,
+     0.6020578
     ],
     [
-     0.5491489,
-     0.689324
+     0.5745406,
+     0.6710545
     ],
     [
-     0.5664374,
-     0.6361544
+     0.4591585,
+     0.7847981
     ],
     [
-     0.5251808,
-     0.798904
+     0.4561952,
+     0.8245945
     ],
     [
-     0.4489941,
-     0.885905
+     0.4279488,
+     0.8251047
     ],
     [
-     0.4630938,
-     0.9139284
+     0.4819658,
+     0.7810232
     ],
     [
-     0.4185884,
-     0.8824143
+     0.5008368,
+     0.7232284
     ],
     [
-     0.4665193,
-     0.8555903
+     0.5020081,
+     0.7836328
     ],
     [
-     0.5062113,
-     0.7799323
+     0.5176445,
+     0.7610156
     ],
     [
-     0.5287017,
-     0.7525598
+     0.5603218,
+     0.6687878
     ],
     [
-     0.5243372,
-     0.7913563
+     0.6173289,
+     0.5979391
     ],
     [
-     0.5196002,
-     0.7896799
+     0.6649848,
+     0.4799691
     ],
     [
-     0.5620941,
-     0.7688354
+     0.6537421,
+     0.4545443
     ],
     [
-     0.6509981,
-     0.7075588
+     0.7483013,
+     0.3802684
     ],
     [
-     0.6072783,
-     0.7200371
+     0.7704725,
+     0.3384715
     ],
     [
-     0.6154278,
-     0.7129895
+     0.7742335,
+     0.3331634
     ],
     [
-     0.696236,
-     0.6561302
+     0.8040324,
+     0.2172749
     ],
     [
-     0.6963287,
-     0.6427979
+     0.8084233,
+     0.2018368
     ],
     [
-     0.7782074,
-     0.5467097
+     0.5797692,
+     0.6550903
     ],
     [
-     0.8235853,
-     0.436793
+     0.5293947,
+     0.7459347
     ],
     [
-     0.8331726,
-     0.366088
+     0.4240159,
+     0.8079199
     ],
     [
-     0.8173323,
-     0.2909728
+     0.4114335,
+     0.8343476
     ],
     [
-     0.5752822,
-     0.6524919
+     0.4588175,
+     0.8152455
     ],
     [
-     0.4547163,
-     0.8195773
+     0.5131346,
+     0.7776233
     ],
     [
-     0.43868,
-     0.9214219
+     0.5135738,
+     0.7617547
     ],
     [
-     0.4216599,
-     0.8968622
+     0.5509569,
+     0.7049175
     ],
     [
-     0.5340885,
-     0.7181035
+     0.5482196,
+     0.6942937
     ],
     [
-     0.5644749,
-     0.6664863
+     0.570665,
+     0.6707159
     ],
     [
-     0.5709412,
-     0.6567615
+     0.5873335,
+     0.6202182
     ],
     [
-     0.6473815,
-     0.6327692
+     0.5755145,
+     0.5966139
     ],
     [
-     0.6271768,
-     0.6729133
+     0.6414656,
+     0.5555196
     ],
     [
-     0.6822085,
-     0.6694355
+     0.6485779,
+     0.5614038
     ],
     [
-     0.7358287,
-     0.614162
+     0.6931167,
+     0.52179
     ],
     [
-     0.7677468,
-     0.5751144
+     0.7195161,
+     0.4887598
     ],
     [
-     0.8002247,
-     0.5237409
+     0.7699841,
+     0.4278027
     ],
     [
-     0.806179,
-     0.5039366
+     0.7876645,
+     0.3546321
     ],
     [
-     0.8026575,
-     0.4493596
+     0.7686201,
+     0.3644002
     ],
     [
-     0.8103047,
-     0.3664282
+     0.8136428,
+     0.2017065
     ],
     [
-     0.8206454,
-     0.3084188
+     0.8325768,
+     0.1933231
     ]
    ],
    "source": "research/results/publication/transfer_figure.json",
@@ -23372,452 +23373,452 @@
   "transfer.visual_coverage.points.n112": {
    "value": [
     [
-     0.1510312,
-     0.5818694
+     0.2146212,
+     0.5468208
     ],
     [
-     0.2738002,
-     0.4035935
+     0.6760479,
+     0.2304453
     ],
     [
-     0.1542297,
-     0.5340152
+     0.2309102,
+     0.5523604
     ],
     [
-     0.672708,
-     0.2107144
+     0.5345103,
+     0.1162086
     ],
     [
-     0.1046872,
-     0.4928725
+     0.1620309,
+     0.4984273
     ],
     [
-     0.1519071,
-     0.4817404
+     0.2478049,
+     0.3776606
     ],
     [
-     0.1157048,
-     0.5335173
+     0.180483,
+     0.4908857
     ],
     [
-     0.1138914,
-     0.518795
+     0.1787638,
+     0.4714313
     ],
     [
-     0.1065435,
-     0.5270902
+     0.1809357,
+     0.5373989
     ],
     [
-     0.1711223,
-     0.417371
+     0.2785128,
+     0.258837
     ],
     [
-     0.1220425,
-     0.5068161
+     0.2093494,
+     0.592443
     ],
     [
-     0.13075,
-     0.5822499
+     0.1648477,
+     0.5185496
     ],
     [
-     0.1596176,
-     0.5355646
+     0.1619161,
+     0.4898393
     ],
     [
-     0.1310629,
-     0.5285156
+     0.2090268,
+     0.56852
     ],
     [
-     0.1118485,
-     0.5707819
+     0.1664265,
+     0.4859798
     ],
     [
-     0.276203,
-     0.5155477
+     0.3074792,
+     0.5221392
     ],
     [
-     0.1655278,
-     0.4608062
+     0.2309072,
+     0.4321423
     ],
     [
-     0.4067086,
-     0.514605
+     0.603515,
+     0.5405991
     ],
     [
-     0.3245495,
-     0.3712843
+     0.4038543,
+     0.3303812
     ],
     [
-     0.2385081,
+     0.4293915,
      0.055
     ],
     [
-     0.2107271,
-     0.7056639
+     0.3730407,
+     0.2852215
     ],
     [
-     0.1159743,
-     0.5154359
+     0.1849772,
+     0.5132041
     ],
     [
-     0.1360817,
-     0.4401572
+     0.1912042,
+     0.4299115
     ],
     [
-     0.1410748,
-     0.4460147
+     0.1962381,
+     0.4409717
     ],
     [
-     0.3865455,
-     0.4724966
+     0.1883282,
+     0.4518341
     ],
     [
-     0.1224311,
-     0.578935
+     0.1702552,
+     0.5478473
     ],
     [
-     0.1259632,
-     0.5138089
+     0.1649829,
+     0.5147721
     ],
     [
-     0.142287,
-     0.5060224
+     0.1831634,
+     0.4752432
     ],
     [
-     0.1197141,
-     0.6202188
+     0.1695735,
+     0.5555705
     ],
     [
-     0.0999503,
-     0.4882555
+     0.1865666,
+     0.4837081
     ],
     [
-     0.0989016,
-     0.5380322
+     0.2079365,
+     0.4140596
     ],
     [
-     0.1127361,
-     0.5422086
+     0.1604814,
+     0.3737064
     ],
     [
-     0.1542493,
-     0.3572018
+     0.1996887,
+     0.3544146
     ],
     [
-     0.6731187,
-     0.0945558
+     0.5730084,
+     0.3319678
     ],
     [
-     0.1500346,
-     0.4008732
+     0.1996004,
+     0.3695219
     ],
     [
-     0.6163926,
-     0.2501658
+     0.3561671,
+     0.4455844
     ],
     [
-     0.3616579,
-     0.366643
+     0.3233256,
+     0.4076265
     ],
     [
-     0.8790774,
-     0.1061017
+     0.4017589,
+     0.0795194
     ],
     [
-     0.2336782,
-     0.402856
+     0.2745341,
+     0.5467547
     ],
     [
-     0.4492801,
-     0.4918173
+     0.5439019,
+     0.5538094
     ],
     [
-     0.8919195,
-     0.4030485
+     0.8464999,
+     0.4267998
     ],
     [
-     0.899033,
-     0.3597273
+     0.8550362,
+     0.39617
     ],
     [
-     0.9010984,
-     0.374565
+     0.8546563,
+     0.4233277
     ],
     [
-     0.8574879,
-     0.398223
+     0.8188475,
+     0.483132
     ],
     [
-     0.8779621,
-     0.4042966
+     0.8361572,
+     0.4430588
     ],
     [
-     0.8757016,
-     0.4048137
+     0.8489665,
+     0.3959024
     ],
     [
-     0.8437448,
-     0.4073614
+     0.7409073,
+     0.5230657
     ],
     [
-     0.6403506,
-     0.5904369
+     0.6597967,
+     0.5732175
     ],
     [
-     0.6900534,
-     0.289564
+     0.6417159,
+     0.5266564
     ],
     [
-     0.8549452,
-     0.3676505
+     0.6955585,
+     0.5548408
     ],
     [
-     0.8836012,
-     0.4180431
+     0.8194188,
+     0.4874414
     ],
     [
-     0.8839064,
-     0.3768069
+     0.8336506,
+     0.4901713
     ],
     [
-     0.8808657,
-     0.343841
+     0.8475235,
+     0.3585275
     ],
     [
-     0.6378181,
-     0.5313635
+     0.5948989,
+     0.6202034
     ],
     [
-     0.8485783,
-     0.3864634
+     0.7838733,
+     0.4741455
     ],
     [
-     0.8286518,
-     0.4944459
+     0.8105346,
+     0.4186613
     ],
     [
-     0.8601803,
-     0.4090407
+     0.8319308,
+     0.4143291
     ],
     [
-     0.8498884,
-     0.4280188
+     0.8188758,
+     0.4710521
     ],
     [
-     0.4612683,
-     0.74775
+     0.7821371,
+     0.4877889
     ],
     [
-     0.8192643,
-     0.3388777
+     0.7649098,
+     0.4281648
     ],
     [
-     0.8561021,
-     0.2454369
+     0.7869148,
+     0.3423352
     ],
     [
-     0.8738567,
-     0.3648499
+     0.7260944,
+     0.3219915
     ],
     [
-     0.5371463,
-     0.2612179
+     0.8308977,
+     0.4050983
     ],
     [
-     0.645105,
-     0.6507263
+     0.4946861,
+     0.7916316
     ],
     [
-     0.6583153,
-     0.6841069
+     0.6138926,
+     0.6694509
     ],
     [
-     0.8207865,
-     0.2583401
+     0.5637036,
+     0.5924769
     ],
     [
-     0.4727075,
-     0.8383843
+     0.4731902,
+     0.8263106
     ],
     [
-     0.4711189,
-     0.874017
+     0.4821761,
+     0.8154929
     ],
     [
-     0.7041053,
-     0.6540448
+     0.6235274,
+     0.7573837
     ],
     [
-     0.6679201,
-     0.6952376
+     0.6214679,
+     0.7802723
     ],
     [
-     0.6008162,
-     0.830831
+     0.5216247,
+     0.7134445
     ],
     [
-     0.7823593,
-     0.3846722
+     0.7314373,
+     0.3217822
     ],
     [
-     0.4704452,
-     0.811655
+     0.5214893,
+     0.6831761
     ],
     [
-     0.7353436,
-     0.6402995
+     0.7379154,
+     0.1101307
     ],
     [
-     0.3545494,
-     0.8731252
+     0.3912638,
+     0.8616252
     ],
     [
-     0.4325596,
-     0.8088589
+     0.4503823,
+     0.8121625
     ],
     [
-     0.7794452,
-     0.7226331
+     0.585067,
+     0.7613251
     ],
     [
-     0.8659507,
-     0.4641817
+     0.6625435,
+     0.4993555
     ],
     [
-     0.5459211,
-     0.8733061
+     0.5215988,
+     0.7358867
     ],
     [
-     0.5654626,
-     0.8610375
+     0.634694,
+     0.7988489
     ],
     [
-     0.238245,
-     0.5723548
+     0.2768811,
+     0.519349
     ],
     [
-     0.1668027,
-     0.6010542
+     0.2055942,
+     0.4960546
     ],
     [
-     0.1535808,
-     0.5208096
+     0.2448205,
+     0.560188
     ],
     [
-     0.1471311,
-     0.5208469
+     0.2146209,
+     0.5500883
     ],
     [
-     0.3023243,
-     0.4519558
+     0.3404112,
+     0.3983286
     ],
     [
-     0.1589252,
-     0.5366682
+     0.2147327,
+     0.5218053
     ],
     [
-     0.2150687,
-     0.6030565
+     0.4292274,
+     0.7824592
     ],
     [
-     0.2050081,
-     0.6011645
+     0.2521623,
+     0.5749241
     ],
     [
-     0.573418,
-     0.9232818
+     0.5639426,
+     0.9056335
     ],
     [
-     0.5054747,
-     0.9448769
+     0.560266,
+     0.9247477
     ],
     [
-     0.5437723,
-     0.9430344
+     0.4771978,
+     0.7215514
     ],
     [
-     0.5460297,
-     0.8906548
+     0.5235885,
+     0.8781146
     ],
     [
-     0.5399715,
-     0.8542482
+     0.5520995,
+     0.8757599
     ],
     [
-     0.5396026,
-     0.9240487
+     0.5432408,
+     0.945
     ],
     [
-     0.5526004,
-     0.9042335
+     0.5763529,
+     0.8695703
     ],
     [
-     0.5923195,
-     0.9135064
+     0.4720617,
+     0.8303174
     ],
     [
-     0.3256733,
-     0.5322242
+     0.3504589,
+     0.5231122
     ],
     [
-     0.2465177,
-     0.544068
+     0.2389981,
+     0.525717
     ],
     [
-     0.3581224,
-     0.3018696
+     0.3559387,
+     0.2089443
     ],
     [
-     0.164406,
-     0.4783254
+     0.188236,
+     0.4927522
     ],
     [
-     0.1042179,
-     0.4931149
+     0.2339826,
+     0.3959344
     ],
     [
-     0.3519093,
-     0.6729497
+     0.3392111,
+     0.6203997
     ],
     [
-     0.2365505,
-     0.5590016
+     0.2417267,
+     0.4838457
     ],
     [
-     0.6057079,
-     0.6372769
+     0.696462,
+     0.3936972
     ],
     [
-     0.7599844,
-     0.264813
+     0.8185447,
+     0.3863252
     ],
     [
-     0.7490959,
-     0.3054905
+     0.8394363,
+     0.4125015
     ],
     [
-     0.4861668,
-     0.4495266
+     0.6407791,
+     0.3924887
     ],
     [
-     0.1103731,
-     0.5225268
+     0.1904953,
+     0.4714619
     ],
     [
-     0.8643715,
-     0.4067374
+     0.8246207,
+     0.4468657
     ],
     [
-     0.5491489,
-     0.689324
+     0.5488169,
+     0.6020578
     ],
     [
-     0.8919883,
-     0.3579273
+     0.8210877,
+     0.4925394
     ],
     [
-     0.1783648,
-     0.4929265
+     0.1701313,
+     0.4295015
     ]
    ],
    "source": "research/results/publication/transfer_figure.json",
@@ -23826,76 +23827,76 @@
   "transfer.visual_coverage.points.held": {
    "value": [
     [
-     0.2405326,
-     0.4795397
+     0.3800454,
+     0.3730097
     ],
     [
-     0.1118777,
-     0.5208724
+     0.1801175,
+     0.5380509
     ],
     [
-     0.1293453,
-     0.4859433
+     0.1685747,
+     0.4747238
     ],
     [
-     0.1722266,
-     0.5382719
+     0.1872224,
+     0.494999
     ],
     [
-     0.2827498,
-     0.7309185
+     0.4209997,
+     0.4495738
     ],
     [
-     0.3895731,
-     0.2972342
+     0.360139,
+     0.2177115
     ],
     [
-     0.8487769,
-     0.3582857
+     0.8198798,
+     0.3579004
     ],
     [
-     0.8725054,
-     0.4244918
+     0.7981559,
+     0.3671725
     ],
     [
-     0.8267115,
-     0.3284371
+     0.8333352,
+     0.3960005
     ],
     [
-     0.7749343,
-     0.2943625
+     0.7647218,
+     0.3447912
     ],
     [
-     0.1612997,
-     0.5987476
+     0.2357493,
+     0.5697618
     ],
     [
-     0.1962702,
-     0.4527469
+     0.210824,
+     0.5321524
     ],
     [
-     0.5570372,
-     0.8809254
+     0.5306433,
+     0.836971
     ],
     [
-     0.4931757,
-     0.945
+     0.5277198,
+     0.8990545
     ],
     [
-     0.3960844,
-     0.5207039
+     0.5269554,
+     0.4640551
     ],
     [
-     0.1475663,
-     0.5464869
+     0.344211,
+     0.6094672
     ],
     [
-     0.8294668,
-     0.3265595
+     0.7337572,
+     0.3870039
     ],
     [
-     0.1791048,
-     0.5892372
+     0.1932774,
+     0.4290315
     ]
    ],
    "source": "research/results/publication/transfer_figure.json",
@@ -23967,9 +23968,9 @@
    "match": "visual_coverage.panels.n2.ho_base_wins = 418"
   },
   "transfer.visual_coverage.panels.n2.distance": {
-   "value": 0.341852012,
+   "value": 0.3611753367,
    "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.panels.n2.distance = 0.341852012"
+   "match": "visual_coverage.panels.n2.distance = 0.3611753367"
   },
   "transfer.visual_coverage.panels.n112.tasks": {
    "value": 112,
@@ -24037,9 +24038,9 @@
    "match": "visual_coverage.panels.n112.ho_base_wins = 420"
   },
   "transfer.visual_coverage.panels.n112.distance": {
-   "value": 0.166249437,
+   "value": 0.1752830628,
    "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.panels.n112.distance = 0.166249437"
+   "match": "visual_coverage.panels.n112.distance = 0.1752830628"
   },
   "transfer.visual_coverage.paired_l2.common2.only_2": {
    "value": 15,
@@ -24146,11 +24147,6 @@
    "source": "research/results/publication/transfer_figure.json",
    "match": "visual_coverage.comparisons.L1.n2.ho_base_wins = 414"
   },
-  "transfer.visual_coverage.comparisons.L1.n2.distance": {
-   "value": 0.304219323,
-   "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.comparisons.L1.n2.distance = 0.304219323"
-  },
   "transfer.visual_coverage.comparisons.L1.n112.tasks": {
    "value": 112,
    "source": "research/results/publication/transfer_figure.json",
@@ -24215,11 +24211,6 @@
    "value": 420,
    "source": "research/results/publication/transfer_figure.json",
    "match": "visual_coverage.comparisons.L1.n112.ho_base_wins = 420"
-  },
-  "transfer.visual_coverage.comparisons.L1.n112.distance": {
-   "value": 0.164442095,
-   "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.comparisons.L1.n112.distance = 0.164442095"
   },
   "transfer.visual_coverage.comparisons.L2.n2.tasks": {
    "value": 2,
@@ -24287,9 +24278,9 @@
    "match": "visual_coverage.comparisons.L2.n2.ho_base_wins = 418"
   },
   "transfer.visual_coverage.comparisons.L2.n2.distance": {
-   "value": 0.341852012,
+   "value": 0.3611753367,
    "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.comparisons.L2.n2.distance = 0.341852012"
+   "match": "visual_coverage.comparisons.L2.n2.distance = 0.3611753367"
   },
   "transfer.visual_coverage.comparisons.L2.n112.tasks": {
    "value": 112,
@@ -24357,9 +24348,9 @@
    "match": "visual_coverage.comparisons.L2.n112.ho_base_wins = 420"
   },
   "transfer.visual_coverage.comparisons.L2.n112.distance": {
-   "value": 0.166249437,
+   "value": 0.1752830628,
    "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.comparisons.L2.n112.distance = 0.166249437"
+   "match": "visual_coverage.comparisons.L2.n112.distance = 0.1752830628"
   },
   "transfer.visual_coverage.comparisons.L3.n2.tasks": {
    "value": 2,
@@ -24426,11 +24417,6 @@
    "source": "research/results/publication/transfer_figure.json",
    "match": "visual_coverage.comparisons.L3.n2.ho_base_wins = 420"
   },
-  "transfer.visual_coverage.comparisons.L3.n2.distance": {
-   "value": 0.370716631,
-   "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.comparisons.L3.n2.distance = 0.370716631"
-  },
   "transfer.visual_coverage.comparisons.L3.n112.tasks": {
    "value": 112,
    "source": "research/results/publication/transfer_figure.json",
@@ -24496,11 +24482,6 @@
    "source": "research/results/publication/transfer_figure.json",
    "match": "visual_coverage.comparisons.L3.n112.ho_base_wins = 420"
   },
-  "transfer.visual_coverage.comparisons.L3.n112.distance": {
-   "value": 0.210000847,
-   "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.comparisons.L3.n112.distance = 0.210000847"
-  },
   "transfer.visual_coverage.common_trials": {
    "value": 200,
    "source": "research/results/publication/transfer_figure.json",
@@ -24537,9 +24518,84 @@
    "match": "visual_coverage.repeats = 32"
   },
   "transfer.visual_coverage.queries": {
-   "value": 1222,
+   "value": 1261,
    "source": "research/results/publication/transfer_figure.json",
-   "match": "visual_coverage.queries = 1222"
+   "match": "visual_coverage.queries = 1261"
+  },
+  "transfer.visual_coverage.captures.n2.episodes": {
+   "value": 6,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n2.episodes = 6"
+  },
+  "transfer.visual_coverage.captures.n2.tasks": {
+   "value": 2,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n2.tasks = 2"
+  },
+  "transfer.visual_coverage.captures.n2.views": {
+   "value": 144,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n2.views = 144"
+  },
+  "transfer.visual_coverage.captures.n2.steps": {
+   "value": 1340,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n2.steps = 1340"
+  },
+  "transfer.visual_coverage.captures.n2.decisions": {
+   "value": 270,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n2.decisions = 270"
+  },
+  "transfer.visual_coverage.captures.n112.episodes": {
+   "value": 336,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n112.episodes = 336"
+  },
+  "transfer.visual_coverage.captures.n112.tasks": {
+   "value": 112,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n112.tasks = 112"
+  },
+  "transfer.visual_coverage.captures.n112.views": {
+   "value": 7330,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n112.views = 7330"
+  },
+  "transfer.visual_coverage.captures.n112.steps": {
+   "value": 51366,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n112.steps = 51366"
+  },
+  "transfer.visual_coverage.captures.n112.decisions": {
+   "value": 10410,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.n112.decisions = 10410"
+  },
+  "transfer.visual_coverage.captures.held.episodes": {
+   "value": 54,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.held.episodes = 54"
+  },
+  "transfer.visual_coverage.captures.held.tasks": {
+   "value": 18,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.held.tasks = 18"
+  },
+  "transfer.visual_coverage.captures.held.views": {
+   "value": 1261,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.held.views = 1261"
+  },
+  "transfer.visual_coverage.captures.held.steps": {
+   "value": 19128,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.held.steps = 19128"
+  },
+  "transfer.visual_coverage.captures.held.decisions": {
+   "value": 3854,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.captures.held.decisions = 3854"
   },
   "transfer.visual_coverage.encoder": {
    "value": "L2",
@@ -24547,7 +24603,7 @@
    "match": "visual_coverage.encoder"
   },
   "transfer.visual_coverage.views": {
-   "value": "L3",
+   "value": "L2",
    "source": "research/results/publication/transfer_figure.json",
    "match": "visual_coverage.views"
   },
@@ -24556,8 +24612,23 @@
    "source": "research/results/publication/transfer_figure.json",
    "match": "visual_coverage.encoder_updates = 481250"
   },
+  "transfer.visual_coverage.tasks_closer": {
+   "value": 18,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.tasks_closer = 18"
+  },
+  "transfer.visual_coverage.draws_closer": {
+   "value": 32,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.draws_closer = 32"
+  },
+  "transfer.visual_coverage.distance_drop_pct": {
+   "value": 51.468706,
+   "source": "research/results/publication/transfer_figure.json",
+   "match": "visual_coverage.distance_drop_pct = 51.468706"
+  },
   "transfer.visual_coverage.method": {
-   "value": "Success uses matched five-action evaluations. The two shared tasks are a subset of the 112. Coverage uses images from L3 rollouts in the fixed 112-source L2 encoder. Fit PCA on the two source samples jointly. Distances use normalized features before projection. Coordinates are fractions of a shared 1.6 to 1 frame, from the top left.",
+   "value": "Each L2 editor supplies its own source images. Both maps use the same held-out views and frozen visual encoder from 112-source L2. Distances use unit-normalized main and wrist features before projection. PCA fits only the first draw of 224 source views. Success rates use separate paired evaluations. The display coordinates share a 1.6 to 1 frame with the origin at the top left.",
    "source": "research/results/publication/transfer_figure.json",
    "match": "visual_coverage.method"
   },
@@ -24968,16 +25039,16 @@
    "match": "learner.short.encoder = 4.902"
   },
   "transfer.distances.n2": {
-   "value": 0.342,
+   "value": 0.361,
    "source": "sections/experiments.tex",
    "line": 155,
-   "match": "falls from 0.342 to 0.166"
+   "match": "falls from 0.361 to 0.175"
   },
   "transfer.distances.n112": {
-   "value": 0.166,
+   "value": 0.175,
    "source": "sections/experiments.tex",
    "line": 155,
-   "match": "falls from 0.342 to 0.166"
+   "match": "falls from 0.361 to 0.175"
   }
  }
 }

@@ -81,6 +81,16 @@ async function pageAt(browser,width,opts={}) {
    assert((await page.locator('.atlas-inspect').innerText()).includes('Base '+selected.Base+'% → L3 '+selected.L3+'%'));
    const cov=data.transfer.visual_coverage;
    assert.deepEqual(cov.panels,cov.comparisons.L2);
+   assert.equal(cov.views,"L2");
+   assert.equal(cov.encoder,"L2");
+   assert.equal(cov.queries,cov.captures.held.views);
+   const comparisonText=await page.locator('#experience').innerText();
+   assert(comparisonText.includes(cov.distance_drop_pct.toFixed(1)+'%'));
+   assert(comparisonText.includes("all "+cov.tasks_closer+" held-out tasks"));
+   assert.equal(Object.values(cov.captures).reduce((a,r)=>a+r.episodes,0),396);
+   const coverageCopy=await page.locator("#experience .pte-vis").innerText();
+   assert(coverageCopy.includes(cov.queries.toLocaleString('en-US')+" held-out views"));
+   assert(!coverageCopy.includes("L3"));
    assert.deepEqual(await page.locator('.reference-scores b').allTextContents(),
       ['source','held'].map(group=>data.v2.reference[group].results.L1.sr.toFixed(2)+'%'));
    const projections=page.locator('#experience .pte-panel');

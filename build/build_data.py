@@ -1634,9 +1634,30 @@ def transfer_findings(b: Builder):
     d = v["visual_coverage"]
     b.prose(EXP, r"falls from (0\.[0-9]+) to (0\.[0-9]+)",
             ["transfer.distances.n2", "transfer.distances.n112"])
-    if (d["panels"] != d["comparisons"]["L2"] or d["encoder"] != "L2" or d["views"] != "L3"
+    if (d["panels"] != d["comparisons"]["L2"] or d["encoder"] != "L2" or d["views"] != "L2"
             or d["encoder_updates"] != b.get("setup.updates_112")):
         die("Check the shared-task comparison, image source and visual encoder.")
+    native=b.json(PUB+"native_l2.json")
+    matched=b.json(PUB+"shared_sources.json")["source"]
+    if abs(100 * (1-native["distance"]["n112"]/native["distance"]["n2"]) - d["distance_drop_pct"]) > 1e-6:
+        die("Recompute the relative change in distance before display rounding.")
+    if (d["tasks_closer"] != b.get("setup.n_heldout")
+            or d["tasks_closer"] != sum(a>b for a,b in zip(native["by_task"]["n2"], native["by_task"]["n112"]))
+            or d["draws_closer"] != sum(a>b for a,b in zip(native["by_draw"]["n2"], native["by_draw"]["n112"]))):
+        die("Check the task-level comparison before describing all held-out tasks.")
+    if (d["captures"] != native["counts"] or d["queries"] != d["captures"]["held"]["views"]
+            or d["queries"] != sum(native["held_views"])
+            or d["views"] != native["policy"] or d["encoder"] != native["encoder"]
+            or native["encoder_visual_sha256"] != matched["visual_tensors"]["L2"]
+            or native["policy_sha256"]["held"] != native["policy_sha256"]["n112"]
+            or (d["dimensions"], d["subset_size"], d["repeats"]) != (256,112,32)):
+        die("Check native L2 observations and the frozen 112-source encoder.")
+    for label, tasks in (("n2",2),("n112",112),("held",18)):
+        if d["captures"][label]["episodes"]!=3*tasks:
+            die("Check count of native L2 episodes for "+label)
+        if label!="held" and (native["distance"][label]!=d["panels"][label]["distance"]
+                or matched["policy_sha256"]["L2"][str(tasks)]!=[native["policy_sha256"][label]]):
+            die("Native L2 checkpoint or distance mismatch.")
     if (d["held_trials"] != b.get("setup.pairs_heldout")
             or d["common_trials"] != b.get("setup.states") * b.get("setup.passes") * b.get("breadth.n2.sources")
             or len(d["points"]["held"]) != b.get("setup.n_heldout")):

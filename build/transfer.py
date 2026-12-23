@@ -66,9 +66,9 @@ def coverage(ctx, args):
     <p class="scope"><b>Where did the L2 editors disagree?</b> On shared tasks, the {a["tasks"]}-source editor alone succeeded on {src["only_2"]} trials and the {z["tasks"]}-source editor alone on {src["only_112"]}. On held-out tasks, those counts were {target["only_2"]} and {target["only_112"]}. Both succeeded on {target["both"]} held-out trials and both failed on {target["neither"]}.</p>
     </div></details>
     <div class="measure"><h3>Do the extra tasks cover more of what the robot sees?</h3>
-    <p>We use the same visual encoder from {z["tasks"]}-source {d["encoder"]} for both maps. The images come from runs of the bounded editor ({d["views"]}). With equal sample sizes, held-out views have closer matches on average in the broader set.</p></div>
+    <p>We draw the same number of views from each L2 editor’s own source tasks. With the broader set, the mean distance to the nearest source view falls by <strong>{d["distance_drop_pct"]:.1f}%</strong>. We find closer matches on average for <strong>all {h} held-out tasks</strong>.</p></div>
     <div class="wide pte-vis">{key}<div class="pte-pair">{"".join(maps)}</div>
-    <p class="scope">The maps show one draw of {d["subset_size"]} views per set in a common principal component analysis (PCA) projection. Each star marks a representative view of one held-out task. We measure nearest-source distance in the original {d["dimensions"]} dimensions over {d["queries"]:,} held-out views and {d["repeats"]} draws, giving each task equal weight.</p></div>'''
+    <p class="scope">The maps use {sum(row["episodes"] for row in d["captures"].values())} separate L2 rollouts. Both maps use the {z["tasks"]}-source L2 encoder and the same {d["queries"]:,} held-out views from that editor. We measure Euclidean distance to the nearest source view in {d["dimensions"]} dimensions before projection. We weight tasks equally across {d["repeats"]} draws of {d["subset_size"]} views per set. The maps show the first draw. We fit principal component analysis (PCA) to source views only. Each star represents one held-out task.</p></div>'''
 
 def structure(ctx,args):
     d=ctx["data"]["transfer"]["correction_structure"]

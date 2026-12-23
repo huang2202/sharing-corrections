@@ -86,7 +86,10 @@ The opening replay and both headline rates use the same direct-action editor
 on identical starts. Its two common tasks are a subset of the full source
 set. The expanded table keeps all three recipes and their paired base rates.
 
-For the maps, the final L2 encoder embeds fixed views from L3 rollouts.
+For the maps, each L2 editor supplies its own source images. The 112-source
+L2 editor supplies held-out images and the frozen encoder for both maps.
+The pipeline checks the L2 hashes in native_l2.json against shared_sources.json.
+All 396 rollouts for the maps are separate from the trials used to score success.
 Nearest-source distances use normalized features before projection. Source
 pool sizes and training budgets differ. The correction curves use a different
 basis for each editor and a separate single pass at full strength.
